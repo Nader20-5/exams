@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>امتحان المعادلات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800;900&display=swap">
+<style>
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
+
+/* Layout: one centered column, sticky timer bar with a swipeable question strip, cards per question. */
+:root{
+  --bg:#f3f6f5; --card:#ffffff; --ink:#1f2937; --mut:#5d6a73; --line:#dde5e3;
+  --pri:#0f766e; --pri-d:#115e59; --pri-l:#ccfbf1; --pri-ink:#115e59; --on-pri:#ffffff;
+  --ok:#15803d; --ok-ink:#15803d; --ok-bg:#dcfce7;
+  --bad:#b91c1c; --bad-ink:#b91c1c; --bad-bg:#fee2e2;
+  --warn:#b45309; --warn-ink:#b45309; --warn-bg:#fef3c7;
+  --opt-bg:#fafcfb; --lt-bg:#e5ece9; --sol-bg:#f1f5f4; --info-bg:#e0f2fe; --info-ink:#075985;
+  --bar-bg:rgba(243,246,245,.96); --overlay:rgba(15,23,42,.55); --hero-a:#0f766e; --hero-b:#115e59;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1514; --card:#16211f; --ink:#e5eeec; --mut:#9db0ab; --line:#2a3a37;
+    --pri:#0f766e; --pri-d:#0b5f58; --pri-l:#133b37; --pri-ink:#5eead4; --on-pri:#ffffff;
+    --ok:#15803d; --ok-ink:#86efac; --ok-bg:#12301f;
+    --bad:#b91c1c; --bad-ink:#fca5a5; --bad-bg:#3b1818;
+    --warn:#b45309; --warn-ink:#fcd34d; --warn-bg:#3a290c;
+    --opt-bg:#1b2a28; --lt-bg:#26403c; --sol-bg:#1b2a28; --info-bg:#0c2d42; --info-ink:#7dd3fc;
+    --bar-bg:rgba(14,21,20,.94); --overlay:rgba(0,0,0,.65); --hero-a:#0f766e; --hero-b:#0b4f4a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --card:#16211f; --ink:#e5eeec; --mut:#9db0ab; --line:#2a3a37;
+  --pri:#0f766e; --pri-d:#0b5f58; --pri-l:#133b37; --pri-ink:#5eead4; --on-pri:#ffffff;
+  --ok:#15803d; --ok-ink:#86efac; --ok-bg:#12301f;
+  --bad:#b91c1c; --bad-ink:#fca5a5; --bad-bg:#3b1818;
+  --warn:#b45309; --warn-ink:#fcd34d; --warn-bg:#3a290c;
+  --opt-bg:#1b2a28; --lt-bg:#26403c; --sol-bg:#1b2a28; --info-bg:#0c2d42; --info-ink:#7dd3fc;
+  --bar-bg:rgba(14,21,20,.94); --overlay:rgba(0,0,0,.65); --hero-a:#0f766e; --hero-b:#0b4f4a;
+  color-scheme:dark;
+}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans Arabic",-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",system-ui,Tahoma,Arial,sans-serif;
+  font-size:18px;line-height:1.8}
+/* paints the strip under the iPhone status bar / notch so content never shows through above the sticky bar */
+body::before{content:"";position:fixed;top:0;right:0;left:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:860px;margin:0 auto;padding-top:16px;padding-bottom:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hidden{display:none!important}
+button{font-family:inherit;font-size:1rem;cursor:pointer;touch-action:manipulation}
+
+/* ---------- math ---------- */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.3;font-size:.9em}
+.fr>.n{border-bottom:1.5px solid currentColor;padding:0 .35em}
+.fr>.d{padding:0 .35em}
+sup{font-size:.68em;line-height:0}
+.ng{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.rt{position:relative;display:inline-block;white-space:nowrap;padding-right:.75em;padding-inline-start:.75em;margin:0 .1em}
+.rt>.sg{position:absolute;right:0;inset-inline-start:0;top:0;width:.72em;height:100%;overflow:visible}
+.rt>.ix{position:absolute;right:.08em;inset-inline-start:.08em;top:-.05em;font-size:.55em;line-height:1}
+.rt>.rd{display:inline-block;border-top:1.4px solid currentColor;padding:2px .3em 0;line-height:1.4}
+.mx{display:inline-flex;align-items:center}
+
+/* ---------- start screen ---------- */
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;border-radius:18px;padding:32px 24px;text-align:center;margin-top:24px}
+.hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.4}
+.hero p{margin:0;opacity:.92}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.info b{display:block;font-size:1.6rem;color:var(--pri-ink)}
+.info span{color:var(--mut);font-size:.9rem}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px}
+.rules h3{margin:0 0 6px;color:var(--pri-ink)}
+.rules ul{margin:0;padding-right:20px;padding-inline-start:20px}
+.btn{background:var(--pri);color:var(--on-pri);border:0;border-radius:12px;padding:12px 28px;min-height:48px;font-weight:700;transition:background .15s}
+.btn.sm{padding:4px 18px;min-height:40px}
+.btn.ghost{background:var(--card);color:var(--pri-ink);border:1.5px solid var(--pri)}
+@media (hover:hover){
+  .btn:hover{background:var(--pri-d)}
+  .btn.ghost:hover{background:var(--pri-l)}
+  .opt:hover{border-color:var(--pri)}
+}
+.center{text-align:center;margin:24px 0}
+
+/* ---------- exam header ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bar-bg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .row{max-width:860px;margin:0 auto;padding-top:8px;padding-bottom:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{direction:ltr;font-variant-numeric:tabular-nums;font-weight:800;font-size:1.5rem;line-height:1.5;background:var(--pri);color:var(--on-pri);border-radius:12px;padding:2px 16px;min-width:110px;text-align:center}
+.timer.low{background:var(--warn)}
+.timer.crit{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.prog{color:var(--mut);font-size:.95rem;white-space:nowrap}
+.prog b{color:var(--pri-ink)}
+.prog .ps{display:none}
+.nav{display:flex;gap:6px;max-width:860px;margin:0 auto;padding-top:0;padding-bottom:8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.95rem;font-weight:700;padding:0;line-height:1}
+.nav button.done{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.nav button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav button.skip{background:var(--warn);border-color:var(--warn);color:#fff}
+
+/* ---------- questions ---------- */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0;scroll-margin-top:calc(124px + env(safe-area-inset-top,0px))}
+.qhead{display:flex;align-items:flex-start;gap:12px}
+.qnum{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pri-l);color:var(--pri-ink);display:grid;place-items:center;font-weight:800}
+.qtext{font-size:1.2rem;font-weight:600;padding-top:2px;flex:1;min-width:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--opt-bg);cursor:pointer;min-height:52px;transition:border-color .12s,background .12s;font-size:1.15rem;touch-action:manipulation}
+.opt .ot{min-width:0;overflow-wrap:anywhere}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .lt{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lt-bg);color:var(--pri-ink);display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.opt.sel{border-color:var(--pri);background:var(--pri-l)}
+.opt.sel .lt{background:var(--pri);color:var(--on-pri)}
+.locked .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .lt{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .lt{background:var(--bad);color:#fff}
+.sol{margin-top:14px;border-radius:12px;padding:10px 14px;font-size:1.02rem;background:var(--sol-bg);border-right:4px solid var(--pri);border-inline-start:4px solid var(--pri)}
+.sol .tag{font-weight:800;margin-left:6px;margin-inline-end:6px}
+.sol.ok{border-color:var(--ok)} .sol.bad{border-color:var(--bad)} .sol.skip{border-color:var(--warn)}
+.verdict{font-weight:800;margin-bottom:4px}
+.verdict.ok{color:var(--ok-ink)} .verdict.bad{color:var(--bad-ink)} .verdict.skip{color:var(--warn-ink)}
+
+.submitrow{text-align:center;margin:28px 0 60px}
+
+/* ---------- result ---------- */
+.result{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;margin-top:20px}
+.score{font-size:3rem;font-weight:900;color:var(--pri-ink);line-height:1.2}
+.score small{font-size:1.2rem;color:var(--mut);font-weight:600}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chip{padding:4px 14px;border-radius:99px;font-weight:700;font-size:.95rem}
+.chip.ok{background:var(--ok-bg);color:var(--ok-ink)} .chip.bad{background:var(--bad-bg);color:var(--bad-ink)} .chip.skip{background:var(--warn-bg);color:var(--warn-ink)} .chip.t{background:var(--info-bg);color:var(--info-ink)}
+.msg{font-size:1.15rem;margin:8px 0 0}
+.autonote{color:var(--bad-ink);font-weight:700;margin:6px 0 0}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--overlay);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .box{background:var(--card);border-radius:16px;padding:24px;max-width:420px;width:100%;text-align:center}
+.modal .box h3{margin:0 0 6px}
+.modal .acts{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .qtext{font-size:1.1rem}
+  .qcard{padding:14px;scroll-margin-top:calc(116px + env(safe-area-inset-top,0px))}
+  .prog .pl{display:none}
+  .prog .ps{display:inline}
+  .timer{font-size:1.35rem;min-width:96px;padding:2px 12px}
+  .hero{padding:26px 18px}
+}
+@media (min-width:601px){
+  .nav{flex-wrap:wrap;overflow:visible}
+  .qcard{scroll-margin-top:calc(170px + env(safe-area-inset-top,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .timer.crit{animation:none}
+  .opt,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app" dir="rtl" lang="ar">
+
+<!-- شاشة البداية -->
+<section id="start" class="wrap">
+  <div class="hero">
+    <h1>امتحان المعادلات</h1>
+    <p>اختر الإجابة الصحيحة من بين الاختيارات الأربعة</p>
+  </div>
+  <div class="info">
+    <div><b>٢٠</b><span>سؤالاً</span></div>
+    <div><b>٣٥</b><span>دقيقة</span></div>
+    <div><b>٤</b><span>اختيارات لكل سؤال</span></div>
+  </div>
+  <div class="rules">
+    <h3>تعليمات</h3>
+    <ul>
+      <li>يبدأ العدّاد التنازلي (٣٥ دقيقة) بمجرد الضغط على «ابدأ الامتحان».</li>
+      <li>يمكنك تغيير إجابتك والتنقل بين الأسئلة بحرية قبل التسليم.</li>
+      <li>عند انتهاء الوقت يُسلَّم الامتحان تلقائياً بما أجبت عنه.</li>
+      <li>بعد التسليم تظهر النتيجة مع الحل المختصر لكل سؤال.</li>
+    </ul>
+  </div>
+  <div class="center"><button class="btn" id="startBtn" type="button">ابدأ الامتحان</button></div>
+</section>
+
+<!-- شاشة الامتحان -->
+<section id="exam" class="hidden">
+  <div class="bar">
+    <div class="row">
+      <div class="prog"><span class="pl">تمت الإجابة عن </span><b id="ansCount">٠</b><span class="pl"> من </span><span class="ps">/</span><b>٢٠</b></div>
+      <div class="timer" id="timer">٣٥:٠٠</div>
+      <button class="btn sm" id="submitTop" type="button">تسليم</button>
+    </div>
+    <div class="nav" id="nav"></div>
+  </div>
+  <div class="wrap">
+    <div id="qlist"></div>
+    <div class="submitrow"><button class="btn" id="submitBtn" type="button">تسليم الامتحان</button></div>
+  </div>
+</section>
+
+<!-- شاشة النتيجة -->
+<section id="resultSec" class="hidden">
+  <div class="bar">
+    <div class="row"><b id="resTitle">النتيجة</b><button class="btn ghost sm" id="retry1" type="button">إعادة الامتحان</button></div>
+    <div class="nav" id="nav2"></div>
+  </div>
+  <div class="wrap">
+    <div class="result" id="resultBox"></div>
+    <div id="review"></div>
+    <div class="center"><button class="btn" id="retry2" type="button">إعادة الامتحان</button></div>
+  </div>
+</section>
+
+<div class="modal hidden" id="modal">
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="acts">
+      <button class="btn" id="mYes" type="button">نعم، سلِّم</button>
+      <button class="btn ghost" id="mNo" type="button">متابعة الامتحان</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+document.documentElement.lang = 'ar';
+document.documentElement.dir = 'rtl';
+
+const QUESTIONS = [{"q": "إذا كان ٦س + ٣ = ٣س + ١٢ فإن ٢س + ١ = ..........", "o": ["٣", "٥", "٧", "٩"], "c": 2, "s": "٦س + ٣ = ٣س + ١٢ ⟸ ٣س = ٩ ⟸ س = ٣، إذن ٢س + ١ = ٢ × ٣ + ١ = ٧."}, {"q": "إذا كان ثلاثة أسباع عدد يساوي ٢١، فما هو هذا العدد؟", "o": ["٤٩", "٥٦", "٦٣", "٧٠"], "c": 0, "s": "<span class=\"fr\"><span class=\"n\">٣</span><span class=\"d\">٧</span></span> × العدد = ٢١ ⟸ العدد = ٢١ × <span class=\"fr\"><span class=\"n\">٧</span><span class=\"d\">٣</span></span> = ٤٩."}, {"q": "إذا كان ٢٠ ٪ من عدد = ٣٥ ، فما هو هذا العدد؟", "o": ["١٦٥", "١٨٥", "١٥٥", "١٧٥"], "c": 3, "s": "٢٠ ٪ = <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٥</span></span> ⟸ العدد = ٣٥ × ٥ = ١٧٥."}, {"q": "ستة أمثال <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٥</span></span> في س = ٢٤ ، ما قيمة س؟", "o": ["١٨", "٢٠", "٢٤", "٣٠"], "c": 1, "s": "٦ × <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٥</span></span> × س = ٢٤ ⟸ <span class=\"fr\"><span class=\"n\">٦</span><span class=\"d\">٥</span></span> س = ٢٤ ⟸ س = ٢٤ × <span class=\"fr\"><span class=\"n\">٥</span><span class=\"d\">٦</span></span> = ٢٠."}, {"q": "إذا كان −<span class=\"mx\">٢<span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٢</span></span></span> س = ١٥ فإن س = ..........", "o": ["٦", "<span class=\"ng\">−٣٧٫٥</span>", "<span class=\"ng\">−٦</span>", "٣٧٫٥"], "c": 2, "s": "<span class=\"mx\">٢<span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٢</span></span></span> = <span class=\"fr\"><span class=\"n\">٥</span><span class=\"d\">٢</span></span> ⟸ −<span class=\"fr\"><span class=\"n\">٥</span><span class=\"d\">٢</span></span> س = ١٥ ⟸ س = ١٥ × (−<span class=\"fr\"><span class=\"n\">٢</span><span class=\"d\">٥</span></span>) = <span class=\"ng\">−٦</span>."}, {"q": "إذا كان ٥س + ٣ = ٢٢ فإن <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">٥س + ٦</span></span> = ..........", "o": ["٥", "٦", "١٩", "٢٥"], "c": 0, "s": "٥س + ٦ = (٥س + ٣) + ٣ = ٢٢ + ٣ = ٢٥ ⟸ <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">٢٥</span></span> = ٥."}, {"q": "إذا كان س = <span class=\"fr\"><span class=\"n\">٥</span><span class=\"d\">٣</span></span> فإن س<sup><span class=\"ng\">−٢</span></sup> = ..........", "o": ["<span class=\"fr\"><span class=\"n\">٣</span><span class=\"d\">٥</span></span>", "<span class=\"fr\"><span class=\"n\">٥</span><span class=\"d\">٣</span></span>", "<span class=\"fr\"><span class=\"n\">٢٥</span><span class=\"d\">٩</span></span>", "<span class=\"fr\"><span class=\"n\">٩</span><span class=\"d\">٢٥</span></span>"], "c": 3, "s": "س<sup><span class=\"ng\">−٢</span></sup> = (<span class=\"fr\"><span class=\"n\">٣</span><span class=\"d\">٥</span></span>)<sup>٢</sup> = <span class=\"fr\"><span class=\"n\">٩</span><span class=\"d\">٢٥</span></span>."}, {"q": "عدد إذا ضُرب في ٣ ثم جُمع على الناتج ٦ ثم ضُرب في ٢ ثم طُرح منه ١٠ ثم قُسم الناتج على ٤ كان الناتج ٥ ، فما هو العدد؟", "o": ["٢", "٣", "٤", "٥"], "c": 1, "s": "الحل بالعكس: ٥ × ٤ = ٢٠ ← ٢٠ + ١٠ = ٣٠ ← ٣٠ ÷ ٢ = ١٥ ← ١٥ − ٦ = ٩ ← ٩ ÷ ٣ = ٣."}, {"q": "إذا كان س = <span class=\"rt\"><span class=\"ix\">٣</span><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\"><span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">ب<sup>١٢</sup></span></span></span></span> ، أوجد قيمة ب بدلالة س", "o": ["س<sup>٢</sup>", "<span class=\"rt\"><span class=\"ix\">٣</span><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>", "<span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>", "س<sup>٣</sup>"], "c": 2, "s": "<span class=\"rt\"><span class=\"ix\">٣</span><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\"><span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">ب<sup>١٢</sup></span></span></span></span> = ب<sup>٢</sup> (لأن ١٢ ÷ ٢ ÷ ٣ = ٢) ⟸ س = ب<sup>٢</sup> ⟸ ب = <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>."}, {"q": "إذا كان س<sup><span class=\"ng\">−٢</span></sup> = <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٢٥</span></span> فإن س = ..........", "o": ["<span class=\"ng\">±٥</span>", "٥", "<span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٥</span></span>", "<span class=\"ng\">±<span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٥</span></span></span>"], "c": 0, "s": "س<sup><span class=\"ng\">−٢</span></sup> = <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٢٥</span></span> ⟸ س<sup>٢</sup> = ٢٥ ⟸ س = ±٥."}, {"q": "إذا كان س<sup>٢</sup> = ٤٩ ، س عدد موجب، فإن قيمة المقدار (س + <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>) (س − <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>) = ..........", "o": ["٧", "٤٩", "٥٦", "٤٢"], "c": 3, "s": "(س + <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>)(س − <span class=\"rt\"><svg class=\"sg\" viewBox=\"0 0 10 20\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M10 12 L8 10.5 L5 19 L0 0.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></svg><span class=\"rd\">س</span></span>) = س<sup>٢</sup> − س. وبما أن س<sup>٢</sup> = ٤٩ و س موجب فإن س = ٧، إذن المقدار = ٤٩ − ٧ = ٤٢."}, {"q": "إذا كان س<sup>٣</sup> = ٥١٢ ، ما قيمة س؟", "o": ["٧", "٨", "٩", "٦٤"], "c": 1, "s": "٨ × ٨ × ٨ = ٥١٢ ⟸ س = ٨ (بالتجريب)."}, {"q": "ثلاثة أعداد صحيحة موجبة متتالية حاصل ضربها ٧٢٠ ، فما هو أصغر عدد؟", "o": ["٦", "٧", "٨", "٩"], "c": 2, "s": "بالتجريب: ٨ × ٩ × ١٠ = ٧٢٠ ، فأصغر عدد هو ٨."}, {"q": "ثلاثة أعداد زوجية ومتتالية مجموعها ٦٦ ، فما أصغر عدد منها؟", "o": ["٢٠", "٢٢", "٢٤", "٢٦"], "c": 0, "s": "نفرض الأعداد: س ، س + ٢ ، س + ٤ ⟸ ٣س + ٦ = ٦٦ ⟸ س = ٢٠ (والأعداد: ٢٠ ، ٢٢ ، ٢٤)."}, {"q": "عدد إذا أضفت إليه نصفه وربعه أصبح ٢٨ ، فإن العدد هو؟", "o": ["٨", "١٢", "١٤", "١٦"], "c": 3, "s": "س + <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٢</span></span> س + <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٤</span></span> س = <span class=\"fr\"><span class=\"n\">٧</span><span class=\"d\">٤</span></span> س = ٢٨ ⟸ س = ٢٨ × <span class=\"fr\"><span class=\"n\">٤</span><span class=\"d\">٧</span></span> = ١٦."}, {"q": "اشترى رجل ٣ ساعات، سعر الثانية ثلث سعر الأولى وسعر الثالثة سدس سعر الأولى ، ودفع ٩٠٠ ريال ، فكم سعر الساعة الأولى؟", "o": ["٥٠٠", "٦٠٠", "٧٠٠", "٨٠٠"], "c": 1, "s": "س + <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٣</span></span> س + <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٦</span></span> س = <span class=\"fr\"><span class=\"n\">٣</span><span class=\"d\">٢</span></span> س = ٩٠٠ ⟸ س = ٩٠٠ × <span class=\"fr\"><span class=\"n\">٢</span><span class=\"d\">٣</span></span> = ٦٠٠ ريال."}, {"q": "إذا كانت س من الأعداد الصحيحة الموجبة ، ١٦ أصغر من س<sup>٢</sup> و ٥س أصغر من ٢٨ فما قيمة س؟", "o": ["٥", "٤", "٣", "٦"], "c": 0, "s": "س<sup>٢</sup> > ١٦ ⟸ س > ٤ ، و ٥س < ٢٨ ⟸ س < ٥٫٦ ⟸ العدد الصحيح الوحيد هو س = ٥."}, {"q": "إذا كان <span class=\"fr\"><span class=\"n\">س</span><span class=\"d\">٥</span></span> + <span class=\"fr\"><span class=\"n\">ص</span><span class=\"d\">٥</span></span> = ٢٠ فإن القيم الممكنة لـ س ، ص هي؟", "o": ["س = ٤٠ ، ص = ٥٠", "س = ٦٠ ، ص = ٥٠", "س = ٧٠ ، ص = ٣٠", "س = ٢٠ ، ص = ٦٠"], "c": 2, "s": "<span class=\"fr\"><span class=\"n\">س + ص</span><span class=\"d\">٥</span></span> = ٢٠ ⟸ س + ص = ١٠٠ ، والمجموع ١٠٠ في الاختيار (س = ٧٠ ، ص = ٣٠) فقط."}, {"q": "إذا كان ١ + ٢ + ٣ + ٤ + ٥ + ٦ + س = ٢١ + ٢٢ + ٢٣ + ٢٤ + ٢٥ + ٢٦ ، أوجد قيمة س؟", "o": ["٩٠", "١٠٥", "١٤١", "١٢٠"], "c": 3, "s": "كل حد في الطرف الأيمن أكبر من نظيره في الطرف الأيسر بمقدار ٢٠ ، وعدد الحدود ٦ ⟸ س = ٦ × ٢٠ = ١٢٠."}, {"q": "شخص يقضي ثلث يومه في العمل وسدس يومه في الرياضة وثمن يومه في القراءة ، فكم ساعة قضى فيهم جميعاً؟", "o": ["١٤", "١٥", "١٦", "١٧"], "c": 1, "s": "اليوم ٢٤ ساعة: <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٣</span></span> × ٢٤ = ٨ ، <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٦</span></span> × ٢٤ = ٤ ، <span class=\"fr\"><span class=\"n\">١</span><span class=\"d\">٨</span></span> × ٢٤ = ٣ ⟸ ٨ + ٤ + ٣ = ١٥ ساعة."}];
+const TOTAL_SECONDS = 35 * 60;
+const LETTERS = ['أ','ب','ج','د'];
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toAr = v => String(v).replace(/\d/g, d => AR[d]);
+const KEY = 'mu3adalat-exam-v1';
+
+let answers, deadline, tick, submitted = false, startedAt;
+
+const $ = id => document.getElementById(id);
+const show = id => {
+  ['start','exam','resultSec'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+  window.scrollTo(0, 0);
+};
+
+/* حفظ التقدّم حتى لا يضيع إذا أعاد المتصفح تحميل الصفحة */
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({a: answers, d: deadline, s: startedAt})); } catch(e){} }
+function clearSaved(){ try { localStorage.removeItem(KEY); } catch(e){} }
+function loadSaved(){
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (r && Array.isArray(r.a) && r.a.length === QUESTIONS.length
+        && r.a.every(v => v === null || (Number.isInteger(v) && v >= 0 && v < 4))
+        && Number.isFinite(r.d) && Number.isFinite(r.s)) return r;
+  } catch(e){}
+  return null;
+}
+
+function bindNav(id, prefix){
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button[data-t]');
+    if (!b) return;
+    const t = $(prefix + b.dataset.t);
+    if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+}
+
+function countAnswered(){
+  $('ansCount').textContent = toAr(answers.filter(a => a !== null).length);
+}
+function paint(i){
+  $('q'+i).querySelectorAll('.opt').forEach((x, idx) => x.classList.toggle('sel', idx === answers[i]));
+  $('n'+i).classList.toggle('done', answers[i] !== null);
+}
+
+function buildQuestions(){
+  $('qlist').innerHTML = QUESTIONS.map((q,i) => `
+    <article class="qcard" id="q${i}">
+      <div class="qhead"><div class="qnum">${toAr(i+1)}</div><div class="qtext">${q.q}</div></div>
+      <div class="opts">
+        ${q.o.map((o,j) => `
+          <label class="opt" data-q="${i}" data-o="${j}">
+            <input type="radio" name="q${i}" value="${j}">
+            <span class="lt">${LETTERS[j]}</span><span class="ot">${o}</span>
+          </label>`).join('')}
+      </div>
+    </article>`).join('');
+  $('nav').innerHTML = QUESTIONS.map((_,i) => `<button type="button" id="n${i}" data-t="${i}">${toAr(i+1)}</button>`).join('');
+  document.querySelectorAll('#qlist .opt').forEach(l => {
+    l.addEventListener('click', e => {
+      e.preventDefault();
+      if (submitted) return;
+      const i = +l.dataset.q, j = +l.dataset.o;
+      answers[i] = j;
+      paint(i);
+      countAnswered();
+      save();
+    });
+  });
+}
+
+function fmt(sec){
+  sec = Math.max(0, sec);
+  const m = Math.floor(sec/60), s = sec % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function updateTimer(){
+  const left = Math.ceil((deadline - Date.now())/1000);
+  const t = $('timer');
+  t.textContent = toAr(fmt(left));
+  t.classList.toggle('low', left <= 300 && left > 60);
+  t.classList.toggle('crit', left <= 60);
+  if (left <= 0) finish(true);
+}
+
+function begin(saved){
+  answers = saved ? saved.a.slice() : Array(QUESTIONS.length).fill(null);
+  submitted = false;
+  buildQuestions();
+  answers.forEach((a, i) => { if (a !== null) paint(i); });
+  countAnswered();
+  startedAt = saved ? saved.s : Date.now();
+  deadline = saved ? saved.d : startedAt + TOTAL_SECONDS*1000;
+  save();
+  show('exam');
+  updateTimer();
+  clearInterval(tick);
+  tick = setInterval(updateTimer, 250);
+}
+
+function confirmSubmit(){
+  const left = answers.filter(a => a === null).length;
+  $('mTitle').textContent = 'تسليم الامتحان؟';
+  $('mText').textContent = left
+    ? `لم تُجِب عن ${toAr(left)} ${left === 1 ? 'سؤال' : left === 2 ? 'سؤالين' : left <= 10 ? 'أسئلة' : 'سؤالاً'}. هل تريد التسليم الآن؟`
+    : 'لقد أجبت عن جميع الأسئلة. هل تريد التسليم الآن؟';
+  $('modal').classList.remove('hidden');
+}
+
+function finish(auto){
+  if (submitted) return;
+  submitted = true;
+  clearInterval(tick);
+  clearSaved();
+  $('modal').classList.add('hidden');
+  const used = Math.min(TOTAL_SECONDS, Math.round((Date.now() - startedAt)/1000));
+  let right = 0, wrong = 0, skip = 0;
+  const cards = QUESTIONS.map((q,i) => {
+    const a = answers[i];
+    const st = a === null ? 'skip' : (a === q.c ? 'ok' : 'bad');
+    if (st === 'ok') right++; else if (st === 'bad') wrong++; else skip++;
+    const verdict = {ok:'إجابة صحيحة ✓', bad:'إجابة خاطئة ✗', skip:'لم تتم الإجابة'}[st];
+    return `
+    <article class="qcard locked" id="r${i}">
+      <div class="qhead"><div class="qnum">${toAr(i+1)}</div><div class="qtext">${q.q}</div></div>
+      <div class="opts">
+        ${q.o.map((o,j) => {
+          let cls = '';
+          if (j === q.c) cls = 'right'; else if (j === a) cls = 'wrong';
+          return `<div class="opt ${cls}"><span class="lt">${LETTERS[j]}</span><span class="ot">${o}</span></div>`;
+        }).join('')}
+      </div>
+      <div class="sol ${st}">
+        <div class="verdict ${st}">${verdict}${st !== 'ok' ? ' — الصحيحة: ' + LETTERS[q.c] : ''}</div>
+        <span class="tag">الحل:</span>${q.s}
+      </div>
+    </article>`;
+  });
+  $('review').innerHTML = cards.join('');
+  $('nav2').innerHTML = QUESTIONS.map((q,i) => {
+    const a = answers[i]; const st = a === null ? 'skip' : (a === q.c ? 'ok' : 'bad');
+    return `<button type="button" class="${st}" data-t="${i}">${toAr(i+1)}</button>`;
+  }).join('');
+  const pct = Math.round(right / QUESTIONS.length * 100);
+  const msg = pct >= 90 ? 'ممتاز! مستوى رائع 🌟' : pct >= 75 ? 'جيد جداً، استمر 👏' : pct >= 50 ? 'جيد، راجع الأسئلة التي أخطأت فيها' : 'تحتاج إلى مزيد من المراجعة، وستتحسن بالتدريب 💪';
+  $('resultBox').innerHTML = `
+    <div class="score">${toAr(right)} <small>من ${toAr(QUESTIONS.length)}</small></div>
+    <div class="msg"><b>${toAr(pct)}٪</b> — ${msg}</div>
+    <div class="stats">
+      <span class="chip ok">صحيحة: ${toAr(right)}</span>
+      <span class="chip bad">خاطئة: ${toAr(wrong)}</span>
+      <span class="chip skip">متروكة: ${toAr(skip)}</span>
+      <span class="chip t">الزمن المستغرق: ${toAr(fmt(used))}</span>
+    </div>
+    ${auto ? '<p class="autonote">انتهى الوقت وتم التسليم تلقائياً.</p>' : ''}`;
+  show('resultSec');
+}
+
+bindNav('nav', 'q');
+bindNav('nav2', 'r');
+$('startBtn').onclick = () => begin(null);
+$('submitBtn').onclick = confirmSubmit;
+$('submitTop').onclick = confirmSubmit;
+$('mYes').onclick = () => finish(false);
+$('mNo').onclick = () => $('modal').classList.add('hidden');
+$('retry1').onclick = $('retry2').onclick = () => show('start');
+
+/* عند العودة إلى الصفحة بعد قفل الشاشة أو التبديل بين التطبيقات يُحدَّث العدّاد فوراً */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tick && !submitted) updateTimer(); });
+window.addEventListener('pageshow', () => { if (tick && !submitted) updateTimer(); });
+
+/* استئناف امتحان بدأ قبل إعادة تحميل الصفحة */
+(function resume(){
+  const saved = loadSaved();
+  if (!saved) return;
+  if (saved.d > Date.now()) { begin(saved); }
+  else { answers = saved.a.slice(); startedAt = saved.s; finish(true); }
+})();
+</script>
+</body>
+</html>
