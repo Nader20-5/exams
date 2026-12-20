@@ -37,6 +37,7 @@ export function AdminDashboard({
   const router = useRouter();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
   const [authError, setAuthError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -98,7 +99,7 @@ export function AdminDashboard({
       const res = await fetch('/api/admin/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, rememberMe }),
       });
       const data = (await res.json()) as { error?: string };
       if (!res.ok) {
@@ -243,6 +244,28 @@ export function AdminDashboard({
                   autoComplete="current-password"
                 />
               </div>
+
+              <label
+                htmlFor="remember-me"
+                className="flex cursor-pointer items-start gap-2.5 select-none text-sm"
+              >
+                <input
+                  id="remember-me"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  disabled={!authConfigured || loggingIn}
+                  className="mt-1 h-4 w-4 shrink-0 accent-[var(--pri)]"
+                />
+                <span>
+                  <span className="block font-bold" style={{ color: 'var(--ink)' }}>
+                    تذكرني على هذا الجهاز
+                  </span>
+                  <span className="block text-xs" style={{ color: 'var(--mut)' }}>
+                    يبقى تسجيل الدخول محفوظاً لمدة ٩٠ يوماً حتى بعد إغلاق المتصفح
+                  </span>
+                </span>
+              </label>
 
               {authError ? (
                 <p className="m-0 text-sm font-bold" style={{ color: 'var(--bad-ink)' }}>

@@ -39,15 +39,19 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = (await readJsonBody(request)) as { password?: unknown } | null;
+    const body = (await readJsonBody(request)) as {
+      password?: unknown;
+      rememberMe?: unknown;
+    } | null;
     const password = typeof body?.password === 'string' ? body.password : '';
+    const rememberMe = Boolean(body?.rememberMe);
 
     if (!password || !verifyAdminPassword(password)) {
       return NextResponse.json({ error: 'كلمة المرور غير صحيحة.' }, { status: 401 });
     }
 
     const response = NextResponse.json({ ok: true });
-    attachAdminCookie(response, request);
+    attachAdminCookie(response, request, rememberMe);
     return response;
   } catch (err) {
     return handleApiError(err);
