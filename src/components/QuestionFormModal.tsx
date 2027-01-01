@@ -3,8 +3,8 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MathText } from './MathText';
-import { ARABIC_LETTERS } from '@/lib/math-format';
-import type { OptionIndex, Question } from '@/lib/types';
+import { getOptionLetters } from '@/lib/math-format';
+import type { ExamDirection, OptionIndex, Question, QuestionType } from '@/lib/types';
 
 type ActiveField = 'text' | 'opt0' | 'opt1' | 'opt2' | 'opt3' | 'solution';
 
@@ -55,6 +55,7 @@ const QUICK_SYMBOLS = ['±', '−', '×', '÷', '≠', '≤', '≥', '٪', '⟸'
 
 export function QuestionFormModal({
   open,
+  direction = 'rtl',
   initialQuestion,
   saving,
   error,
@@ -62,12 +63,17 @@ export function QuestionFormModal({
   onClose,
 }: {
   open: boolean;
+  direction?: ExamDirection;
   initialQuestion: Question | null;
   saving: boolean;
   error: string;
   onSave: (payload: Omit<Question, 'id'>) => void;
   onClose: () => void;
 }) {
+  const letters = getOptionLetters(direction);
+  const [qType, setQType] = useState<QuestionType>('mcq');
+  const [section, setSection] = useState('');
+  const [code, setCode] = useState('');
   const [text, setText] = useState('');
   const [options, setOptions] = useState<[string, string, string, string]>(['', '', '', '']);
   const [correctIndex, setCorrectIndex] = useState<OptionIndex>(0);
@@ -84,11 +90,21 @@ export function QuestionFormModal({
     setLocalError('');
     setActiveField('text');
     if (initialQuestion) {
+      setQType(initialQuestion.type ?? 'mcq');
+      setSection(initialQuestion.section ?? '');
+      setCode(initialQuestion.code ?? '');
       setText(initialQuestion.text);
-      setOptions([...initialQuestion.options] as [string, string, string, string]);
-      setCorrectIndex(initialQuestion.correctIndex);
+      setOptions(
+        initialQuestion.options
+          ? ([...initialQuestion.options] as [string, string, string, string])
+          : ['', '', '', '']
+      );
+      setCorrectIndex(initialQuestion.correctIndex ?? 0);
       setSolution(initialQuestion.solution);
     } else {
+      setQType('mcq');
+      setSection('');
+      setCode('');
       setText('');
       setOptions(['', '', '', '']);
       setCorrectIndex(0);
@@ -142,17 +158,33 @@ export function QuestionFormModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanText = text.trim();
-    const cleanOptions = options.map((o) => o.trim()) as [string, string, string, string];
     if (cleanText.length < 2) {
       setLocalError('يرجى كتابة نص السؤال.');
       return;
     }
+
+    if (qType === 'written') {
+      setLocalError('');
+      onSave({
+        type: 'written',
+        ...(section.trim() ? { section: section.trim() } : {}),
+        ...(code.trim() ? { code: code.trim() } : {}),
+        text: cleanText,
+        solution: solution.trim(),
+      });
+      return;
+    }
+
+    const cleanOptions = options.map((o) => o.trim()) as [string, string, string, string];
     if (cleanOptions.some((o) => o.length === 0)) {
       setLocalError('يرجى تعبئة جميع الاختيارات الأربعة.');
       return;
     }
     setLocalError('');
     onSave({
+      type: 'mcq',
+      ...(section.trim() ? { section: section.trim() } : {}),
+      ...(code.trim() ? { code: code.trim() } : {}),
       text: cleanText,
       options: cleanOptions,
       correctIndex,
@@ -187,52 +219,88 @@ export function QuestionFormModal({
           </button>
         </div>
 
-        {/* Math Helper Toolbar */}
-        <div
-          className="mb-4 rounded-xl p-3"
-          style={{ background: 'var(--sol-bg)', border: '1px solid var(--line)' }}
-        >
-          <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold" style={{ color: 'var(--mut)' }}>
-            <span>أدوات كتابة المعادلات (اضغط داخل أي خانة ثم اختر الرمز)</span>
-            <span className="rounded-md px-2 py-0.5" style={{ background: 'var(--card)', color: 'var(--pri-ink)' }}>
-              {activeField === 'text'
-                ? 'نص السؤال'
-                : activeField === 'solution'
-                  ? 'الحل'
-                  : `اختيار ${ARABIC_LETTERS[Number(activeField.replace('opt', ''))]}`}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {MATH_SNIPPETS.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                title={item.title}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => insertAtCursor(item.template, item.wrap)}
-                className="btn-subtle min-h-8 rounded-lg px-2.5 text-xs font-bold"
-                style={{ color: 'var(--pri-ink)' }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {QUICK_SYMBOLS.map((sym) => (
-              <button
-                key={sym}
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => insertAtCursor(sym)}
-                className="btn-subtle grid h-8 min-w-8 place-items-center rounded-lg px-2 text-sm font-bold"
-              >
-                {sym}
-              </button>
-            ))}
-          </div>
+        {/* Question type toggle */}
+        <div className="mb-4 flex gap-2">
+          <button
+            type="button"
+            onClick={() => setQType('mcq')}
+            className={`${qType === 'mcq' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-4 text-xs`}
+          >
+            اختيار من متعدد (MCQ)
+          </button>
+          <button
+            type="button"
+            onClick={() => setQType('written')}
+            className={`${qType === 'written' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-4 text-xs`}
+          >
+            سؤال مقالي / كتابي
+          </button>
         </div>
 
+        {/* Math Helper Toolbar */}
+        {direction === 'rtl' ? (
+          <div
+            className="mb-4 rounded-xl p-3"
+            style={{ background: 'var(--sol-bg)', border: '1px solid var(--line)' }}
+          >
+            <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold" style={{ color: 'var(--mut)' }}>
+              <span>أدوات كتابة المعادلات (اضغط داخل أي خانة ثم اختر الرمز)</span>
+              <span className="rounded-md px-2 py-0.5" style={{ background: 'var(--card)', color: 'var(--pri-ink)' }}>
+                {activeField === 'text'
+                  ? 'نص السؤال'
+                  : activeField === 'solution'
+                    ? 'الحل'
+                    : `اختيار ${letters[Number(activeField.replace('opt', ''))]}`}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {MATH_SNIPPETS.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  title={item.title}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertAtCursor(item.template, item.wrap)}
+                  className="btn-subtle min-h-8 rounded-lg px-2.5 text-xs font-bold"
+                  style={{ color: 'var(--pri-ink)' }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {QUICK_SYMBOLS.map((sym) => (
+                <button
+                  key={sym}
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => insertAtCursor(sym)}
+                  className="btn-subtle grid h-8 min-w-8 place-items-center rounded-lg px-2 text-sm font-bold"
+                >
+                  {sym}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Optional section */}
+          <div>
+            <label htmlFor="q-section" className="mb-1.5 block text-sm font-bold">
+              القسم / المحاضرة (اختياري)
+            </label>
+            <input
+              id="q-section"
+              dir={direction}
+              type="text"
+              className="field text-sm"
+              placeholder={direction === 'ltr' ? 'e.g. Lecture 1 · Software quality' : 'مثال: الدرس الأول'}
+              value={section}
+              onChange={(e) => setSection(e.target.value)}
+            />
+          </div>
+
           {/* Question text */}
           <div>
             <label htmlFor="q-text" className="mb-1.5 block text-sm font-bold">
@@ -240,19 +308,25 @@ export function QuestionFormModal({
             </label>
             <textarea
               id="q-text"
+              dir={direction}
               ref={(el) => {
                 refs.current.text = el;
               }}
               onFocus={() => setActiveField('text')}
               rows={3}
               className="field text-base"
-              placeholder="مثال: إذا كان [[fr:س|٥]] = ٣ فإن س = .........."
+              placeholder={
+                direction === 'ltr'
+                  ? 'Write the question text…'
+                  : 'مثال: إذا كان [[fr:س|٥]] = ٣ فإن س = ..........'
+              }
               value={text}
               onChange={(e) => setText(e.target.value)}
               required
             />
-            {text.trim() ? (
+            {text.trim() && text.includes('[[') ? (
               <div
+                dir={direction}
                 className="mt-2 rounded-xl px-3.5 py-2 text-base font-semibold"
                 style={{ background: 'var(--opt-bg)', border: '1px dashed var(--line)' }}
               >
@@ -264,94 +338,122 @@ export function QuestionFormModal({
             ) : null}
           </div>
 
-          {/* 4 Options */}
+          {/* Optional code snippet */}
           <div>
-            <div className="mb-2 flex items-center justify-between text-sm font-bold">
-              <span>الاختيارات الأربعة</span>
-              <span className="text-xs font-semibold" style={{ color: 'var(--ok-ink)' }}>
-                اضغط على الدائرة بجانب الإجابة الصحيحة
-              </span>
-            </div>
-            <div className="space-y-2.5">
-              {([0, 1, 2, 3] as OptionIndex[]).map((idx) => {
-                const fieldKey = `opt${idx}` as ActiveField;
-                const isCorrect = correctIndex === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="rounded-xl p-2.5"
-                    style={{
-                      border: `1.5px solid ${isCorrect ? 'var(--ok)' : 'var(--line)'}`,
-                      background: isCorrect ? 'var(--ok-bg)' : 'var(--opt-bg)',
-                    }}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setCorrectIndex(idx)}
-                        title={isCorrect ? 'هذه هي الإجابة الصحيحة' : 'تعيين كإجابة صحيحة'}
-                        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold"
-                        style={{
-                          background: isCorrect ? 'var(--ok)' : 'var(--lt-bg)',
-                          color: isCorrect ? '#fff' : 'var(--pri-ink)',
-                        }}
-                      >
-                        {ARABIC_LETTERS[idx]}
-                      </button>
-                      <input
-                        type="text"
-                        ref={(el) => {
-                          refs.current[fieldKey] = el;
-                        }}
-                        onFocus={() => setActiveField(fieldKey)}
-                        className="field min-h-10 py-2 text-sm"
-                        style={{ background: 'var(--card)' }}
-                        placeholder={`اكتب الاختيار ${ARABIC_LETTERS[idx]}`}
-                        value={options[idx]}
-                        onChange={(e) => setFieldValue(fieldKey, e.target.value)}
-                        required
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setCorrectIndex(idx)}
-                        className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold"
-                        style={{
-                          background: isCorrect ? 'var(--ok)' : 'var(--card)',
-                          color: isCorrect ? '#fff' : 'var(--mut)',
-                          border: `1px solid ${isCorrect ? 'var(--ok)' : 'var(--line)'}`,
-                        }}
-                      >
-                        {isCorrect ? 'صحيحة ✓' : 'تحديد كصح'}
-                      </button>
-                    </div>
-                    {options[idx].includes('[[') ? (
-                      <div className="mt-1.5 ps-10 text-sm">
-                        <span className="me-1.5 text-xs" style={{ color: 'var(--mut)' }}>
-                          معاينة:
-                        </span>
-                        <MathText text={options[idx]} />
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
+            <label htmlFor="q-code" className="mb-1.5 block text-sm font-bold">
+              كود برمجي / جدول نصي مرفق (اختياري)
+            </label>
+            <textarea
+              id="q-code"
+              dir="ltr"
+              rows={2}
+              className="field font-mono text-xs"
+              placeholder="def example(x): ..."
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+            />
           </div>
 
-          {/* Solution */}
+          {/* 4 Options for MCQ */}
+          {qType === 'mcq' ? (
+            <div>
+              <div className="mb-2 flex items-center justify-between text-sm font-bold">
+                <span>الاختيارات الأربعة</span>
+                <span className="text-xs font-semibold" style={{ color: 'var(--ok-ink)' }}>
+                  اضغط على الدائرة بجانب الإجابة الصحيحة
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {([0, 1, 2, 3] as OptionIndex[]).map((idx) => {
+                  const fieldKey = `opt${idx}` as ActiveField;
+                  const isCorrect = correctIndex === idx;
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl p-2.5"
+                      style={{
+                        border: `1.5px solid ${isCorrect ? 'var(--ok)' : 'var(--line)'}`,
+                        background: isCorrect ? 'var(--ok-bg)' : 'var(--opt-bg)',
+                      }}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => setCorrectIndex(idx)}
+                          title={isCorrect ? 'هذه هي الإجابة الصحيحة' : 'تعيين كإجابة صحيحة'}
+                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold"
+                          style={{
+                            background: isCorrect ? 'var(--ok)' : 'var(--lt-bg)',
+                            color: isCorrect ? '#fff' : 'var(--pri-ink)',
+                          }}
+                        >
+                          {letters[idx]}
+                        </button>
+                        <input
+                          type="text"
+                          dir={direction}
+                          ref={(el) => {
+                            refs.current[fieldKey] = el;
+                          }}
+                          onFocus={() => setActiveField(fieldKey)}
+                          className="field min-h-10 py-2 text-sm"
+                          style={{ background: 'var(--card)' }}
+                          placeholder={`Option ${letters[idx]}`}
+                          value={options[idx]}
+                          onChange={(e) => setFieldValue(fieldKey, e.target.value)}
+                          required
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setCorrectIndex(idx)}
+                          className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold"
+                          style={{
+                            background: isCorrect ? 'var(--ok)' : 'var(--card)',
+                            color: isCorrect ? '#fff' : 'var(--mut)',
+                            border: `1px solid ${isCorrect ? 'var(--ok)' : 'var(--line)'}`,
+                          }}
+                        >
+                          {isCorrect ? 'صحيحة ✓' : 'تحديد كصح'}
+                        </button>
+                      </div>
+                      {options[idx].includes('[[') ? (
+                        <div className="mt-1.5 ps-10 text-sm">
+                          <span className="me-1.5 text-xs" style={{ color: 'var(--mut)' }}>
+                            معاينة:
+                          </span>
+                          <MathText text={options[idx]} />
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {/* Solution / Model answer */}
           <div>
             <label htmlFor="q-solution" className="mb-1.5 block text-sm font-bold">
-              الحل المختصر (اختياري — يظهر للطالب بعد التسليم وفي صفحة النتائج)
+              {qType === 'written'
+                ? 'الإجابة النموذجية (تظهر للطالب بعد التسليم وفي النتائج)'
+                : 'الحل المختصر (اختياري — يظهر للطالب بعد التسليم وفي صفحة النتائج)'}
             </label>
             <textarea
               id="q-solution"
+              dir={direction}
               ref={(el) => {
                 refs.current.solution = el;
               }}
               onFocus={() => setActiveField('solution')}
-              rows={2}
+              rows={qType === 'written' ? 4 : 2}
               className="field text-sm"
-              placeholder="مثال: بضرب الطرفين في ٥ نحصل على س = ١٥"
+              placeholder={
+                qType === 'written'
+                  ? direction === 'ltr'
+                    ? 'Write the model answer…'
+                    : 'اكتب الإجابة النموذجية…'
+                  : 'مثال: بضرب الطرفين في ٥ نحصل على س = ١٥'
+              }
               value={solution}
               onChange={(e) => setSolution(e.target.value)}
             />

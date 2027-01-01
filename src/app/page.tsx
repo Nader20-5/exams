@@ -91,20 +91,32 @@ export default async function HomePage() {
                     ) : null}
 
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
-                        style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
-                      >
-                        <ListChecks className="h-3.5 w-3.5" />
-                        {toArabicDigits(exam.questions.length)} سؤال
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
-                        style={{ background: 'var(--info-bg)', color: 'var(--info-ink)' }}
-                      >
-                        <Clock className="h-3.5 w-3.5" />
-                        {toArabicDigits(exam.durationMinutes)} دقيقة
-                      </span>
+                      {(() => {
+                        const writtenCount = exam.questions.filter((q) => q.type === 'written').length;
+                        const mcqCount = exam.questions.length - writtenCount;
+                        return (
+                          <>
+                            <span
+                              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
+                              style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
+                            >
+                              <ListChecks className="h-3.5 w-3.5" />
+                              {mcqCount > 0 && writtenCount > 0
+                                ? `${toArabicDigits(mcqCount)} اختياري + ${toArabicDigits(writtenCount)} مقالي`
+                                : writtenCount > 0
+                                  ? `${toArabicDigits(writtenCount)} سؤال مقالي`
+                                  : `${toArabicDigits(exam.questions.length)} سؤال`}
+                            </span>
+                            <span
+                              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold"
+                              style={{ background: 'var(--info-bg)', color: 'var(--info-ink)' }}
+                            >
+                              <Clock className="h-3.5 w-3.5" />
+                              {toArabicDigits(exam.durationMinutes)} دقيقة
+                            </span>
+                          </>
+                        );
+                      })()}
                     </div>
                   </div>
 

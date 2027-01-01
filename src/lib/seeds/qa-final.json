@@ -1,0 +1,658 @@
+[
+  {
+    "id": "qa-fin-m01",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following is the main purpose of code reviews in software quality assurance?",
+    "options": [
+      "To enforce compliance with industry standards",
+      "To identify coding errors and ensure adherence to best practices",
+      "To evaluate system architecture and scalability requirements",
+      "To provide external validation of a product's functionality"
+    ],
+    "correctIndex": 1,
+    "solution": "Reviewers catch coding mistakes and deviations from agreed rules. (S4 p.9 + L2 p.16)"
+  },
+  {
+    "id": "qa-fin-m02",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following is NOT a software quality factor?",
+    "options": [
+      "Correctness",
+      "Usability",
+      "Reliability",
+      "None"
+    ],
+    "correctIndex": 3,
+    "solution": "All three are quality factors. (L2 p.5)"
+  },
+  {
+    "id": "qa-fin-m03",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which software quality factor ensures the ability to add new features with minimal code modification?",
+    "options": [
+      "Interoperability",
+      "Correctness",
+      "Efficiency",
+      "Maintainability"
+    ],
+    "correctIndex": 3,
+    "solution": "Closest choice. McCall calls adding features flexibility, omitted here. (L2 p.7)"
+  },
+  {
+    "id": "qa-fin-m04",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A company faces rising post-release defects and slow onboarding. Which approach best addresses both issues using error prevention principles?",
+    "options": [
+      "Adopt CI/CD pipelines and enforce code freezes before release",
+      "Apply agile sprints with peer reviews and verbal walkthroughs",
+      "Use detailed procedures, templates, and targeted staff training",
+      "Increase test coverage and automate regression testing"
+    ],
+    "correctIndex": 2,
+    "solution": "Templates prevent omissions and training helps new staff follow the same steps. (~L4 pp.4-6 + S1 p.17)"
+  },
+  {
+    "id": "qa-fin-m05",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "In which type of review does a developer present code or documentation to a group for constructive feedback?",
+    "options": [
+      "Code Review",
+      "Technical Review",
+      "Walkthrough",
+      "Audit"
+    ],
+    "correctIndex": 2,
+    "solution": "The author leads a walkthrough. (S4 p.22)"
+  },
+  {
+    "id": "qa-fin-m06",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A team uses SQA to test new features, monitor bottlenecks, and update software based on feedback. Which aspect is most aligned with process-oriented improvement?",
+    "options": [
+      "Testing new features before release",
+      "Monitoring the process to enhance efficiency",
+      "Completing maintenance within budget",
+      "Ensuring bug fixes do not introduce new defects"
+    ],
+    "correctIndex": 1,
+    "solution": "Tracking bottlenecks helps the team improve how it works. (L2 pp.18-19)"
+  },
+  {
+    "id": "qa-fin-m07",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "How does integration testing differ from unit testing, and why is it critical to test how different modules communicate?",
+    "options": [
+      "Integration testing focuses on individual components, while unit testing tests the entire system.",
+      "Integration testing checks the interaction between different modules, ensuring they work together as expected.",
+      "Unit testing verifies the end-user experience, while integration testing assesses performance.",
+      "Unit testing requires mock frameworks, whereas integration testing requires only the application code."
+    ],
+    "correctIndex": 1,
+    "solution": "A unit test isolates one component. Integration tests exercise interfaces between components. (S3 pp.20, 25)"
+  },
+  {
+    "id": "qa-fin-m08",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "In regression testing, why is it important to check that new changes do not cause problems in parts of the software that were already working?",
+    "options": [
+      "To ensure that new features do not break old features that were working fine before.",
+      "To make sure the software is handling the expected number of users correctly.",
+      "To verify that the system meets the business goals and functions as expected.",
+      "To find security issues that could be caused by the new changes."
+    ],
+    "correctIndex": 0,
+    "solution": "Regression tests check whether a change broke existing behavior. (S3 p.57 + L6 p.4)"
+  },
+  {
+    "id": "qa-fin-m09",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "What do the methods top-down, bottom-up, sandwich, and big-bang mean in testing, and what is their main goal?",
+    "options": [
+      "They are ways to test how many users the software can handle by checking single parts at different times.",
+      "They are only used in system testing and are not useful for checking how parts of the software connect.",
+      "They are used in regression testing to make sure new changes don’t break old features.",
+      "They are different methods for testing how software parts work together by connecting and testing them in a certain order."
+    ],
+    "correctIndex": 3,
+    "solution": "The strategies vary when and in what order modules are combined. (L6 p.6 + S3 p.25)"
+  },
+  {
+    "id": "qa-fin-m10",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which verification technique involves creating early models or mock-ups to explore assumptions?",
+    "options": [
+      "Walkthroughs",
+      "Reviews",
+      "Prototyping",
+      "Integration testing"
+    ],
+    "correctIndex": 2,
+    "solution": "A prototype tests assumptions early. (L3 pp.12-14)"
+  },
+  {
+    "id": "qa-fin-m11",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following best explains why verification is called a \"static\" process?",
+    "options": [
+      "It only uses real-time simulations",
+      "It is performed without executing the code",
+      "It measures the runtime performance of the product",
+      "It depends on feedback from end-users"
+    ],
+    "correctIndex": 1,
+    "solution": "Static checks require no execution. Verification can also use dynamic tests under the broader definition. (L6 p.13 + S4 pp.3-4)"
+  },
+  {
+    "id": "qa-fin-m12",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following artifacts is commonly reviewed during static testing to ensure traceability?",
+    "options": [
+      "Unit Test Results",
+      "Traceability Matrix Document",
+      "Deployment Script",
+      "Execution Log"
+    ],
+    "correctIndex": 1,
+    "solution": "The matrix links requirements to tests. (S5 Test Cases p.11)"
+  },
+  {
+    "id": "qa-fin-m13",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A development team is struggling with rework due to unclear business requirements. Which static testing technique should be applied early to address this?",
+    "options": [
+      "Unit Testing",
+      "Test Automation",
+      "Review of the Business Requirements Document",
+      "Load Testing"
+    ],
+    "correctIndex": 2,
+    "solution": "Review requirements before coding. (S4 pp.8, 13)"
+  },
+  {
+    "id": "qa-fin-m14",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Why is reviewing performance test scripts during static testing essential before executing them?",
+    "options": [
+      "To reduce runtime memory consumption",
+      "To avoid server crashes during testing",
+      "To monitor network bandwidth usage",
+      "To confirm logical completeness and goal alignment"
+    ],
+    "correctIndex": 3,
+    "solution": "Check the script against its goals. (S4 pp.5, 17)"
+  },
+  {
+    "id": "qa-fin-m15",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A test case fails to kill any mutants introduced into the code. What does this indicate?",
+    "options": [
+      "The mutants are invalid",
+      "The test suite may miss subtle errors",
+      "The code is highly secure",
+      "The function is not testable"
+    ],
+    "correctIndex": 1,
+    "solution": "Survivors may reveal weak tests. (~L5 p.11 / PIT)"
+  },
+  {
+    "id": "qa-fin-m16",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Why is white-box testing also called structural testing?",
+    "options": [
+      "Because it tests GUIs",
+      "Because it evaluates user behavior",
+      "Because it analyzes internal code structure",
+      "Because it focuses on documentation"
+    ],
+    "correctIndex": 2,
+    "solution": "White-box tests follow code structure. (S5 Ch.4 p.26)"
+  },
+  {
+    "id": "qa-fin-m17",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "What is the goal of path coverage in white-box testing?",
+    "options": [
+      "To test only one route of execution",
+      "To identify UI defects",
+      "To verify all possible execution paths",
+      "To measure user satisfaction"
+    ],
+    "correctIndex": 2,
+    "solution": "Aim to exercise every feasible path. (L7 pp.9-10)"
+  },
+  {
+    "id": "qa-fin-m18",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following best explains why Boundary Value Analysis is effective in catching errors?",
+    "options": [
+      "Most developers tend to write incorrect logic for conditions that apply to the middle of input ranges.",
+      "Boundary conditions are where off-by-one errors, incorrect comparisons, and logic bugs occur.",
+      "It ensures all possible input values are tested.",
+      "It avoids testing redundant input values"
+    ],
+    "correctIndex": 1,
+    "solution": "Values at and around a limit reveal mistakes such as using < instead of <=. (S5 Ch.4 pp.11-14)"
+  },
+  {
+    "id": "qa-fin-m19",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "What is the logic implemented by this function?",
+    "code": "def grant_access(fingerprint_valid, otp_valid):\n    if fingerprint_valid and otp_valid:\n        return \"Access Granted\"\n    else:\n        return \"Access Denied\"",
+    "options": [
+      "Access granted only if both fingerprint and OTP are valid",
+      "Access granted if either fingerprint or OTP is valid",
+      "Access granted if fingerprint is valid regardless of OTP",
+      "Access granted if OTP is valid regardless of fingerprint"
+    ],
+    "correctIndex": 0,
+    "solution": "AND requires two true inputs. Either false input denies access. (L7 p.11 + exam code)"
+  },
+  {
+    "id": "qa-fin-m20",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Suppose the function was mistakenly changed to use or instead of and. What security risk would this introduce?",
+    "code": "def grant_access(fingerprint_valid, otp_valid):\n    if fingerprint_valid and otp_valid:\n        return \"Access Granted\"\n    else:\n        return \"Access Denied\"",
+    "options": [
+      "No risk; access control remains strict",
+      "System will crash due to syntax error",
+      "Access denied for all users",
+      "Unauthorized access if either authentication factor passes"
+    ],
+    "correctIndex": 3,
+    "solution": "OR accepts either factor alone. A valid OTP with an invalid fingerprint would now grant access. (L7 p.11 + exam code)"
+  },
+  {
+    "id": "qa-fin-m21",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Why is the “Define” step essential in Six Sigma?",
+    "options": [
+      "To reduce team sizes",
+      "To avoid measuring unnecessary metrics",
+      "To clarify goals and identify areas needing improvement",
+      "To automate test execution"
+    ],
+    "correctIndex": 2,
+    "solution": "DMAIC starts by defining the problem, goals and scope. (~L4 p.3 / ASQ)"
+  },
+  {
+    "id": "qa-fin-m22",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which situation best reflects a company that has reached the highest CMMI maturity level?",
+    "options": [
+      "The team avoids writing processes to save time.",
+      "Lessons learned are collected but rarely used.",
+      "Projects succeed only when the most experienced staff are involved.",
+      "Every process is reviewed, improved, and updated based on performance data."
+    ],
+    "correctIndex": 3,
+    "solution": "Level 5 uses measurements to guide continuous improvement. (L4 p.10)"
+  },
+  {
+    "id": "qa-fin-m23",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "How does IEEE 12207 contribute to software engineering?",
+    "options": [
+      "It introduces Lean principles",
+      "It outlines lifecycle processes for consistency",
+      "It measures developer performance",
+      "It defines software pricing models"
+    ],
+    "correctIndex": 1,
+    "solution": "12207 defines software life cycle processes. (~L4 p.7 / ISO)"
+  },
+  {
+    "id": "qa-fin-m24",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Which of the following best describes the testing order in Bottom-Up Integration Testing?",
+    "options": [
+      "The highest-level modules are tested first, followed by the lowest-level ones.",
+      "The system is tested as a whole from the top down.",
+      "Testing starts from the lowest-level modules, progressing upward.",
+      "Modules are randomly tested without any specific order."
+    ],
+    "correctIndex": 2,
+    "solution": "Start with lower modules. Drivers can stand in for higher-level callers. (L6 p.6)"
+  },
+  {
+    "id": "qa-fin-m25",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "In which of the following integration strategies does testing of the complete system happen only at the end of the development process?",
+    "options": [
+      "Incremental Integration Testing",
+      "Big Bang Integration Testing",
+      "Top-Down Integration Testing",
+      "Bottom-Up Integration Testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Big bang combines the modules at the end. (L6 p.6)"
+  },
+  {
+    "id": "qa-fin-m26",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "During a high-traffic event, a system starts slowing down but doesn't crash. What testing type is this an example of?",
+    "options": [
+      "Load Testing",
+      "Stress Testing",
+      "Error Handling Test",
+      "Usability Testing"
+    ],
+    "correctIndex": 0,
+    "solution": "Assume expected traffic. Stress testing deliberately exceeds capacity. (~L6 p.12)"
+  },
+  {
+    "id": "qa-fin-m27",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A streaming platform simulates 10,000 users to test for performance degradation. What key focus area is being assessed?",
+    "options": [
+      "System scalability",
+      "Recovery time after failure",
+      "Resource utilization and response time",
+      "User experience during login"
+    ],
+    "correctIndex": 2,
+    "solution": "At a fixed load, track latency and resource use. (L6 pp.12-13 + S6 p.28)"
+  },
+  {
+    "id": "qa-fin-m28",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A banking app implements Smoke Tests to quickly verify basic features like user login and transaction processing after a new build. What type of failure would most likely be detected by Smoke Testing?",
+    "options": [
+      "Complete failure of the app due to missing or broken fundamental functionality",
+      "Performance degradation under high user load",
+      "Compatibility issues across different browsers",
+      "Advanced feature errors not affecting the core functions"
+    ],
+    "correctIndex": 0,
+    "solution": "Smoke tests check whether the build can perform essential operations. (~S6 pp.8, 19)"
+  },
+  {
+    "id": "qa-fin-m29",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "What is the primary goal of Security Testing in a payment system like Mastercard?",
+    "options": [
+      "To ensure the system recovers quickly after a crash",
+      "To check for vulnerabilities such as SQL injections and cross-site scripting (XSS)",
+      "To test the app’s response time under heavy load",
+      "To validate user login and transaction processing functionality"
+    ],
+    "correctIndex": 1,
+    "solution": "Security tests look for vulnerabilities. (L6 p.12 + S3 p.52)"
+  },
+  {
+    "id": "qa-fin-m30",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "After fixing a bug in the login functionality of a banking app, you would conduct Sanity Testing to:",
+    "options": [
+      "Verify that the bug fix works and does not affect other core functionalities",
+      "Check the security of user data during login",
+      "Ensure that the app performs under high traffic",
+      "Test all features of the app under peak load conditions"
+    ],
+    "correctIndex": 0,
+    "solution": "Sanity checks focus on the fix and nearby functions. (~S3 pp.56-57)"
+  },
+  {
+    "id": "qa-fin-m31",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A social media platform added features for high-resolution uploads and needs to ensure it handles high traffic, especially during rushes. Which testing should be prioritized to check if the platform can handle large user volumes without performance issues?",
+    "options": [
+      "Sanity Testing",
+      "Recovery Testing",
+      "Security Testing",
+      "Scalability Testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Scalability concerns performance as demand grows. (~L6 p.12 + S3 p.52)"
+  },
+  {
+    "id": "qa-fin-m32",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "After a bug fix in the payment gateway, the QA team tests login, product search, and checkout features to ensure nothing else broke. What kind of testing is this?",
+    "options": [
+      "Acceptance Testing",
+      "Regression Testing",
+      "Alpha Testing",
+      "Ad-hoc Testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Other workflows are being rechecked. (S3 p.57)"
+  },
+  {
+    "id": "qa-fin-m33",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "During system demo day, a client checks if a newly developed analytics dashboard aligns with the original business goals and gives sign-off. Which type of test is being performed?",
+    "options": [
+      "Exploratory Testing",
+      "Regression Testing",
+      "Acceptance Testing",
+      "Sanity Testing"
+    ],
+    "correctIndex": 2,
+    "solution": "Client sign-off confirms business fit. (S3 pp.37-38)"
+  },
+  {
+    "id": "qa-fin-m34",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A tester investigates a bug by randomly clicking UI elements and toggling settings without any documented test cases. What testing approach is this?",
+    "options": [
+      "Regression Testing",
+      "Beta Testing",
+      "Alpha Testing",
+      "Ad-hoc Testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Random, unscripted checks are ad hoc. (~S7 p.11)"
+  },
+  {
+    "id": "qa-fin-m35",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A project manager uses historical defect data to adjust sprint lengths and reassign QA resources based on module complexity. Which key benefit of defect metrics does this illustrate?",
+    "options": [
+      "Proactive Quality Management",
+      "Improved Decision Making",
+      "Customer Satisfaction",
+      "Risk Avoidance"
+    ],
+    "correctIndex": 1,
+    "solution": "Defect data guides staffing decisions. (S6 pp.27-28)"
+  },
+  {
+    "id": "qa-fin-m36",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A critical defect won’t affect live users now but will cause failure in a regulatory audit soon. It’s assigned medium priority. What should the team do?",
+    "options": [
+      "Raise priority to high due to audit risk",
+      "Keep medium priority since live users aren’t affected",
+      "Lower to low priority because it’s not urgent now",
+      "Fix later after other critical defects"
+    ],
+    "correctIndex": 0,
+    "solution": "The imminent audit raises the cost of delay. Priority reflects urgency. (S5 Bug pp.11-14 + S6 p.22)"
+  },
+  {
+    "id": "qa-fin-m37",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "________ measures how long defects have been open without being resolved.",
+    "options": [
+      "Defect reopen rate",
+      "Defect Resolution time",
+      "Defect Discovery Rate",
+      "None"
+    ],
+    "correctIndex": 3,
+    "solution": "Defect age is missing from the options. (~S6 p.28)"
+  },
+  {
+    "id": "qa-fin-m38",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "A QA team regularly analyzes defect trends and notices a spike in UI-related issues every third sprint. This leads to the adoption of UI testing automation. What benefit of defect metrics is demonstrated here?",
+    "options": [
+      "Customer Satisfaction",
+      "Proactive Quality Management",
+      "Process Improvement",
+      "Load Balancing"
+    ],
+    "correctIndex": 2,
+    "solution": "The team changes its testing process. The trend also helps the team act proactively, but the clearest result is a new automated UI testing practice. (S1 p.17 + S6 pp.27-28)"
+  },
+  {
+    "id": "qa-fin-m39",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "Why are mocked dependencies used in automated unit testing?",
+    "options": [
+      "To improve the visual appearance of test reports",
+      "To simulate user interface behavior across browsers",
+      "To replace external elements and keep the unit test isolated",
+      "To test the full integration of databases and APIs"
+    ],
+    "correctIndex": 2,
+    "solution": "Mocks simulate dependencies so the test can isolate the unit. (~S3 p.20)"
+  },
+  {
+    "id": "qa-fin-m40",
+    "type": "mcq",
+    "section": "Question One (40 marks)",
+    "marks": 1,
+    "text": "What is a common challenge teams must address to ensure automated testing remains efficient and reliable over time?",
+    "options": [
+      "Automation tools instantly provide 100% test coverage with no need for script updates.",
+      "Once automation is implemented, manual testing becomes unnecessary.",
+      "Poorly designed automated tests can become fragile and expensive to maintain, reducing long-term efficiency.",
+      "Automated tests always eliminate human errors without requiring ongoing review."
+    ],
+    "correctIndex": 2,
+    "solution": "Fragile scripts demand repeated repairs as the application changes. (S6 p.40 + L8 p.18)"
+  },
+  {
+    "id": "qa-fin-w01",
+    "type": "written",
+    "section": "Question Two · Part One",
+    "marks": 4,
+    "text": "A) Identify all test inputs required to achieve full path coverage of borrow_book. (4 Marks)",
+    "code": "def borrow_book(user_type, book_id,\n                borrow_code, days_requested):\n    if user_type == \"member\":\n        if book_id == \"B123\":\n            if borrow_code == \"XYZ789\":\n                if 1 <= days_requested <= 30:\n                    return \"Borrow Approved\"\n                else:\n                    return \"Invalid Borrow Duration\"\n            else:\n                return \"Invalid Borrow Code\"\n        else:\n            return \"Book Not Available\"\n    else:\n        return \"User Not Authorized\"",
+    "solution": "Test inputs (user_type, book_id, borrow_code, days -> Expected return):\n1. guest, B123, XYZ789, 15 -> User Not Authorized\n2. member, B999, XYZ789, 15 -> Book Not Available\n3. member, B123, BAD, 15 -> Invalid Borrow Code\n4. member, B123, XYZ789, 0 -> Invalid Borrow Duration\n5. member, B123, XYZ789, 31 -> Invalid Borrow Duration\n6. member, B123, XYZ789, 15 -> Borrow Approved\n\nFive returns, six traces: 0 and 31 give the same error, but at 0 Python skips the upper check. (Lecture 7, pp.9-10)"
+  },
+  {
+    "id": "qa-fin-w02",
+    "type": "written",
+    "section": "Question Two · Part One",
+    "marks": 4,
+    "text": "B) Define valid and invalid equivalence classes for user_type, book_id and borrow_code, with examples. (4 Marks)",
+    "code": "def borrow_book(user_type, book_id,\n                borrow_code, days_requested):\n    if user_type == \"member\":\n        if book_id == \"B123\":\n            if borrow_code == \"XYZ789\":\n                if 1 <= days_requested <= 30:\n                    return \"Borrow Approved\"\n                else:\n                    return \"Invalid Borrow Duration\"\n            else:\n                return \"Invalid Borrow Code\"\n        else:\n            return \"Book Not Available\"\n    else:\n        return \"User Not Authorized\"",
+    "solution": "- user_type: Valid = only \"member\" | Invalid = any other string (e.g., \"guest\", \"Member\")\n- book_id: Valid = only \"B123\" | Invalid = any other string (e.g., \"B999\", \"b123\")\n- borrow_code: Valid = only \"XYZ789\" | Invalid = any other string (e.g., \"BAD\", \"xyz789\")\n\nThe comparisons are case-sensitive. The empty string is invalid for all three. Test one invalid class at a time, keeping earlier inputs valid. (Section 5, Chapter 4, pp.5-10)"
+  },
+  {
+    "id": "qa-fin-w03",
+    "type": "written",
+    "section": "Question Two · Part One",
+    "marks": 4,
+    "text": "C) Identify the test inputs for days_requested that ensure full BVA coverage for valid borrow durations, and justify each output. (4 Marks)",
+    "code": "def borrow_book(user_type, book_id,\n                borrow_code, days_requested):\n    if user_type == \"member\":\n        if book_id == \"B123\":\n            if borrow_code == \"XYZ789\":\n                if 1 <= days_requested <= 30:\n                    return \"Borrow Approved\"\n                else:\n                    return \"Invalid Borrow Duration\"\n            else:\n                return \"Invalid Borrow Code\"\n        else:\n            return \"Book Not Available\"\n    else:\n        return \"User Not Authorized\"",
+    "solution": "Keep \"member\", \"B123\", \"XYZ789\" fixed:\n- -1, 0 -> Invalid Borrow Duration (Below the minimum of 1)\n- 1, 2 -> Borrow Approved (Inclusive minimum and next day)\n- 29, 30 -> Borrow Approved (Last two valid days)\n- 31, 32 -> Invalid Borrow Duration (Above the maximum of 30)\n\nTwo-value BVA needs 0, 1, 30, 31. The other four values complete the three-value method. Days are assumed to be integers. (Section 5, Chapter 4, pp.11-15)"
+  },
+  {
+    "id": "qa-fin-w04",
+    "type": "written",
+    "section": "Question Two · Part Two",
+    "marks": 2,
+    "text": "A) Calculate the Defect Density for both modules. (2 Marks)",
+    "code": "Module | Total LOC | Defects | Testing hours\nA | 8,000 | 32 | 40\nB | 5,000 | 45 | 30",
+    "solution": "Module A: 32 / 8 KLOC = 4 defects per KLOC\nModule B: 45 / 5 KLOC = 9 defects per KLOC\n\n(Section 6, pp.8, 28)"
+  },
+  {
+    "id": "qa-fin-w05",
+    "type": "written",
+    "section": "Question Two · Part Two",
+    "marks": 2,
+    "text": "B) Calculate the Defect Discovery Rate (defects per hour). (2 Marks)",
+    "code": "Module | Total LOC | Defects | Testing hours\nA | 8,000 | 32 | 40\nB | 5,000 | 45 | 30",
+    "solution": "Module A: 32 / 40 = 0.80 defects per hour\nModule B: 45 / 30 = 1.50 defects per hour\n\n(~Section 6, p.28)"
+  },
+  {
+    "id": "qa-fin-w06",
+    "type": "written",
+    "section": "Question Two · Part Two",
+    "marks": 2,
+    "text": "C) Interpret what the results imply about the quality and testability of each module. (2 Marks)",
+    "code": "Module | Total LOC | Defects | Testing hours\nA | 8,000 | 32 | 40\nB | 5,000 | 45 | 30",
+    "solution": "B has 2.25 times the defect density and 1.875 times the discovery rate of A.\n\nWith comparable testing, B appears more defect-prone, so review its failure patterns first. A has fewer reported defects per KLOC, but weaker coverage could hide faults.\n\nFaults in B may be easier to expose, more numerous, or both. Tools, test design and tester experience also affect the rate, so compare coverage and observability under similar conditions before ranking testability. (Section 6, pp.27-28; Lecture 2, p.7)"
+  }
+]

@@ -19,18 +19,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ConfirmModal } from './ConfirmModal';
-import { MathText } from './MathText';
+import { CodeBlock, MathText } from './MathText';
 import { QuestionFormModal } from './QuestionFormModal';
 import { StorageBanner } from './StorageBanner';
 import { ThemeToggle } from './ThemeToggle';
 import {
-  ARABIC_LETTERS,
   csvCell,
   formatArabicDateTime,
   formatDurationClock,
+  getOptionLetters,
   toArabicDigits,
 } from '@/lib/math-format';
-import type { Exam, Question, StorageStatus, Submission } from '@/lib/types';
+import type { Exam, ExamDirection, Question, StorageStatus, Submission } from '@/lib/types';
 
 type TabId = 'results' | 'questions' | 'settings';
 type SortMode = 'newest' | 'highest' | 'lowest' | 'name';
@@ -73,6 +73,7 @@ export function ExamAdminManager({
   // Settings form state
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [direction, setDirection] = useState<ExamDirection>('rtl');
   const [durationMinutes, setDurationMinutes] = useState('35');
   const [isActive, setIsActive] = useState(true);
   const [showSolutions, setShowSolutions] = useState(true);
@@ -103,6 +104,7 @@ export function ExamAdminManager({
 
       setTitle(data.exam.title);
       setDescription(data.exam.description);
+      setDirection(data.exam.direction ?? 'rtl');
       setDurationMinutes(String(data.exam.durationMinutes));
       setIsActive(data.exam.isActive);
       setShowSolutions(data.exam.showSolutions);
@@ -283,6 +285,7 @@ export function ExamAdminManager({
         body: JSON.stringify({
           title,
           description,
+          direction,
           durationMinutes: Number(durationMinutes),
           isActive,
           showSolutions,
@@ -374,6 +377,9 @@ export function ExamAdminManager({
       </div>
     );
   }
+
+  const examDir = exam.direction ?? 'rtl';
+  const examLetters = getOptionLetters(examDir);
 
   const badgeColors = (pct: number) => {
     if (pct >= 85) return { bg: 'var(--ok-bg)', fg: 'var(--ok-ink)' };
@@ -626,7 +632,9 @@ export function ExamAdminManager({
                                 className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-extrabold"
                                 style={{ background: bc.bg, color: bc.fg }}
                               >
-                                {toArabicDigits(s.score)}/{toArabicDigits(s.total)} ({toArabicDigits(s.percentage)}٪)
+                                {s.total > 0
+                                  ? `${toArabicDigits(s.score)}/${toArabicDigits(s.total)} (${toArabicDigits(s.percentage)}٪)`
+                                  : `${toArabicDigits(s.writtenAnswered ?? 0)}/${toArabicDigits(s.writtenTotal ?? 0)} مقالي`}
                               </span>
                             </td>
                             <td className="px-3 py-3 text-center font-bold" style={{ color: 'var(--ok-ink)' }}>
@@ -691,7 +699,9 @@ export function ExamAdminManager({
                             className="rounded-full px-2.5 py-0.5 text-xs font-extrabold"
                             style={{ background: bc.bg, color: bc.fg }}
                           >
-                            {toArabicDigits(s.score)}/{toArabicDigits(s.total)} ({toArabicDigits(s.percentage)}٪)
+                            {s.total > 0
+                              ? `${toArabicDigits(s.score)}/${toArabicDigits(s.total)} (${toArabicDigits(s.percentage)}٪)`
+                              : `${toArabicDigits(s.writtenAnswered ?? 0)}/${toArabicDigits(s.writtenTotal ?? 0)} مقالي`}
                           </span>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-1.5 text-xs font-bold">
@@ -780,16 +790,22 @@ export function ExamAdminManager({
             ) : (
               <div className="space-y-3">
                 {exam.questions.map((q, idx) => (
-                  <article key={q.id} className="surface-card p-4 sm:p-5">
+                  <article key={q.id} dir={examDir} className="surface-card p-4 sm:p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="flex min-w-0 flex-1 items-start gap-3">
                         <span
                           className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold"
                           style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
                         >
-                          {toArabicDigits(idx + 1)}
+                          {examDir === 'ltr' ? idx + 1 : toArabicDigits(idx + 1)}
                         </span>
                         <div className="min-w-0 flex-1 pt-0.5 text-base font-bold leading-relaxed">
+                          {q.section ? (
+                            <div className="mb-1 text-[11px] font-bold" style={{ color: 'var(--mut)' }}>
+                              {q.section}
+                              {q.type === 'written' ? ' · مقالي' : ''}
+                            </div>
+                          ) : null}
                           <MathText text={q.text} />
                         </div>
                       </div>
@@ -836,37 +852,48 @@ export function ExamAdminManager({
                       </div>
                     </div>
 
-                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                      {q.options.map((opt, optIdx) => {
-                        const isRight = optIdx === q.correctIndex;
-                        return (
-                          <div
-                            key={optIdx}
-                            className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm"
-                            style={{
-                              background: isRight ? 'var(--ok-bg)' : 'var(--opt-bg)',
-                              border: `1px solid ${isRight ? 'var(--ok)' : 'var(--line)'}`,
-                            }}
-                          >
-                            <span
-                              className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-extrabold"
+                    {q.code ? <CodeBlock code={q.code} /> : null}
+
+                    {q.type === 'written' ? (
+                      <div
+                        className="mt-3 rounded-xl px-3 py-2 text-xs font-bold"
+                        style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
+                      >
+                        {examDir === 'ltr' ? 'Written question (open text answer)' : 'سؤال مقالي (إجابة نصية)'}
+                      </div>
+                    ) : (
+                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {(q.options ?? []).map((opt, optIdx) => {
+                          const isRight = optIdx === q.correctIndex;
+                          return (
+                            <div
+                              key={optIdx}
+                              className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm"
                               style={{
-                                background: isRight ? 'var(--ok)' : 'var(--lt-bg)',
-                                color: isRight ? '#fff' : 'var(--pri-ink)',
+                                background: isRight ? 'var(--ok-bg)' : 'var(--opt-bg)',
+                                border: `1px solid ${isRight ? 'var(--ok)' : 'var(--line)'}`,
                               }}
                             >
-                              {ARABIC_LETTERS[optIdx]}
-                            </span>
-                            <span className="min-w-0 break-words font-semibold">
-                              <MathText text={opt} />
-                            </span>
-                            {isRight ? (
-                              <Check className="ms-auto h-4 w-4 shrink-0" style={{ color: 'var(--ok-ink)' }} />
-                            ) : null}
-                          </div>
-                        );
-                      })}
-                    </div>
+                              <span
+                                className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-extrabold"
+                                style={{
+                                  background: isRight ? 'var(--ok)' : 'var(--lt-bg)',
+                                  color: isRight ? '#fff' : 'var(--pri-ink)',
+                                }}
+                              >
+                                {examLetters[optIdx]}
+                              </span>
+                              <span className="min-w-0 break-words font-semibold">
+                                <MathText text={opt} />
+                              </span>
+                              {isRight ? (
+                                <Check className="ms-auto h-4 w-4 shrink-0" style={{ color: 'var(--ok-ink)' }} />
+                              ) : null}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
 
                     {q.solution ? (
                       <div
@@ -921,20 +948,36 @@ export function ExamAdminManager({
                 />
               </div>
 
-              <div>
-                <label htmlFor="s-duration" className="mb-1.5 block text-sm font-bold">
-                  المدة الزمنية (بالدقائق)
-                </label>
-                <input
-                  id="s-duration"
-                  type="number"
-                  min={1}
-                  max={240}
-                  className="field"
-                  value={durationMinutes}
-                  onChange={(e) => setDurationMinutes(e.target.value)}
-                  required
-                />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="s-duration" className="mb-1.5 block text-sm font-bold">
+                    المدة الزمنية (بالدقائق)
+                  </label>
+                  <input
+                    id="s-duration"
+                    type="number"
+                    min={1}
+                    max={360}
+                    className="field"
+                    value={durationMinutes}
+                    onChange={(e) => setDurationMinutes(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="s-dir" className="mb-1.5 block text-sm font-bold">
+                    اتجاه الأسئلة
+                  </label>
+                  <select
+                    id="s-dir"
+                    className="field"
+                    value={direction}
+                    onChange={(e) => setDirection(e.target.value as ExamDirection)}
+                  >
+                    <option value="rtl">عربي (من اليمين لليسار)</option>
+                    <option value="ltr">إنجليزي (من اليسار لليمين)</option>
+                  </select>
+                </div>
               </div>
 
               <div className="space-y-2.5 pt-1 text-sm">
@@ -1029,8 +1072,9 @@ export function ExamAdminManager({
 
             <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
               <span className="rounded-full px-3 py-1" style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}>
-                الدرجة: {toArabicDigits(selectedSub.score)} / {toArabicDigits(selectedSub.total)} (
-                {toArabicDigits(selectedSub.percentage)}٪)
+                {selectedSub.total > 0
+                  ? `الدرجة: ${toArabicDigits(selectedSub.score)} / ${toArabicDigits(selectedSub.total)} (${toArabicDigits(selectedSub.percentage)}٪)`
+                  : `المقالي المجاب: ${toArabicDigits(selectedSub.writtenAnswered ?? 0)} / ${toArabicDigits(selectedSub.writtenTotal ?? 0)}`}
               </span>
               <span className="rounded-full px-3 py-1" style={{ background: 'var(--ok-bg)', color: 'var(--ok-ink)' }}>
                 صحيحة: {toArabicDigits(selectedSub.rightCount)}
@@ -1056,7 +1100,7 @@ export function ExamAdminManager({
                 onClick={() => setDetailFilter('all')}
                 className={`${detailFilter === 'all' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-3.5 text-xs`}
               >
-                كل الأسئلة ({toArabicDigits(selectedSub.total)})
+                كل الأسئلة ({toArabicDigits(selectedSub.answers.length)})
               </button>
             </div>
 
@@ -1087,6 +1131,7 @@ export function ExamAdminManager({
                   return (
                     <div
                       key={ans.questionId}
+                      dir={examDir}
                       className="rounded-xl p-4"
                       style={{
                         background: 'var(--opt-bg)',
@@ -1099,51 +1144,67 @@ export function ExamAdminManager({
                           className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-extrabold"
                           style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
                         >
-                          {toArabicDigits(originalIdx + 1)}
+                          {examDir === 'ltr' ? originalIdx + 1 : toArabicDigits(originalIdx + 1)}
                         </span>
                         <div className="min-w-0 flex-1 text-sm font-bold leading-relaxed">
                           <MathText text={ans.questionText} />
                         </div>
                       </div>
 
-                      <div className="grid gap-1.5 text-sm sm:grid-cols-2">
-                        {ans.options.map((opt, optIdx) => {
-                          const isRight = optIdx === ans.correctIndex;
-                          const isPickedWrong = !isRight && optIdx === ans.selectedIndex;
-                          return (
-                            <div
-                              key={optIdx}
-                              className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5"
-                              style={{
-                                background: isRight
-                                  ? 'var(--ok-bg)'
-                                  : isPickedWrong
-                                    ? 'var(--bad-bg)'
-                                    : 'var(--card)',
-                                border: `1px solid ${
-                                  isRight ? 'var(--ok)' : isPickedWrong ? 'var(--bad)' : 'var(--line)'
-                                }`,
-                              }}
-                            >
-                              <div className="flex min-w-0 items-center gap-2">
-                                <span className="font-extrabold">{ARABIC_LETTERS[optIdx]})</span>
-                                <span className="min-w-0 break-words">
-                                  <MathText text={opt} />
-                                </span>
+                      {ans.code ? <CodeBlock code={ans.code} /> : null}
+
+                      {ans.type === 'written' ? (
+                        <div
+                          className="mt-2 rounded-lg px-3 py-2 text-xs"
+                          style={{ background: 'var(--card)', border: '1px solid var(--line)' }}
+                        >
+                          <b className="mb-1 block" style={{ color: 'var(--mut)' }}>
+                            {examDir === 'ltr' ? 'Student answer:' : 'إجابة الطالب:'}
+                          </b>
+                          <div className="whitespace-pre-wrap leading-relaxed">
+                            {ans.writtenAnswer || (examDir === 'ltr' ? '— (No answer)' : '— (لم يجب الطالب)')}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="grid gap-1.5 text-sm sm:grid-cols-2">
+                          {(ans.options ?? []).map((opt, optIdx) => {
+                            const isRight = optIdx === ans.correctIndex;
+                            const isPickedWrong = !isRight && optIdx === ans.selectedIndex;
+                            return (
+                              <div
+                                key={optIdx}
+                                className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5"
+                                style={{
+                                  background: isRight
+                                    ? 'var(--ok-bg)'
+                                    : isPickedWrong
+                                      ? 'var(--bad-bg)'
+                                      : 'var(--card)',
+                                  border: `1px solid ${
+                                    isRight ? 'var(--ok)' : isPickedWrong ? 'var(--bad)' : 'var(--line)'
+                                  }`,
+                                }}
+                              >
+                                <div className="flex min-w-0 items-center gap-2">
+                                  <span className="font-extrabold">{examLetters[optIdx]})</span>
+                                  <span className="min-w-0 break-words">
+                                    <MathText text={opt} />
+                                  </span>
+                                </div>
+                                {isRight ? (
+                                  <span className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--ok-ink)' }}>
+                                    الصح
+                                  </span>
+                                ) : isPickedWrong ? (
+                                  <span className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--bad-ink)' }}>
+                                    إجابة الطالب
+                                  </span>
+                                ) : null}
                               </div>
-                              {isRight ? (
-                                <span className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--ok-ink)' }}>
-                                  الصح
-                                </span>
-                              ) : isPickedWrong ? (
-                                <span className="shrink-0 text-[11px] font-bold" style={{ color: 'var(--bad-ink)' }}>
-                                  إجابة الطالب
-                                </span>
-                              ) : null}
-                            </div>
-                          );
-                        })}
-                      </div>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {ans.status === 'skip' ? (
                         <div className="mt-2 text-xs font-bold" style={{ color: 'var(--warn-ink)' }}>
@@ -1171,6 +1232,7 @@ export function ExamAdminManager({
 
       <QuestionFormModal
         open={qModalOpen}
+        direction={examDir}
         initialQuestion={editingQ}
         saving={savingQ}
         error={qError}

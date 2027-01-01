@@ -22,17 +22,22 @@ export async function GET() {
             ? Math.round(subs.reduce((acc, s) => acc + s.percentage, 0) / subs.length)
             : null;
 
+        const writtenCount = exam.questions.filter((q) => q.type === 'written').length;
+        const mcqCount = exam.questions.length - writtenCount;
         return {
           id: exam.id,
           slug: exam.slug,
           title: exam.title,
           description: exam.description,
+          direction: exam.direction ?? 'rtl',
           durationMinutes: exam.durationMinutes,
           isActive: exam.isActive,
           showSolutions: exam.showSolutions,
           createdAt: exam.createdAt,
           updatedAt: exam.updatedAt,
           questionCount: exam.questions.length,
+          mcqCount,
+          writtenCount,
           submissionCount: subs.length,
           averagePercentage: avg,
         };
@@ -72,6 +77,7 @@ export async function POST(request: Request) {
       slug,
       title: parsed.data.title,
       description: parsed.data.description,
+      direction: parsed.data.direction,
       durationMinutes: parsed.data.durationMinutes,
       isActive: parsed.data.isActive,
       showSolutions: parsed.data.showSolutions,

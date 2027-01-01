@@ -77,7 +77,48 @@ function renderNodes(nodes: MathNode[], keyPrefix: string): ReactNode[] {
   });
 }
 
+export function CodeBlock({ code }: { code: string }) {
+  return (
+    <pre
+      dir="ltr"
+      className="my-2.5 overflow-x-auto rounded-xl px-4 py-3 text-left font-mono text-[13px] leading-relaxed"
+      style={{
+        background: '#132638',
+        color: '#e6f6f2',
+        border: '1px solid var(--line)',
+      }}
+    >
+      <code>{code}</code>
+    </pre>
+  );
+}
+
 export function MathText({ text, className }: { text: string; className?: string }) {
-  const nodes = parseMathTokens(text);
-  return <span className={className}>{renderNodes(nodes, 'm')}</span>;
+  if (!text.includes('```')) {
+    const nodes = parseMathTokens(text);
+    const hasNewline = text.includes('\n');
+    return (
+      <span className={`${hasNewline ? 'whitespace-pre-line ' : ''}${className ?? ''}`}>
+        {renderNodes(nodes, 'm')}
+      </span>
+    );
+  }
+
+  const segments = text.split('```');
+  return (
+    <span className={`block ${className ?? ''}`}>
+      {segments.map((seg, i) => {
+        if (i % 2 === 1) {
+          return <CodeBlock key={`code-${i}`} code={seg.trim()} />;
+        }
+        const trimmed = seg.trim();
+        if (!trimmed) return null;
+        return (
+          <span key={`txt-${i}`} className="block whitespace-pre-line">
+            {renderNodes(parseMathTokens(trimmed), `m${i}`)}
+          </span>
+        );
+      })}
+    </span>
+  );
 }

@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import { handleApiError, readJsonBody } from '@/lib/http';
 import { resultMessage } from '@/lib/math-format';
 import { addSubmission, getExamBySlug } from '@/lib/store';
-import type { AnswerDetail, StudentResultResponse, Submission } from '@/lib/types';
+import type { AnswerDetail, AnswerStatus, StudentResultResponse, Submission } from '@/lib/types';
 import { validateSubmissionInput } from '@/lib/validation';
 
 export const dynamic = 'force-dynamic';
@@ -34,7 +34,8 @@ export async function POST(
       return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
-    const { studentName, answersByQuestionId, startedAt, autoSubmitted } = parsed.data;
+    const { studentName, answersByQuestionId, writtenByQuestionId, startedAt, autoSubmitted } =
+      parsed.data;
     const nowMs = Date.now();
     const maxSeconds = exam.durationMinutes * 60;
     const usedSeconds = startedAt
@@ -44,16 +45,50 @@ export async function POST(
     let rightCount = 0;
     let wrongCount = 0;
     let skippedCount = 0;
+    let mcqTotal = 0;
+    let writtenTotal = 0;
+    let writtenAnswered = 0;
 
     const answers: AnswerDetail[] = exam.questions.map((q) => {
+      if (q.type === 'written') {
+        writtenTotal += 1;
+        const written = (writtenByQuestionId[q.id] ?? '').trim();
+        let status: AnswerStatus;
+        if (written.length > 0) {
+          writtenAnswered += 1;
+          status = 'pending';
+        } else {
+          skippedCount += 1;
+          status = 'skip';
+        }
+        return {
+          questionId: q.id,
+          type: 'written',
+          ...(q.section ? { section: q.section } : {}),
+          ...(q.marks !== undefined ? { marks: q.marks } : {}),
+          ...(q.code ? { code: q.code } : {}),
+          questionText: q.text,
+          selectedIndex: null,
+          writtenAnswer: written || null,
+          status,
+          solution: q.solution,
+        };
+      }
+
+      mcqTotal += 1;
       const selected = answersByQuestionId[q.id] ?? null;
-      const status = selected === null ? 'skip' : selected === q.correctIndex ? 'ok' : 'bad';
+      const status: AnswerStatus =
+        selected === null ? 'skip' : selected === q.correctIndex ? 'ok' : 'bad';
       if (status === 'ok') rightCount += 1;
       else if (status === 'bad') wrongCount += 1;
       else skippedCount += 1;
 
       return {
         questionId: q.id,
+        type: 'mcq',
+        ...(q.section ? { section: q.section } : {}),
+        ...(q.marks !== undefined ? { marks: q.marks } : {}),
+        ...(q.code ? { code: q.code } : {}),
         questionText: q.text,
         options: q.options,
         selectedIndex: selected,
@@ -63,8 +98,12 @@ export async function POST(
       };
     });
 
-    const total = exam.questions.length;
-    const percentage = Math.round((rightCount / total) * 100);
+    const percentage =
+      mcqTotal > 0
+        ? Math.round((rightCount / mcqTotal) * 100)
+        : writtenTotal > 0
+          ? Math.round((writtenAnswered / writtenTotal) * 100)
+          : 0;
     const submittedAt = new Date(nowMs).toISOString();
 
     const submission: Submission = {
@@ -72,8 +111,11 @@ export async function POST(
       examId: exam.id,
       studentName,
       score: rightCount,
-      total,
+      total: mcqTotal,
       percentage,
+      mcqTotal,
+      writtenTotal,
+      writtenAnswered,
       rightCount,
       wrongCount,
       skippedCount,
@@ -85,13 +127,24 @@ export async function POST(
 
     await addSubmission(submission);
 
+    const msg =
+      mcqTotal > 0
+        ? resultMessage(percentage)
+        : writtenAnswered === writtenTotal
+          ? 'تم تسليم جميع الإجابات المقالية بنجاح! راجع الإجابات النموذجية بالأسفل.'
+          : 'تم تسليم إجاباتك! راجع الإجابات النموذجية بالأسفل.';
+
     const response: StudentResultResponse = {
       submissionId: submission.id,
       examTitle: exam.title,
+      direction: exam.direction ?? 'rtl',
       studentName: submission.studentName,
       score: submission.score,
       total: submission.total,
       percentage: submission.percentage,
+      mcqTotal,
+      writtenTotal,
+      writtenAnswered,
       rightCount: submission.rightCount,
       wrongCount: submission.wrongCount,
       skippedCount: submission.skippedCount,
@@ -99,13 +152,18 @@ export async function POST(
       autoSubmitted: submission.autoSubmitted,
       showSolutions: exam.showSolutions,
       submittedAt: submission.submittedAt,
-      message: resultMessage(percentage),
+      message: msg,
       answers: answers.map((a) => ({
         questionId: a.questionId,
+        type: a.type,
+        ...(a.section ? { section: a.section } : {}),
+        ...(a.marks !== undefined ? { marks: a.marks } : {}),
+        ...(a.code ? { code: a.code } : {}),
         questionText: a.questionText,
-        options: a.options,
+        ...(a.options ? { options: a.options } : {}),
         selectedIndex: a.selectedIndex,
-        correctIndex: a.correctIndex,
+        ...(a.correctIndex !== undefined ? { correctIndex: a.correctIndex } : {}),
+        ...(a.writtenAnswer !== undefined ? { writtenAnswer: a.writtenAnswer } : {}),
         status: a.status,
         solution: exam.showSolutions ? a.solution : undefined,
       })),

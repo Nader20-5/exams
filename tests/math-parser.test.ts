@@ -7,7 +7,7 @@ import {
   parseMathTokens,
   type MathNode,
 } from '../src/lib/math-format.ts';
-import { buildSeedExam } from '../src/lib/seed.ts';
+import { buildSeedExam, buildSeedExams } from '../src/lib/seed.ts';
 
 function collectText(nodes: MathNode[]): string[] {
   const out: string[] = [];
@@ -29,7 +29,7 @@ test('all 20 seed questions parse cleanly with zero leftover tokens or HTML', ()
   assert.equal(exam.durationMinutes, 35);
 
   for (const q of exam.questions) {
-    const fields = [q.text, ...q.options, q.solution];
+    const fields = [q.text, ...(q.options ?? []), q.solution];
     for (const field of fields) {
       const nodes = parseMathTokens(field);
       const texts = collectText(nodes).join('');
@@ -39,8 +39,8 @@ test('all 20 seed questions parse cleanly with zero leftover tokens or HTML', ()
       assert.ok(!field.includes('<svg'), `Raw HTML svg in ${q.id}: ${field}`);
       assert.ok(!field.includes('<sup>'), `Raw HTML sup in ${q.id}: ${field}`);
     }
-    assert.ok(q.correctIndex >= 0 && q.correctIndex <= 3);
-    assert.equal(q.options.length, 4);
+    assert.ok((q.correctIndex ?? -1) >= 0 && (q.correctIndex ?? -1) <= 3);
+    assert.equal(q.options?.length, 4);
   }
 });
 
@@ -68,6 +68,35 @@ test('incomplete tokens degrade safely as literal text without throwing', () => 
 test('csvCell protects against formula injection and escapes quotes', () => {
   assert.equal(csvCell('=SUM(A1:A2)'), `"'=SUM(A1:A2)"`);
   assert.equal(csvCell('أحمد "علي"'), `"أحمد ""علي"""`);
+});
+
+test('all 4 seed exams load cleanly with valid MCQ and written questions', () => {
+  const exams = buildSeedExams();
+  assert.equal(exams.length, 4);
+
+  const bySlug = new Map(exams.map((e) => [e.slug, e]));
+  assert.equal(bySlug.get('muadalat-exam')?.questions.length, 20);
+  assert.equal(bySlug.get('qa-final')?.questions.length, 46);
+  assert.equal(bySlug.get('qa-mcq')?.questions.length, 345);
+  assert.equal(bySlug.get('qa-written')?.questions.length, 22);
+
+  for (const exam of exams) {
+    assert.ok(exam.id && exam.slug && exam.title);
+    const ids = new Set<string>();
+    for (const q of exam.questions) {
+      assert.ok(!ids.has(q.id), `Duplicate id ${q.id} in ${exam.slug}`);
+      ids.add(q.id);
+      assert.ok(q.text.trim().length > 0);
+      if (q.type === 'written') {
+        assert.ok(q.solution.trim().length > 0, `Missing model answer in ${q.id}`);
+      } else {
+        assert.equal(q.options?.length, 4, `Expected 4 options in ${q.id}`);
+        assert.ok(q.correctIndex !== undefined && q.correctIndex >= 0 && q.correctIndex <= 3);
+      }
+      assert.ok(!q.text.includes('&lt;'), `Undecoded entity in ${q.id}`);
+      assert.ok(!q.solution.includes('&lt;'), `Undecoded entity in ${q.id} solution`);
+    }
+  }
 });
 
 test('generateSlug creates valid URL-safe slug for Arabic titles', () => {

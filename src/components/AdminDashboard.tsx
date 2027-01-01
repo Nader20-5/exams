@@ -49,6 +49,7 @@ export function AdminDashboard({
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newDesc, setNewDesc] = useState('');
+  const [newDirection, setNewDirection] = useState<'rtl' | 'ltr'>('rtl');
   const [newDuration, setNewDuration] = useState('30');
   const [newActive, setNewActive] = useState(true);
   const [newShowSolutions, setNewShowSolutions] = useState(true);
@@ -131,6 +132,7 @@ export function AdminDashboard({
         body: JSON.stringify({
           title: newTitle,
           description: newDesc,
+          direction: newDirection,
           durationMinutes: Number(newDuration),
           isActive: newActive,
           showSolutions: newShowSolutions,
@@ -143,6 +145,7 @@ export function AdminDashboard({
       setCreateOpen(false);
       setNewTitle('');
       setNewDesc('');
+      setNewDirection('rtl');
       setNewDuration('30');
       setNewActive(true);
       setNewShowSolutions(true);
@@ -580,20 +583,36 @@ export function AdminDashboard({
                 />
               </div>
 
-              <div>
-                <label htmlFor="exam-duration" className="mb-1.5 block text-sm font-bold">
-                  المدة الزمنية (بالدقائق)
-                </label>
-                <input
-                  id="exam-duration"
-                  type="number"
-                  min={1}
-                  max={240}
-                  className="field"
-                  value={newDuration}
-                  onChange={(e) => setNewDuration(e.target.value)}
-                  required
-                />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="exam-duration" className="mb-1.5 block text-sm font-bold">
+                    المدة الزمنية (بالدقائق)
+                  </label>
+                  <input
+                    id="exam-duration"
+                    type="number"
+                    min={1}
+                    max={360}
+                    className="field"
+                    value={newDuration}
+                    onChange={(e) => setNewDuration(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="exam-dir" className="mb-1.5 block text-sm font-bold">
+                    اتجاه الأسئلة
+                  </label>
+                  <select
+                    id="exam-dir"
+                    className="field"
+                    value={newDirection}
+                    onChange={(e) => setNewDirection(e.target.value as 'rtl' | 'ltr')}
+                  >
+                    <option value="rtl">عربي (من اليمين لليسار)</option>
+                    <option value="ltr">إنجليزي (من اليسار لليمين)</option>
+                  </select>
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-4 pt-1 text-sm">

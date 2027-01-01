@@ -24,13 +24,18 @@ export async function GET(
       slug: exam.slug,
       title: exam.title,
       description: exam.description,
+      direction: exam.direction ?? 'rtl',
       durationMinutes: exam.durationMinutes,
       isActive: exam.isActive,
       showSolutions: exam.showSolutions,
       questions: exam.questions.map((q) => ({
         id: q.id,
+        type: q.type ?? 'mcq',
+        ...(q.section ? { section: q.section } : {}),
+        ...(q.marks !== undefined ? { marks: q.marks } : {}),
+        ...(q.code ? { code: q.code } : {}),
         text: q.text,
-        options: q.options,
+        ...(q.type === 'written' ? {} : { options: q.options }),
       })),
     };
 

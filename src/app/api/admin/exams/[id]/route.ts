@@ -57,6 +57,7 @@ export async function PATCH(
     const merged = {
       title: body.title ?? exam.title,
       description: body.description ?? exam.description,
+      direction: body.direction ?? exam.direction ?? 'rtl',
       durationMinutes: body.durationMinutes ?? exam.durationMinutes,
       isActive: body.isActive ?? exam.isActive,
       showSolutions: body.showSolutions ?? exam.showSolutions,

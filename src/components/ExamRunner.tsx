@@ -2,22 +2,23 @@
 
 import { ArrowRight, Check, User, X } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ConfirmModal } from './ConfirmModal';
-import { MathText } from './MathText';
+import { CodeBlock, MathText } from './MathText';
 import { ThemeToggle } from './ThemeToggle';
 import {
-  ARABIC_LETTERS,
   formatDurationClock,
+  getOptionLetters,
   toArabicDigits,
 } from '@/lib/math-format';
-import type { PublicExamDetail, StudentResultResponse } from '@/lib/types';
+import type { PublicExamDetail, PublicQuestion, StudentResultResponse } from '@/lib/types';
 
 type Phase = 'start' | 'exam' | 'result';
 
 interface SavedDraft {
   studentName: string;
   answers: Record<string, number | null>;
+  writtenAnswers?: Record<string, string>;
   startedAt: number;
   deadline: number;
 }
@@ -30,15 +31,136 @@ function unansweredPhrase(count: number): string {
   return `لم تُجِب عن ${ar} سؤالاً. هل تريد التسليم الآن؟`;
 }
 
+const QuestionCard = memo(function QuestionCard({
+  question,
+  index,
+  direction,
+  letters,
+  selectedOption,
+  writtenValue,
+  onSelectOption,
+  onChangeWritten,
+}: {
+  question: PublicQuestion;
+  index: number;
+  direction: 'rtl' | 'ltr';
+  letters: readonly string[];
+  selectedOption: number | null | undefined;
+  writtenValue: string;
+  onSelectOption: (questionId: string, optionIndex: number) => void;
+  onChangeWritten: (questionId: string, value: string) => void;
+}) {
+  const isWritten = question.type === 'written';
+  const isLtr = direction === 'ltr';
+
+  return (
+    <article
+      id={`q${index}`}
+      dir={direction}
+      className="surface-card p-4 sm:p-5"
+      style={{ scrollMarginTop: 'calc(140px + env(safe-area-inset-top, 0px))' }}
+    >
+      {question.section || question.marks !== undefined ? (
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          {question.section ? (
+            <span
+              className="rounded-full px-2.5 py-0.5"
+              style={{ background: 'var(--sol-bg)', color: 'var(--mut)' }}
+            >
+              {question.section}
+            </span>
+          ) : (
+            <span />
+          )}
+          {question.marks !== undefined ? (
+            <span style={{ color: 'var(--pri-ink)' }}>
+              {isLtr ? `${question.marks} ${question.marks === 1 ? 'mark' : 'marks'}` : `${toArabicDigits(question.marks)} درجة`}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="flex items-start gap-3">
+        <div
+          className="grid h-9 w-9 flex-none place-items-center rounded-full text-sm font-extrabold"
+          style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
+        >
+          {isLtr ? index + 1 : toArabicDigits(index + 1)}
+        </div>
+        <div className="min-w-0 flex-1 pt-0.5 text-base font-semibold leading-relaxed sm:text-[1.1rem]">
+          <MathText text={question.text} />
+        </div>
+      </div>
+
+      {question.code ? <CodeBlock code={question.code} /> : null}
+
+      {isWritten ? (
+        <div className="mt-3.5">
+          <textarea
+            dir={direction}
+            rows={5}
+            className="field text-sm leading-relaxed"
+            placeholder={isLtr ? 'Write your answer here…' : 'اكتب إجابتك هنا…'}
+            value={writtenValue}
+            onChange={(e) => onChangeWritten(question.id, e.target.value)}
+          />
+        </div>
+      ) : (
+        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+          {(question.options ?? []).map((opt, optIdx) => {
+            const isSel = selectedOption === optIdx;
+            return (
+              <button
+                key={optIdx}
+                type="button"
+                onClick={() => onSelectOption(question.id, optIdx)}
+                className="flex min-h-[50px] items-center gap-2.5 rounded-xl px-3 py-2 text-start text-[1rem] transition-colors"
+                style={{
+                  border: `1.5px solid ${isSel ? 'var(--pri)' : 'var(--line)'}`,
+                  background: isSel ? 'var(--pri-l)' : 'var(--opt-bg)',
+                  color: 'var(--ink)',
+                }}
+              >
+                <span
+                  className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full text-sm font-extrabold"
+                  style={{
+                    background: isSel ? 'var(--pri)' : 'var(--lt-bg)',
+                    color: isSel ? 'var(--on-pri)' : 'var(--pri-ink)',
+                  }}
+                >
+                  {letters[optIdx]}
+                </span>
+                <span className="min-w-0 break-words">
+                  <MathText text={opt} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </article>
+  );
+});
+
 export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
   const draftKey = `exam-draft-${exam.id}-v1`;
   const resultKey = `exam-last-result-${exam.id}-v1`;
   const totalSeconds = exam.durationMinutes * 60;
+  const direction = exam.direction ?? 'rtl';
+  const isLtr = direction === 'ltr';
+  const letters = getOptionLetters(direction);
+
+  const mcqCount = useMemo(
+    () => exam.questions.filter((q) => q.type !== 'written').length,
+    [exam.questions]
+  );
+  const writtenCount = exam.questions.length - mcqCount;
 
   const [phase, setPhase] = useState<Phase>('start');
   const [studentName, setStudentName] = useState('');
   const [nameError, setNameError] = useState('');
   const [answers, setAnswers] = useState<Record<string, number | null>>({});
+  const [writtenAnswers, setWrittenAnswers] = useState<Record<string, string>>({});
   const [startedAt, setStartedAt] = useState<number>(0);
   const [deadline, setDeadline] = useState<number>(0);
   const [secondsLeft, setSecondsLeft] = useState<number>(totalSeconds);
@@ -51,11 +173,13 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
 
   const submittingRef = useRef(false);
   const answersRef = useRef(answers);
+  const writtenAnswersRef = useRef(writtenAnswers);
   const studentNameRef = useRef(studentName);
   const startedAtRef = useRef(startedAt);
   const deadlineRef = useRef(deadline);
 
   answersRef.current = answers;
+  writtenAnswersRef.current = writtenAnswers;
   studentNameRef.current = studentName;
   startedAtRef.current = startedAt;
   deadlineRef.current = deadline;
@@ -80,7 +204,15 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
   }, [draftKey]);
 
   const submitExam = useCallback(
-    async (autoSubmitted: boolean, override?: { name: string; ans: Record<string, number | null>; start: number }) => {
+    async (
+      autoSubmitted: boolean,
+      override?: {
+        name: string;
+        ans: Record<string, number | null>;
+        written?: Record<string, string>;
+        start: number;
+      }
+    ) => {
       if (submittingRef.current) return;
       submittingRef.current = true;
       setSubmitting(true);
@@ -89,6 +221,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
 
       const finalName = (override?.name ?? studentNameRef.current).trim();
       const finalAnswers = override?.ans ?? answersRef.current;
+      const finalWritten = override?.written ?? writtenAnswersRef.current;
       const finalStart = override?.start ?? startedAtRef.current;
 
       try {
@@ -98,6 +231,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
           body: JSON.stringify({
             studentName: finalName,
             answers: finalAnswers,
+            writtenAnswers: finalWritten,
             startedAt: finalStart,
             autoSubmitted,
           }),
@@ -142,8 +276,13 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
           Number.isFinite(parsed.startedAt) &&
           Number.isFinite(parsed.deadline)
         ) {
+          const restoredWritten =
+            parsed.writtenAnswers && typeof parsed.writtenAnswers === 'object'
+              ? parsed.writtenAnswers
+              : {};
           setStudentName(parsed.studentName);
           setAnswers(parsed.answers);
+          setWrittenAnswers(restoredWritten);
           setStartedAt(parsed.startedAt);
           setDeadline(parsed.deadline);
           if (parsed.deadline > Date.now()) {
@@ -155,6 +294,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
             void submitExam(true, {
               name: parsed.studentName,
               ans: parsed.answers,
+              written: restoredWritten,
               start: parsed.startedAt,
             });
           }
@@ -218,10 +358,15 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
     const now = Date.now();
     const nextDeadline = now + totalSeconds * 1000;
     const emptyAnswers: Record<string, number | null> = {};
-    for (const q of exam.questions) emptyAnswers[q.id] = null;
+    const emptyWritten: Record<string, string> = {};
+    for (const q of exam.questions) {
+      if (q.type === 'written') emptyWritten[q.id] = '';
+      else emptyAnswers[q.id] = null;
+    }
 
     setStudentName(cleaned);
     setAnswers(emptyAnswers);
+    setWrittenAnswers(emptyWritten);
     setStartedAt(now);
     setDeadline(nextDeadline);
     setSecondsLeft(totalSeconds);
@@ -234,6 +379,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
     saveDraft({
       studentName: cleaned,
       answers: emptyAnswers,
+      writtenAnswers: emptyWritten,
       startedAt: now,
       deadline: nextDeadline,
     });
@@ -241,19 +387,41 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const selectOption = (questionId: string, optionIndex: number) => {
-    if (submitting) return;
-    setAnswers((prev) => {
-      const next = { ...prev, [questionId]: optionIndex };
-      saveDraft({
-        studentName: studentNameRef.current,
-        answers: next,
-        startedAt: startedAtRef.current,
-        deadline: deadlineRef.current,
+  const selectOption = useCallback(
+    (questionId: string, optionIndex: number) => {
+      if (submittingRef.current) return;
+      setAnswers((prev) => {
+        const next = { ...prev, [questionId]: optionIndex };
+        saveDraft({
+          studentName: studentNameRef.current,
+          answers: next,
+          writtenAnswers: writtenAnswersRef.current,
+          startedAt: startedAtRef.current,
+          deadline: deadlineRef.current,
+        });
+        return next;
       });
-      return next;
-    });
-  };
+    },
+    [saveDraft]
+  );
+
+  const changeWritten = useCallback(
+    (questionId: string, value: string) => {
+      if (submittingRef.current) return;
+      setWrittenAnswers((prev) => {
+        const next = { ...prev, [questionId]: value };
+        saveDraft({
+          studentName: studentNameRef.current,
+          answers: answersRef.current,
+          writtenAnswers: next,
+          startedAt: startedAtRef.current,
+          deadline: deadlineRef.current,
+        });
+        return next;
+      });
+    },
+    [saveDraft]
+  );
 
   const scrollToCard = (prefix: string, index: number) => {
     const el = document.getElementById(`${prefix}${index}`);
@@ -269,14 +437,18 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
     }
     setResult(null);
     setAnswers({});
+    setWrittenAnswers({});
     setSubmitError('');
     setPhase('start');
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const answeredCount = exam.questions.filter(
-    (q) => answers[q.id] !== null && answers[q.id] !== undefined
-  ).length;
+  const isQuestionAnswered = (q: PublicQuestion) => {
+    if (q.type === 'written') return (writtenAnswers[q.id] ?? '').trim().length > 0;
+    return answers[q.id] !== null && answers[q.id] !== undefined;
+  };
+
+  const answeredCount = exam.questions.filter(isQuestionAnswered).length;
   const unansweredCount = exam.questions.length - answeredCount;
   const lowThreshold = Math.min(300, Math.floor(totalSeconds * 0.2));
   const timerState =
@@ -309,7 +481,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
         </header>
 
         <main className="mx-auto max-w-[860px] px-4 py-6 pb-16">
-          <div className="hero-banner px-6 py-8 text-center">
+          <div className="hero-banner px-6 py-8 text-center" dir={direction}>
             <h1 className="m-0 text-3xl font-black leading-snug">{exam.title}</h1>
             {exam.description ? (
               <p className="mt-2 mb-0 text-base opacity-92">{exam.description}</p>
@@ -334,11 +506,19 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
               </span>
             </div>
             <div className="surface-card p-3.5 text-center">
-              <b className="block text-2xl font-black" style={{ color: 'var(--pri-ink)' }}>
-                {toArabicDigits(4)}
+              <b className="block text-xl font-black leading-8" style={{ color: 'var(--pri-ink)' }}>
+                {mcqCount > 0 && writtenCount > 0
+                  ? `${toArabicDigits(mcqCount)} + ${toArabicDigits(writtenCount)}`
+                  : writtenCount > 0
+                    ? 'مقالي'
+                    : toArabicDigits(4)}
               </b>
               <span className="text-sm" style={{ color: 'var(--mut)' }}>
-                اختيارات لكل سؤال
+                {mcqCount > 0 && writtenCount > 0
+                  ? 'اختياري + مقالي'
+                  : writtenCount > 0
+                    ? 'أسئلة كتابية'
+                    : 'اختيارات لكل سؤال'}
               </span>
             </div>
           </div>
@@ -356,7 +536,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
               <li>عند انتهاء الوقت يُسلَّم الامتحان تلقائياً بما أجبت عنه.</li>
               <li>
                 {exam.showSolutions
-                  ? 'بعد التسليم تظهر النتيجة مع الحل المختصر لكل سؤال.'
+                  ? 'بعد التسليم تظهر النتيجة مع الحل أو الإجابة النموذجية لكل سؤال.'
                   : 'بعد التسليم تظهر نتيجتك وتفاصيل الإجابات الصحيحة والخاطئة.'}
               </li>
             </ul>
@@ -403,6 +583,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
 
   /* ---------- EXAM SCREEN ---------- */
   if (phase === 'exam') {
+    const tooManyForWrap = exam.questions.length > 60;
     return (
       <div className="min-h-screen">
         <div className="sticky-bar">
@@ -448,9 +629,13 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
             </button>
           </div>
 
-          <div className="nav-strip mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 pb-2 sm:flex-wrap sm:overflow-visible">
+          <div
+            className={`nav-strip mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 pb-2 ${
+              tooManyForWrap ? '' : 'sm:flex-wrap sm:overflow-visible'
+            }`}
+          >
             {exam.questions.map((q, idx) => {
-              const done = answers[q.id] !== null && answers[q.id] !== undefined;
+              const done = isQuestionAnswered(q);
               return (
                 <button
                   key={q.id}
@@ -463,7 +648,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
                     color: done ? 'var(--on-pri)' : 'var(--mut)',
                   }}
                 >
-                  {toArabicDigits(idx + 1)}
+                  {isLtr ? idx + 1 : toArabicDigits(idx + 1)}
                 </button>
               );
             })}
@@ -488,61 +673,19 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
           ) : null}
 
           <div className="space-y-4">
-            {exam.questions.map((q, idx) => {
-              const selected = answers[q.id];
-              return (
-                <article
-                  key={q.id}
-                  id={`q${idx}`}
-                  className="surface-card p-4 sm:p-5"
-                  style={{ scrollMarginTop: 'calc(140px + env(safe-area-inset-top, 0px))' }}
-                >
-                  <div className="flex items-start gap-3">
-                    <div
-                      className="grid h-9 w-9 flex-none place-items-center rounded-full text-sm font-extrabold"
-                      style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
-                    >
-                      {toArabicDigits(idx + 1)}
-                    </div>
-                    <div className="min-w-0 flex-1 pt-0.5 text-lg font-semibold leading-relaxed sm:text-[1.2rem]">
-                      <MathText text={q.text} />
-                    </div>
-                  </div>
-
-                  <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-                    {q.options.map((opt, optIdx) => {
-                      const isSel = selected === optIdx;
-                      return (
-                        <button
-                          key={optIdx}
-                          type="button"
-                          onClick={() => selectOption(q.id, optIdx)}
-                          className="flex min-h-[52px] items-center gap-2.5 rounded-xl px-3 py-2 text-start text-[1.1rem] transition-colors"
-                          style={{
-                            border: `1.5px solid ${isSel ? 'var(--pri)' : 'var(--line)'}`,
-                            background: isSel ? 'var(--pri-l)' : 'var(--opt-bg)',
-                            color: 'var(--ink)',
-                          }}
-                        >
-                          <span
-                            className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full text-sm font-extrabold"
-                            style={{
-                              background: isSel ? 'var(--pri)' : 'var(--lt-bg)',
-                              color: isSel ? 'var(--on-pri)' : 'var(--pri-ink)',
-                            }}
-                          >
-                            {ARABIC_LETTERS[optIdx]}
-                          </span>
-                          <span className="min-w-0 break-words">
-                            <MathText text={opt} />
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </article>
-              );
-            })}
+            {exam.questions.map((q, idx) => (
+              <QuestionCard
+                key={q.id}
+                question={q}
+                index={idx}
+                direction={direction}
+                letters={letters}
+                selectedOption={answers[q.id]}
+                writtenValue={writtenAnswers[q.id] ?? ''}
+                onSelectOption={selectOption}
+                onChangeWritten={changeWritten}
+              />
+            ))}
           </div>
 
           <div className="mt-8 mb-12 text-center">
@@ -578,11 +721,18 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
   /* ---------- RESULT SCREEN ---------- */
   if (!result) return null;
 
+  const resDir = result.direction ?? direction;
+  const resLtr = resDir === 'ltr';
+  const resLetters = getOptionLetters(resDir);
+  const resMcqTotal = result.mcqTotal ?? result.total;
+  const resWrittenTotal = result.writtenTotal ?? 0;
+  const resWrittenAnswered = result.writtenAnswered ?? 0;
   const wrongOrSkippedCount = result.wrongCount + result.skippedCount;
   const displayedAnswers =
     reviewFilter === 'wrong'
       ? result.answers.filter((a) => a.status !== 'ok')
       : result.answers;
+  const tooManyForWrap = result.answers.length > 60;
 
   return (
     <div className="min-h-screen">
@@ -602,14 +752,20 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
           </div>
         </div>
 
-        <div className="nav-strip mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 pb-2 sm:flex-wrap sm:overflow-visible">
+        <div
+          className={`nav-strip mx-auto flex max-w-[860px] gap-1.5 overflow-x-auto px-4 pb-2 ${
+            tooManyForWrap ? '' : 'sm:flex-wrap sm:overflow-visible'
+          }`}
+        >
           {result.answers.map((ans, idx) => {
             const bg =
               ans.status === 'ok'
                 ? 'var(--ok)'
                 : ans.status === 'bad'
                   ? 'var(--bad)'
-                  : 'var(--warn)';
+                  : ans.status === 'pending'
+                    ? 'var(--pri)'
+                    : 'var(--warn)';
             return (
               <button
                 key={ans.questionId}
@@ -621,7 +777,7 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
                 className="grid h-9 w-9 flex-none place-items-center rounded-[9px] text-sm font-bold text-white"
                 style={{ background: bg, border: `1.5px solid ${bg}` }}
               >
-                {toArabicDigits(idx + 1)}
+                {resLtr ? idx + 1 : toArabicDigits(idx + 1)}
               </button>
             );
           })}
@@ -630,28 +786,55 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
 
       <main className="mx-auto max-w-[860px] px-4 py-5 pb-16">
         <div className="surface-card p-6 text-center">
-          <div className="text-5xl font-black leading-tight" style={{ color: 'var(--pri-ink)' }}>
-            {toArabicDigits(result.score)}{' '}
-            <small className="text-xl font-semibold" style={{ color: 'var(--mut)' }}>
-              من {toArabicDigits(result.total)}
-            </small>
-          </div>
-          <div className="mt-2 text-lg">
-            <b>{toArabicDigits(result.percentage)}٪</b> — {result.message}
-          </div>
+          {resMcqTotal > 0 ? (
+            <>
+              <div className="text-5xl font-black leading-tight" style={{ color: 'var(--pri-ink)' }}>
+                {toArabicDigits(result.score)}{' '}
+                <small className="text-xl font-semibold" style={{ color: 'var(--mut)' }}>
+                  من {toArabicDigits(resMcqTotal)}
+                </small>
+              </div>
+              <div className="mt-2 text-lg">
+                <b>{toArabicDigits(result.percentage)}٪</b> — {result.message}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="text-4xl font-black leading-tight" style={{ color: 'var(--pri-ink)' }}>
+                {toArabicDigits(resWrittenAnswered)}{' '}
+                <small className="text-xl font-semibold" style={{ color: 'var(--mut)' }}>
+                  من {toArabicDigits(resWrittenTotal)} سؤال مقالي
+                </small>
+              </div>
+              <div className="mt-2 text-base">{result.message}</div>
+            </>
+          )}
+
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <span
-              className="rounded-full px-3.5 py-1 text-sm font-bold"
-              style={{ background: 'var(--ok-bg)', color: 'var(--ok-ink)' }}
-            >
-              صحيحة: {toArabicDigits(result.rightCount)}
-            </span>
-            <span
-              className="rounded-full px-3.5 py-1 text-sm font-bold"
-              style={{ background: 'var(--bad-bg)', color: 'var(--bad-ink)' }}
-            >
-              خاطئة: {toArabicDigits(result.wrongCount)}
-            </span>
+            {resMcqTotal > 0 ? (
+              <>
+                <span
+                  className="rounded-full px-3.5 py-1 text-sm font-bold"
+                  style={{ background: 'var(--ok-bg)', color: 'var(--ok-ink)' }}
+                >
+                  صحيحة: {toArabicDigits(result.rightCount)}
+                </span>
+                <span
+                  className="rounded-full px-3.5 py-1 text-sm font-bold"
+                  style={{ background: 'var(--bad-bg)', color: 'var(--bad-ink)' }}
+                >
+                  خاطئة: {toArabicDigits(result.wrongCount)}
+                </span>
+              </>
+            ) : null}
+            {resWrittenTotal > 0 ? (
+              <span
+                className="rounded-full px-3.5 py-1 text-sm font-bold"
+                style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
+              >
+                مقالي مجاب: {toArabicDigits(resWrittenAnswered)} / {toArabicDigits(resWrittenTotal)}
+              </span>
+            ) : null}
             <span
               className="rounded-full px-3.5 py-1 text-sm font-bold"
               style={{ background: 'var(--warn-bg)', color: 'var(--warn-ink)' }}
@@ -682,15 +865,17 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
               onClick={() => setReviewFilter('all')}
               className={`${reviewFilter === 'all' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-4 text-sm`}
             >
-              كل الأسئلة ({toArabicDigits(result.total)})
+              كل الأسئلة ({toArabicDigits(result.answers.length)})
             </button>
-            <button
-              type="button"
-              onClick={() => setReviewFilter('wrong')}
-              className={`${reviewFilter === 'wrong' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-4 text-sm`}
-            >
-              الغلط والمتروك ({toArabicDigits(wrongOrSkippedCount)})
-            </button>
+            {resMcqTotal > 0 ? (
+              <button
+                type="button"
+                onClick={() => setReviewFilter('wrong')}
+                className={`${reviewFilter === 'wrong' ? 'btn-pri' : 'btn-subtle'} min-h-9 px-4 text-sm`}
+              >
+                الغلط والمتروك ({toArabicDigits(wrongOrSkippedCount)})
+              </button>
+            ) : null}
           </div>
         </div>
 
@@ -704,90 +889,131 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
           ) : (
             displayedAnswers.map((ans) => {
               const originalIndex = result.answers.findIndex((x) => x.questionId === ans.questionId);
+              const isWritten = ans.type === 'written';
               const verdictColor =
                 ans.status === 'ok'
                   ? 'var(--ok-ink)'
                   : ans.status === 'bad'
                     ? 'var(--bad-ink)'
-                    : 'var(--warn-ink)';
+                    : ans.status === 'pending'
+                      ? 'var(--pri-ink)'
+                      : 'var(--warn-ink)';
               const borderColor =
                 ans.status === 'ok'
                   ? 'var(--ok)'
                   : ans.status === 'bad'
                     ? 'var(--bad)'
-                    : 'var(--warn)';
-              const verdictText =
-                ans.status === 'ok'
-                  ? 'إجابة صحيحة ✓'
+                    : ans.status === 'pending'
+                      ? 'var(--pri)'
+                      : 'var(--warn)';
+              const verdictText = isWritten
+                ? ans.status === 'pending'
+                  ? resLtr
+                    ? 'Answer submitted (compare with model answer)'
+                    : 'تم إرسال الإجابة — قارنها بالإجابة النموذجية'
+                  : resLtr
+                    ? 'Not answered'
+                    : 'لم تتم الإجابة'
+                : ans.status === 'ok'
+                  ? resLtr
+                    ? 'Correct ✓'
+                    : 'إجابة صحيحة ✓'
                   : ans.status === 'bad'
-                    ? `إجابة خاطئة ✗ — الصحيحة: ${ARABIC_LETTERS[ans.correctIndex]}`
-                    : `لم تتم الإجابة — الصحيحة: ${ARABIC_LETTERS[ans.correctIndex]}`;
+                    ? resLtr
+                      ? `Wrong ✗ — Correct: ${resLetters[ans.correctIndex ?? 0]}`
+                      : `إجابة خاطئة ✗ — الصحيحة: ${resLetters[ans.correctIndex ?? 0]}`
+                    : resLtr
+                      ? `Unanswered — Correct: ${resLetters[ans.correctIndex ?? 0]}`
+                      : `لم تتم الإجابة — الصحيحة: ${resLetters[ans.correctIndex ?? 0]}`;
 
               return (
                 <article
                   key={ans.questionId}
                   id={`r${originalIndex}`}
+                  dir={resDir}
                   className="surface-card p-4 sm:p-5"
                   style={{ scrollMarginTop: 'calc(140px + env(safe-area-inset-top, 0px))' }}
                 >
+                  {ans.section ? (
+                    <div className="mb-2 text-xs font-bold" style={{ color: 'var(--mut)' }}>
+                      {ans.section}
+                    </div>
+                  ) : null}
+
                   <div className="flex items-start gap-3">
                     <div
                       className="grid h-9 w-9 flex-none place-items-center rounded-full text-sm font-extrabold"
                       style={{ background: 'var(--pri-l)', color: 'var(--pri-ink)' }}
                     >
-                      {toArabicDigits(originalIndex + 1)}
+                      {resLtr ? originalIndex + 1 : toArabicDigits(originalIndex + 1)}
                     </div>
-                    <div className="min-w-0 flex-1 pt-0.5 text-lg font-semibold leading-relaxed">
+                    <div className="min-w-0 flex-1 pt-0.5 text-base font-semibold leading-relaxed sm:text-[1.08rem]">
                       <MathText text={ans.questionText} />
                     </div>
                   </div>
 
-                  <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-                    {ans.options.map((opt, optIdx) => {
-                      const isRight = optIdx === ans.correctIndex;
-                      const isWrongChoice = !isRight && optIdx === ans.selectedIndex;
-                      return (
-                        <div
-                          key={optIdx}
-                          className="flex min-h-[50px] items-center justify-between gap-2 rounded-xl px-3 py-2 text-[1.05rem]"
-                          style={{
-                            border: `1.5px solid ${
-                              isRight ? 'var(--ok)' : isWrongChoice ? 'var(--bad)' : 'var(--line)'
-                            }`,
-                            background: isRight
-                              ? 'var(--ok-bg)'
-                              : isWrongChoice
-                                ? 'var(--bad-bg)'
-                                : 'var(--opt-bg)',
-                          }}
-                        >
-                          <div className="flex min-w-0 items-center gap-2.5">
-                            <span
-                              className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full text-sm font-extrabold"
-                              style={{
-                                background: isRight
-                                  ? 'var(--ok)'
-                                  : isWrongChoice
-                                    ? 'var(--bad)'
-                                    : 'var(--lt-bg)',
-                                color: isRight || isWrongChoice ? '#fff' : 'var(--pri-ink)',
-                              }}
-                            >
-                              {ARABIC_LETTERS[optIdx]}
-                            </span>
-                            <span className="min-w-0 break-words">
-                              <MathText text={opt} />
-                            </span>
+                  {ans.code ? <CodeBlock code={ans.code} /> : null}
+
+                  {isWritten ? (
+                    <div
+                      className="mt-3 rounded-xl px-3.5 py-2.5 text-sm"
+                      style={{ background: 'var(--opt-bg)', border: '1px solid var(--line)' }}
+                    >
+                      <div className="mb-1 text-xs font-extrabold" style={{ color: 'var(--mut)' }}>
+                        {resLtr ? 'Your answer:' : 'إجابتك:'}
+                      </div>
+                      <div className="whitespace-pre-wrap leading-relaxed">
+                        {ans.writtenAnswer || (resLtr ? '— (No answer)' : '— (لم تتم الإجابة)')}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+                      {(ans.options ?? []).map((opt, optIdx) => {
+                        const isRight = optIdx === ans.correctIndex;
+                        const isWrongChoice = !isRight && optIdx === ans.selectedIndex;
+                        return (
+                          <div
+                            key={optIdx}
+                            className="flex min-h-[50px] items-center justify-between gap-2 rounded-xl px-3 py-2 text-[1rem]"
+                            style={{
+                              border: `1.5px solid ${
+                                isRight ? 'var(--ok)' : isWrongChoice ? 'var(--bad)' : 'var(--line)'
+                              }`,
+                              background: isRight
+                                ? 'var(--ok-bg)'
+                                : isWrongChoice
+                                  ? 'var(--bad-bg)'
+                                  : 'var(--opt-bg)',
+                            }}
+                          >
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <span
+                                className="grid h-[30px] w-[30px] flex-none place-items-center rounded-full text-sm font-extrabold"
+                                style={{
+                                  background: isRight
+                                    ? 'var(--ok)'
+                                    : isWrongChoice
+                                      ? 'var(--bad)'
+                                      : 'var(--lt-bg)',
+                                  color: isRight || isWrongChoice ? '#fff' : 'var(--pri-ink)',
+                                }}
+                              >
+                                {resLetters[optIdx]}
+                              </span>
+                              <span className="min-w-0 break-words">
+                                <MathText text={opt} />
+                              </span>
+                            </div>
+                            {isRight ? (
+                              <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--ok-ink)' }} />
+                            ) : isWrongChoice ? (
+                              <X className="h-4 w-4 shrink-0" style={{ color: 'var(--bad-ink)' }} />
+                            ) : null}
                           </div>
-                          {isRight ? (
-                            <Check className="h-4 w-4 shrink-0" style={{ color: 'var(--ok-ink)' }} />
-                          ) : isWrongChoice ? (
-                            <X className="h-4 w-4 shrink-0" style={{ color: 'var(--bad-ink)' }} />
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   <div
                     className="mt-3.5 rounded-xl px-3.5 py-2.5 text-[15px]"
@@ -800,8 +1026,16 @@ export function ExamRunner({ exam }: { exam: PublicExamDetail }) {
                       {verdictText}
                     </div>
                     {result.showSolutions && ans.solution ? (
-                      <div className="mt-1">
-                        <span className="me-1.5 font-extrabold">الحل:</span>
+                      <div className="mt-1.5">
+                        <span className="me-1.5 font-extrabold">
+                          {isWritten
+                            ? resLtr
+                              ? 'Model answer:'
+                              : 'الإجابة النموذجية:'
+                            : resLtr
+                              ? 'Explanation:'
+                              : 'الحل:'}
+                        </span>
                         <MathText text={ans.solution} />
                       </div>
                     ) : null}

@@ -1,17 +1,27 @@
 export type OptionIndex = 0 | 1 | 2 | 3;
+export type QuestionType = 'mcq' | 'written';
+export type ExamDirection = 'rtl' | 'ltr';
 
 export interface Question {
   id: string;
+  type?: QuestionType;
+  section?: string;
+  marks?: number;
+  code?: string;
   text: string;
-  options: [string, string, string, string];
-  correctIndex: OptionIndex;
+  options?: [string, string, string, string];
+  correctIndex?: OptionIndex;
   solution: string;
 }
 
 export interface PublicQuestion {
   id: string;
+  type?: QuestionType;
+  section?: string;
+  marks?: number;
+  code?: string;
   text: string;
-  options: [string, string, string, string];
+  options?: [string, string, string, string];
 }
 
 export interface Exam {
@@ -19,6 +29,7 @@ export interface Exam {
   slug: string;
   title: string;
   description: string;
+  direction?: ExamDirection;
   durationMinutes: number;
   isActive: boolean;
   showSolutions: boolean;
@@ -32,8 +43,11 @@ export interface PublicExamSummary {
   slug: string;
   title: string;
   description: string;
+  direction?: ExamDirection;
   durationMinutes: number;
   questionCount: number;
+  mcqCount?: number;
+  writtenCount?: number;
   isActive: boolean;
 }
 
@@ -42,20 +56,26 @@ export interface PublicExamDetail {
   slug: string;
   title: string;
   description: string;
+  direction?: ExamDirection;
   durationMinutes: number;
   isActive: boolean;
   showSolutions: boolean;
   questions: PublicQuestion[];
 }
 
-export type AnswerStatus = 'ok' | 'bad' | 'skip';
+export type AnswerStatus = 'ok' | 'bad' | 'skip' | 'pending';
 
 export interface AnswerDetail {
   questionId: string;
+  type?: QuestionType;
+  section?: string;
+  marks?: number;
+  code?: string;
   questionText: string;
-  options: [string, string, string, string];
+  options?: [string, string, string, string];
   selectedIndex: number | null;
-  correctIndex: OptionIndex;
+  correctIndex?: OptionIndex;
+  writtenAnswer?: string | null;
   status: AnswerStatus;
   solution: string;
 }
@@ -67,6 +87,9 @@ export interface Submission {
   score: number;
   total: number;
   percentage: number;
+  mcqTotal?: number;
+  writtenTotal?: number;
+  writtenAnswered?: number;
   rightCount: number;
   wrongCount: number;
   skippedCount: number;
@@ -79,10 +102,14 @@ export interface Submission {
 export interface StudentResultResponse {
   submissionId: string;
   examTitle: string;
+  direction?: ExamDirection;
   studentName: string;
   score: number;
   total: number;
   percentage: number;
+  mcqTotal?: number;
+  writtenTotal?: number;
+  writtenAnswered?: number;
   rightCount: number;
   wrongCount: number;
   skippedCount: number;
@@ -93,10 +120,15 @@ export interface StudentResultResponse {
   message: string;
   answers: Array<{
     questionId: string;
+    type?: QuestionType;
+    section?: string;
+    marks?: number;
+    code?: string;
     questionText: string;
-    options: [string, string, string, string];
+    options?: [string, string, string, string];
     selectedIndex: number | null;
-    correctIndex: OptionIndex;
+    correctIndex?: OptionIndex;
+    writtenAnswer?: string | null;
     status: AnswerStatus;
     solution?: string;
   }>;
@@ -107,12 +139,15 @@ export interface AdminExamSummary {
   slug: string;
   title: string;
   description: string;
+  direction?: ExamDirection;
   durationMinutes: number;
   isActive: boolean;
   showSolutions: boolean;
   createdAt: string;
   updatedAt: string;
   questionCount: number;
+  mcqCount?: number;
+  writtenCount?: number;
   submissionCount: number;
   averagePercentage: number | null;
 }

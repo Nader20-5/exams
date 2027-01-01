@@ -1,0 +1,178 @@
+[
+  {
+    "id": "qa-wr-01",
+    "type": "written",
+    "section": "Section 1 · From a mistake to a failure",
+    "marks": 4,
+    "text": "From a mistake to a failure (4 marks)\n\nA shop offers free delivery for totals of 500 or more. A developer reads the rule as “above 500” and writes total > 500. A buyer with a total of 500 pays a fee.\n\nA) Identify the human error, code defect and observed failure. (3)\nB) Give one test with an expected result that exposes the defect. (1)",
+    "solution": "A) Error — the developer misunderstood the inclusive threshold. Defect — the code uses > where >= is required. Failure — the system charges a fee at exactly 500.\nB) Set total = 500. Expect free delivery. The faulty version charges a fee.\n\nReview: S1 · pp.14–15"
+  },
+  {
+    "id": "qa-wr-02",
+    "type": "written",
+    "section": "Section 1 · Choosing tests under a deadline",
+    "marks": 6,
+    "text": "Choosing tests under a deadline (6 marks)\n\nA release has 90 defects in four modules. Checkout has 48, inventory 24, profile 12 and help 6. The same 100 tests have run for eight releases without finding a new defect.\n\nA) Calculate the share of defects in the two most affected modules. (2)\nB) Name the relevant distribution principle and recommend a test focus. (2)\nC) Explain why repeating the same suite may be insufficient. (2)",
+    "solution": "A) (48 + 24) / 90 × 100 = 80%.\nB) Defect clustering. Prioritize checkout and inventory, while reserving checks for the other modules and any high-impact changes.\nC) The pesticide paradox. Keep useful regression tests and add new cases for changed workflows, boundaries and previously missed faults.\n\nReview: S1 · pp.31–32"
+  },
+  {
+    "id": "qa-wr-03",
+    "type": "written",
+    "section": "Section 2 · Test analysis through execution",
+    "marks": 6,
+    "text": "Test analysis through execution (6 marks)\n\nAn application accepts whole-number bookings from 1 to 6 seats. A signed-in customer has sufficient credit and 10 seats are available.\n\nA) Identify two test conditions during analysis. (2)\nB) Design one test for each with data and expected outcomes. (2)\nC) State one implementation task and one execution record. (2)",
+    "solution": "A) A booking at the maximum is permitted. A booking above the maximum is rejected.\nB) TC1 requests 6 seats and expects confirmation. TC2 requests 7 seats and expects rejection with no reservation.\nC) Implementation — seed the account and reset available seats before each run. Execution — record the build, test ID, actual result and verdict. For example, TC2 on build 4 accepted 7 seats, so TC2 failed.\n\nReview: S2 · pp.13–22"
+  },
+  {
+    "id": "qa-wr-04",
+    "type": "written",
+    "section": "Section 2 · Progress and coverage",
+    "marks": 6,
+    "text": "Progress and coverage (6 marks)\n\nA plan contains 80 cases. At the checkpoint, 45 passed, 15 failed and 20 have not run. The plan expected 70 completed executions by now.\n\nA) Calculate execution progress and pass rate among executed cases. (2)\nB) Quantify the shortfall in cases and percentage points of the whole suite. (2)\nC) Give a monitoring observation and a control action. (2)",
+    "solution": "A) Executed = 60. Progress = 60 / 80 = 75%. Pass rate = 45 / 60 = 75%.\nB) Expected = 70 / 80 = 87.5%. The team is 10 cases or 12.5 percentage points behind.\nC) Monitoring identifies the shortfall. Control could reassign a tester to the highest-risk remaining cases and investigate delays. The two percentages in A have different denominators.\n\nReview: S2 · pp.12, 28, 32"
+  },
+  {
+    "id": "qa-wr-05",
+    "type": "written",
+    "section": "Section 3 · Build a test-level plan",
+    "marks": 5,
+    "text": "Build a test-level plan (5 marks)\n\nA booking website uses a discount function, an internal booking component and an external payment provider. Give one concrete test at each level. (1 each)\n\nA) Component\nB) Component integration\nC) System\nD) System integration\nE) Acceptance",
+    "solution": "A) Check that a 10% discount on 200 returns 180 in the isolated function.\nB) Check that the booking component passes 200 to the discount function and receives 180.\nC) Run a complete booking with a simulated payment provider and verify the final booking record.\nD) Use the provider’s test system to confirm that the transaction ID and amount match on both systems.\nE) Have a business representative complete a discounted booking and verify it meets the agreed sales policy.\n\nReview: S3 · pp.20–38"
+  },
+  {
+    "id": "qa-wr-06",
+    "type": "written",
+    "section": "Section 3 · What should run after a fix?",
+    "marks": 4,
+    "text": "What should run after a fix? (4 marks)\n\nA rounding error made the invoice for three items at 0.10 display 0.31. The bug is fixed.\n\nA) Write a confirmation test. (2)\nB) Write two related regression tests with concrete expected outcomes. Assume there is no tax. (2)",
+    "solution": "A) Repeat the original three-item transaction on the fixed build and expect 0.30 on the invoice.\nB) Check two items at 1.25 and expect 2.50. Then check a 10% discount on 20.00 and expect 18.00. These cover other calculations that may share the changed logic.\n\nReview: S3 · pp.55–57"
+  },
+  {
+    "id": "qa-wr-07",
+    "type": "written",
+    "section": "Section 4 · Review an ambiguous rule",
+    "marks": 6,
+    "text": "Review an ambiguous rule (6 marks)\n\nA story says “The account locks after several failed attempts and unlocks soon.” No linked document defines the terms.\n\nA) Identify two anomalies. (2)\nB) Propose a measurable replacement for business approval. (2)\nC) Choose an author-led review and identify who records decisions. (2)",
+    "solution": "A) The attempt count and lock duration are undefined.\nB) One proposal is to lock the account immediately after the third consecutive invalid password and unlock it 15 minutes later. Confirm these proposed numbers with the business owner.\nC) Use a walkthrough. The author explains the rule and the scribe records findings and decisions.\n\nReview: S4 · pp.8, 18, 20–23"
+  },
+  {
+    "id": "qa-wr-08",
+    "type": "written",
+    "section": "Section 4 · Static review of a condition",
+    "marks": 5,
+    "text": "Static review of a condition (5 marks)\n\nThe approved rule permits students to register for 1 through 18 credits inclusive. Review the code without running it.\n\n```\ndef eligible(credits):\n    return 1 < credits < 18\n```\n\nA) Identify both defects. (2)\nB) Correct the condition. (1)\nC) Give two inputs that distinguish the versions and state the correct result. (2)",
+    "solution": "A) The lower comparison excludes 1. The upper comparison excludes 18.\nB) return 1 <= credits <= 18\nC) At 1 and 18 the current code returns False. Both should return True.\n\nReview: S4 · pp.8–10"
+  },
+  {
+    "id": "qa-wr-09",
+    "type": "written",
+    "section": "Section 5 · Mock final · Lab reservation",
+    "marks": 12,
+    "text": "Mock final · Lab reservation (12 marks)\n\nUse integer hours. The first three inputs are strings.\n\n```\ndef reserve(role, lab, code, hours):\n    if role != \"student\":\n        return \"Role denied\"\n    if lab != \"L2\":\n        return \"Lab missing\"\n    if code != \"M8\":\n        return \"Bad code\"\n    if 2 <= hours <= 8:\n        return \"Booked\"\n    return \"Bad duration\"\n```\n\nA) Supply concrete test inputs covering every return and both ways the duration test can fail. (4)\nB) Define valid and invalid equivalence classes for the first three inputs with examples. (4)\nC) Apply the section’s full three-value BVA to hours and justify outputs. (4)",
+    "solution": "A) Inputs are in function order.\nguest, L2, M8, 5 → Role denied\nstudent, L9, M8, 5 → Lab missing\nstudent, L2, X, 5 → Bad code\nstudent, L2, M8, 1 → Bad duration\nstudent, L2, M8, 9 → Bad duration\nstudent, L2, M8, 5 → Booked\nThere are five returns. The low case fails the first comparison and the high case fails the second.\n\nB) role accepts only “student”, lab only “L2”, and code only “M8”. Each invalid class contains every other string for that input, for example “guest”, “L9” and “X”, respectively.\n\nC) Hold student, L2, M8 fixed. Boundary items are 1, 2, 8, 9. Include both neighbors of each.\n0, 1 → Bad duration, below 2.\n2, 3, 7, 8 → Booked, inside the inclusive range.\n9, 10 → Bad duration, above 8.\n\nReview: S5 Chapter 4 · pp.5–15 + L7 · pp.9–10"
+  },
+  {
+    "id": "qa-wr-10",
+    "type": "written",
+    "section": "Section 5 · Partitions and boundary coverage",
+    "marks": 8,
+    "text": "Partitions and boundary coverage (8 marks)\n\nAn ATM accepts any integer withdrawal from 100 to 500 inclusive. Ignore balance limits. The suite is {99, 100, 250, 500, 501}.\n\nA) Define the partitions and calculate partition coverage. (2)\nB) Calculate two-value BVA coverage. (2)\nC) Calculate three-value coverage using the Section 5 method and add the missing cases with expected results. (4)",
+    "solution": "A) Below 100, 100–500 inclusive, above 500. The suite reaches all three, so 3 / 3 = 100%.\nB) Required values are 99, 100, 500, 501. All four are covered.\nC) Full set = {98, 99, 100, 101, 499, 500, 501, 502}. Coverage = 4 / 8 = 50%. The interior value 250 contributes no boundary item. Add 98 and 502 for rejection, 101 and 499 for acceptance.\n\nReview: S5 Chapter 4 · pp.5–15"
+  },
+  {
+    "id": "qa-wr-11",
+    "type": "written",
+    "section": "Section 5 · Decision table · Delivery",
+    "marks": 6,
+    "text": "Decision table · Delivery (6 marks)\n\nDelivery is free for a premium customer OR an order of at least 600. Others pay 40. Keep the full four-rule table.\n\nA) List all combinations with a concrete example and fee. (4)\nB) Existing tests use a premium customer at 600 and a regular customer at 599. Calculate rule coverage and identify the missing tests. (2)",
+    "solution": "A) Premium, 600 → 0. Premium, 599 → 0. Regular, 600 → 0. Regular, 599 → 40.\nB) Two distinct rules out of four = 50%. Add premium at 599 and regular at 600. These cases also expose a mistaken AND in place of OR.\n\nReview: S5 Chapter 4 · pp.16–19"
+  },
+  {
+    "id": "qa-wr-12",
+    "type": "written",
+    "section": "Section 5 · State transitions · Request lifecycle",
+    "marks": 6,
+    "text": "State transitions · Request lifecycle (6 marks)\n\nA request starts in Draft. Events are Submit, Approve and Return. Valid moves are Draft → Pending on Submit, Pending → Approved on Approve, Pending → Draft on Return. All other event/state pairs are invalid.\n\nA) Calculate the number of valid and invalid pairs. (2)\nB) A tester submits and then approves. Calculate state, valid-transition and all-transition coverage. (3)\nC) Give one sequence covering every valid move. (1)",
+    "solution": "A) 3 states × 3 events = 9 pairs. Three valid, six invalid.\nB) Draft, Pending and Approved are visited, so state coverage = 100%. Valid-transition coverage = 2 / 3 = 66.7%. All-transition coverage = 2 / 9 = 22.2%.\nC) Submit, Return, Submit, Approve. To cover invalid pairs as well, attempt each forbidden event in its corresponding state.\n\nReview: S5 Chapter 4 · pp.20–23"
+  },
+  {
+    "id": "qa-wr-13",
+    "type": "written",
+    "section": "Section 5 · Statement, branch and path coverage",
+    "marks": 8,
+    "text": "Statement, branch and path coverage (8 marks)\n\nCount only S1–S4 as executable statements in this exercise. Count only the four labeled decision outcomes for decision coverage.\n\n```\ndef price(member, coupon):\n    total = 100       # S1\n    if member:\n        total -= 20   # S2\n    if coupon:\n        total -= 10   # S3\n    return total      # S4\n```\n\nA) Calculate statement and decision coverage for (True, True). (2)\nB) Add (False, False). Recalculate both metrics and complete-path coverage. (3)\nC) List all missing paths and outputs, and explain the gap. (3)",
+    "solution": "A) The return is 70. All four statements execute, so 100%. Only the two true outcomes occur, so 2 / 4 = 50%.\nB) False, False returns 100. Statement and decision coverage now both equal 100%. Two of four complete paths run, so path coverage is 50%.\nC) True, False returns 80. False, True returns 90. Covering both outcomes at each decision does not cover every combination of decisions.\n\nReview: S5 Chapter 4 · pp.27–31 + L7 · pp.7–10"
+  },
+  {
+    "id": "qa-wr-14",
+    "type": "written",
+    "section": "Section 5 · Write a case and a defect report",
+    "marks": 8,
+    "text": "Write a case and a defect report (8 marks)\n\nRequirement R7 allows 1–5 tickets per order. On build 2.3 in Chrome on Windows, a signed-in buyer enters 6, clicks Buy and gets a confirmed order. The sale opens tomorrow and exceeding the cap can oversell the event.\n\nA) Write a traceable test case with expected and actual results. (4)\nB) Write a concise defect report and justify severity and priority. (3)\nC) What status applies if the issue still occurs after the claimed fix? (1)",
+    "solution": "A) TC07 → R7. A signed-in buyer has an event with at least 6 seats available. Enter 6 and click Buy. Expect rejection and no order. Actual result is a confirmed order. Verdict: fail.\nB) BUG07, New. Title: Order accepts six tickets despite five-ticket cap. Build 2.3, Chrome on Windows. Reproduce with TC07 and attach the order record. High severity is justified by overselling risk and high priority by tomorrow’s sale.\nC) Reopen the defect and record the failed retest build.\n\nReview: S5 Test Cases · pp.3, 11 + Bug · pp.6–14"
+  },
+  {
+    "id": "qa-wr-15",
+    "type": "written",
+    "section": "Section 6 · Mock final · Compare two modules",
+    "marks": 6,
+    "text": "Mock final · Compare two modules (6 marks)\n\nModule X contains 12,000 lines, 36 defects and 24 testing hours. Module Y contains 8,000 lines, 40 defects and 20 testing hours.\n\nA) Calculate defect density per KLOC for both. (2)\nB) Calculate discovery rate in defects per hour. (2)\nC) Interpret quality and testability cautiously. (2)",
+    "solution": "A) X = 36 / 12 = 3 defects/KLOC. Y = 40 / 8 = 5 defects/KLOC.\nB) X = 36 / 24 = 1.5 defects/hour. Y = 40 / 20 = 2 defects/hour.\nC) Under comparable testing Y has more observed defects per unit of code. Faster discovery could reflect more faults, easier observation or better tests. Compare coverage and testing conditions before ranking testability.\n\nReview: S6 · p.28 + final p.7"
+  },
+  {
+    "id": "qa-wr-16",
+    "type": "written",
+    "section": "Section 6 · Weighted rates across modules",
+    "marks": 6,
+    "text": "Weighted rates across modules (6 marks)\n\nA has 2,000 lines and 12 defects found in 4 hours. B has 8,000 lines and 16 defects found in 16 hours. Testing hours are additive.\n\nA) Find each module’s density. (2)\nB) Calculate the combined density and discovery rate. (2)\nC) A student averages the two densities directly. Explain the error. (2)",
+    "solution": "A) A = 12 / 2 = 6 defects/KLOC. B = 16 / 8 = 2 defects/KLOC.\nB) Combined density = 28 / 10 = 2.8 defects/KLOC. Discovery rate = 28 / 20 = 1.4 defects/hour.\nC) The simple mean is 4 and gives both modules equal weight despite different sizes. Use total defects divided by total KLOC.\n\nReview: S6 · p.28 + final p.7"
+  },
+  {
+    "id": "qa-wr-17",
+    "type": "written",
+    "section": "Section 6 · Estimate test effort",
+    "marks": 6,
+    "text": "Estimate test effort (6 marks)\n\nLast year the ratio of development to testing effort was 5:2. A similar project has 125 development person-days. Separately, a small API task has estimates of 3, 6 and 15 person-hours (optimistic, most likely and pessimistic).\n\nA) Estimate project testing effort. (2)\nB) Compute the weighted API estimate and standard deviation. (3)\nC) Explain whether the interval E ± SD guarantees completion. (1)",
+    "solution": "A) 125 × 2 / 5 = 50 person-days.\nB) E = (3 + 4 × 6 + 15) / 6 = 7 person-hours. SD = (15 − 3) / 6 = 2 person-hours.\nC) The range 5–9 person-hours is an estimate with uncertainty. Actual effort can fall outside it. The two tasks have different scopes and units.\n\nReview: S6 · pp.10–13"
+  },
+  {
+    "id": "qa-wr-18",
+    "type": "written",
+    "section": "Section 6 · Risk and dependency order",
+    "marks": 6,
+    "text": "Risk and dependency order (6 marks)\n\nUse risk = likelihood × impact. Login has 0.10 and 500. Payment has 0.20 and 5,000. Search has 0.40 and 400. Payment requires login first. Search is independent.\n\nA) Calculate the three risks. (3)\nB) Give an order that reaches the highest-risk test as early as possible. (2)\nC) Explain why likelihood alone is misleading. (1)",
+    "solution": "A) Login = 50, Payment = 1,000, Search = 160 in expected loss units.\nB) Login → Payment → Search. Login enables Payment. Starting with Search delays the largest risk.\nC) Search is the most likely to fail, but payment has a much larger potential loss.\n\nReview: S6 · pp.14–15, 22"
+  },
+  {
+    "id": "qa-wr-19",
+    "type": "written",
+    "section": "Section 6 · Additional coverage prioritization",
+    "marks": 6,
+    "text": "Additional coverage prioritization (6 marks)\n\nThere are six requirements. T1 covers R1–R4. T2 covers R1–R3. T3 covers R5 and R6. All tests have the same cost and no dependencies.\n\nA) Order them by total requirements covered per test. (2)\nB) Choose the first two by additional coverage. (2)\nC) Compare the percentage reached after two tests with each method. (2)",
+    "solution": "A) T1, T2, T3 cover four, three and two requirements individually.\nB) Start with T1. T2 adds zero, T3 adds two. Choose T3 second.\nC) Traditional order reaches 4 / 6 = 66.7%. Additional coverage reaches 6 / 6 = 100%.\n\nReview: S6 · p.16"
+  },
+  {
+    "id": "qa-wr-20",
+    "type": "written",
+    "section": "Section 6 · Release decision",
+    "marks": 6,
+    "text": "Release decision (6 marks)\n\nExit criteria require at least 95% execution, at least 90% of executed tests passing and no open critical defects. Of 200 planned tests, 176 passed, 14 failed and 10 have not run. One critical defect remains open.\n\nA) Calculate execution progress and pass percentage. (2)\nB) Evaluate all criteria and recommend a decision. (2)\nC) Propose two follow-up actions. (2)",
+    "solution": "A) 190 / 200 = 95%. Pass rate = 176 / 190 = 92.63%.\nB) Both numerical thresholds are met. The critical defect violates the third criterion, so hold release under the stated rules.\nC) Fix and confirm the critical defect, then run targeted regression tests and reassess the exit criteria.\n\nReview: S6 · pp.7–8, 27–28"
+  },
+  {
+    "id": "qa-wr-21",
+    "type": "written",
+    "section": "Section 7 · Selenium · Fill and check a form",
+    "marks": 6,
+    "text": "Selenium · Fill and check a form (6 marks)\n\nUse Java Selenium. A visible input has id “city”, a button has id “save” and a visible label has id “status”. All elements are immediately available and the update is synchronous.\n\nA) Clear the city, enter Cairo and click Save. (3)\nB) Assert that the status text is “Saved”. (2)\nC) Explain why a hard assertion is useful here if later steps require a successful save. (1)",
+    "solution": "A and B)\n\n```\nWebElement city = driver.findElement(By.id(\"city\"));\ncity.clear();\ncity.sendKeys(\"Cairo\");\ndriver.findElement(By.id(\"save\")).click();\nString actual = driver.findElement(By.id(\"status\")).getText();\nAssert.assertEquals(actual, \"Saved\");\n```\n\nC) If the save fails, the hard assertion stops the current test before it performs dependent actions.\n\nReview: S7 · pp.19–20, 26, 33"
+  },
+  {
+    "id": "qa-wr-22",
+    "type": "written",
+    "section": "Section 7 · TestNG · Count and diagnose runs",
+    "marks": 6,
+    "text": "TestNG · Count and diagnose runs (6 marks)\n\nOne @Test consumes four rows from a data provider. The class has one @BeforeClass, one @BeforeMethod and one @AfterMethod. Assume normal execution with no configuration failures.\n\nA) Count invocations of all four methods. (4)\nB) A tester wants to check three independent labels even if the first comparison fails. Which assertions should be used, and which final call is required? (2)",
+    "solution": "A) @BeforeClass runs once. @BeforeMethod runs four times, @Test runs four times and @AfterMethod runs four times. Total = 13 invocations of the listed methods.\nB) Use a fresh SoftAssert for each test invocation. Perform the three checks and finish with softAssert.assertAll() to report failures.\n\nReview: S7 · pp.32–35"
+  }
+]

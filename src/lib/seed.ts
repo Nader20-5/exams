@@ -1,4 +1,7 @@
-import type { Exam } from './types';
+import qaFinalQuestions from './seeds/qa-final.json' with { type: 'json' };
+import qaMcqQuestions from './seeds/qa-mcq.json' with { type: 'json' };
+import qaWrittenQuestions from './seeds/qa-written.json' with { type: 'json' };
+import type { Exam, Question } from './types';
 
 export const SEED_EXAM_ID = 'muadalat-exam-1';
 export const SEED_EXAM_SLUG = 'muadalat-exam';
@@ -10,6 +13,7 @@ export function buildSeedExam(): Exam {
     slug: SEED_EXAM_SLUG,
     title: 'امتحان المعادلات',
     description: 'اختر الإجابة الصحيحة من بين الاختيارات الأربعة',
+    direction: 'rtl',
     durationMinutes: 35,
     isActive: true,
     showSolutions: true,
@@ -158,4 +162,50 @@ export function buildSeedExam(): Exam {
       },
     ],
   };
+}
+
+export function buildSeedExams(): Exam[] {
+  const qaCreatedAt = '2027-01-01T12:00:00.000Z';
+  return [
+    buildSeedExam(),
+    {
+      id: 'qa-final-1',
+      slug: 'qa-final',
+      title: 'QA Final Exam',
+      description: 'Helwan University — 40 MCQ + 6 written questions (model answers shown after submit)',
+      direction: 'ltr',
+      durationMinutes: 90,
+      isActive: true,
+      showSolutions: true,
+      createdAt: '2027-01-01T12:03:00.000Z',
+      updatedAt: qaCreatedAt,
+      questions: qaFinalQuestions as Question[],
+    },
+    {
+      id: 'qa-mcq-bank-1',
+      slug: 'qa-mcq',
+      title: 'QA MCQ Practice',
+      description: '345 multiple-choice questions across Lectures 1–8 and Sections 1–7',
+      direction: 'ltr',
+      durationMinutes: 180,
+      isActive: true,
+      showSolutions: true,
+      createdAt: '2027-01-01T12:02:00.000Z',
+      updatedAt: qaCreatedAt,
+      questions: qaMcqQuestions as Question[],
+    },
+    {
+      id: 'qa-written-1',
+      slug: 'qa-written',
+      title: 'QA Written Practice',
+      description: '22 written section problems (138 marks) with code snippets and model answers',
+      direction: 'ltr',
+      durationMinutes: 120,
+      isActive: true,
+      showSolutions: true,
+      createdAt: '2027-01-01T12:01:00.000Z',
+      updatedAt: qaCreatedAt,
+      questions: qaWrittenQuestions as Question[],
+    },
+  ];
 }

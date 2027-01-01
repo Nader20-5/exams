@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Redis } from '@upstash/redis';
-import { buildSeedExam } from './seed';
+import { buildSeedExams, SEED_EXAM_ID } from './seed';
 import type { Exam, StorageStatus, Submission } from './types';
 
 const EXAMS_HASH_KEY = 'exams:v1';
 const SEED_FLAG_KEY = 'meta:seeded:v1';
+const SEEDED_IDS_KEY = 'meta:seeded-ids:v1';
 const submissionsHashKey = (examId: string) => `submissions:v1:${examId}`;
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), '.data');
@@ -13,6 +14,7 @@ const LOCAL_STORE_PATH = path.join(LOCAL_DATA_DIR, 'store.json');
 
 interface LocalStoreShape {
   seeded: boolean;
+  seededIds?: string[];
   exams: Record<string, Exam>;
   submissions: Record<string, Record<string, Submission>>;
 }
@@ -25,6 +27,7 @@ export class StorageConfigError extends Error {
 }
 
 let cachedRedis: Redis | null | undefined;
+let redisSeedVerified = false;
 let localWriteQueue: Promise<void> = Promise.resolve();
 
 function getRedisCredentials(): { url: string; token: string } | null {
@@ -83,12 +86,70 @@ function parseRecord<T>(raw: unknown): T | null {
 }
 
 async function ensureRedisSeeded(redis: Redis): Promise<void> {
-  const alreadySeeded = await redis.get<string | number>(SEED_FLAG_KEY);
-  if (alreadySeeded) return;
+  if (redisSeedVerified) return;
 
-  const seed = buildSeedExam();
-  await redis.hset(EXAMS_HASH_KEY, { [seed.id]: seed });
-  await redis.set(SEED_FLAG_KEY, '1');
+  const seeds = buildSeedExams();
+  const [legacyFlag, rawSeededIds] = await Promise.all([
+    redis.get<string | number>(SEED_FLAG_KEY),
+    redis.smembers<string[]>(SEEDED_IDS_KEY),
+  ]);
+
+  const seededSet = new Set<string>(Array.isArray(rawSeededIds) ? rawSeededIds : []);
+  if (legacyFlag) {
+    // Respect earlier deployments where the original exam may have been edited/deleted intentionally
+    seededSet.add(SEED_EXAM_ID);
+  }
+
+  const missing = seeds.filter((exam) => !seededSet.has(exam.id));
+  if (missing.length > 0) {
+    const existingIds = new Set<string>((await redis.hkeys(EXAMS_HASH_KEY)) ?? []);
+    const toInsert: Record<string, Exam> = {};
+    for (const exam of missing) {
+      if (!existingIds.has(exam.id)) {
+        toInsert[exam.id] = exam;
+      }
+      seededSet.add(exam.id);
+    }
+
+    if (Object.keys(toInsert).length > 0) {
+      await redis.hset(EXAMS_HASH_KEY, toInsert);
+    }
+    const allIds = Array.from(seededSet);
+    if (allIds.length > 0) {
+      await redis.sadd(SEEDED_IDS_KEY, allIds[0], ...allIds.slice(1));
+    }
+    if (!legacyFlag) {
+      await redis.set(SEED_FLAG_KEY, '1');
+    }
+  }
+
+  redisSeedVerified = true;
+}
+
+function mergeLocalSeeds(store: LocalStoreShape): boolean {
+  const seeds = buildSeedExams();
+  const seededSet = new Set<string>(store.seededIds ?? []);
+  if (store.seeded) {
+    seededSet.add(SEED_EXAM_ID);
+  }
+
+  let changed = false;
+  for (const exam of seeds) {
+    if (!seededSet.has(exam.id)) {
+      if (!store.exams[exam.id]) {
+        store.exams[exam.id] = exam;
+      }
+      seededSet.add(exam.id);
+      changed = true;
+    }
+  }
+
+  if (changed || !store.seededIds) {
+    store.seeded = true;
+    store.seededIds = Array.from(seededSet);
+    return true;
+  }
+  return false;
 }
 
 async function readLocalStore(): Promise<LocalStoreShape> {
@@ -96,6 +157,9 @@ async function readLocalStore(): Promise<LocalStoreShape> {
     const content = await fs.readFile(LOCAL_STORE_PATH, 'utf8');
     const parsed = JSON.parse(content) as LocalStoreShape;
     if (parsed && typeof parsed === 'object' && parsed.exams && parsed.submissions) {
+      if (mergeLocalSeeds(parsed)) {
+        await writeLocalStore(parsed);
+      }
       return parsed;
     }
   } catch (err: unknown) {
@@ -105,10 +169,11 @@ async function readLocalStore(): Promise<LocalStoreShape> {
     }
   }
 
-  const seed = buildSeedExam();
+  const seeds = buildSeedExams();
   const initial: LocalStoreShape = {
     seeded: true,
-    exams: { [seed.id]: seed },
+    seededIds: seeds.map((e) => e.id),
+    exams: Object.fromEntries(seeds.map((e) => [e.id, e])),
     submissions: {},
   };
   await writeLocalStore(initial);
@@ -156,7 +221,7 @@ export async function listExams(): Promise<Exam[]> {
   }
 
   if (process.env.VERCEL === '1') {
-    return [buildSeedExam()];
+    return buildSeedExams().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
   const store = await readLocalStore();
@@ -172,8 +237,7 @@ export async function getExamById(id: string): Promise<Exam | null> {
   }
 
   if (process.env.VERCEL === '1') {
-    const seed = buildSeedExam();
-    return seed.id === id ? seed : null;
+    return buildSeedExams().find((e) => e.id === id) ?? null;
   }
 
   const store = await readLocalStore();

@@ -1,0 +1,4832 @@
+[
+  {
+    "id": "qa-mcq-001",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A payroll release ships with incorrect tax-rate records. Which part of the software should be corrected if the formula is sound?",
+    "options": [
+      "Documentation",
+      "Operating procedures",
+      "Application data",
+      "Executable code"
+    ],
+    "correctIndex": 2,
+    "solution": "The formula reads its rates from stored records. Correcting those inputs fixes the calculation without changing the algorithm."
+  },
+  {
+    "id": "qa-mcq-002",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Operators must run a backup before closing the day. Which software component is the required sequence of actions?",
+    "options": [
+      "Application data",
+      "Documentation",
+      "Operating procedures",
+      "Executable code"
+    ],
+    "correctIndex": 2,
+    "solution": "The backup rule specifies the sequence operators must follow to run the system safely."
+  },
+  {
+    "id": "qa-mcq-003",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "The application works correctly, but the user guide shows an obsolete command. Where is the defect?",
+    "options": [
+      "Executable code",
+      "Documentation",
+      "Application data",
+      "Operating procedures"
+    ],
+    "correctIndex": 1,
+    "solution": "An obsolete command misleads readers even though the program itself works."
+  },
+  {
+    "id": "qa-mcq-004",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A developer changes the loop that calculates discounts. Which component is directly modified?",
+    "options": [
+      "Application data",
+      "Operating procedures",
+      "Executable code",
+      "Documentation"
+    ],
+    "correctIndex": 2,
+    "solution": "A loop is an instruction the processor executes. Changing it changes program behavior."
+  },
+  {
+    "id": "qa-mcq-005",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Which technical parameter is measured by the number of defects per line of code?",
+    "options": [
+      "Capability",
+      "Reliability",
+      "Maintainability",
+      "Correctness"
+    ],
+    "correctIndex": 3,
+    "solution": "Defects per line measure how much faulty code exists relative to the size of the program."
+  },
+  {
+    "id": "qa-mcq-006",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Two products provide identical features. One crashes six times per shift. Which parameter best distinguishes them?",
+    "options": [
+      "Correctness",
+      "Reliability",
+      "Maintainability",
+      "Capability"
+    ],
+    "correctIndex": 1,
+    "solution": "Crashes per shift measure how consistently the system operates over time."
+  },
+  {
+    "id": "qa-mcq-007",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A system implements 46 of 50 required operations. Which parameter does the 92% figure describe?",
+    "options": [
+      "Maintainability",
+      "Reliability",
+      "Capability",
+      "Correctness"
+    ],
+    "correctIndex": 2,
+    "solution": "Capability measures how many required operations are implemented. Here 46 of 50 are available."
+  },
+  {
+    "id": "qa-mcq-008",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Adding a report requires changes to 18 unrelated files. Which quality parameter is most directly affected?",
+    "options": [
+      "Reliability",
+      "Capability",
+      "Maintainability",
+      "Correctness"
+    ],
+    "correctIndex": 2,
+    "solution": "Editing many unrelated files increases the effort and risk of each change."
+  },
+  {
+    "id": "qa-mcq-009",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A service records 5 failures during 20 operating hours. What is its observed failure rate?",
+    "options": [
+      "0.04 failures/hour",
+      "0.25 failures/hour",
+      "25 failures/hour",
+      "4 failures/hour"
+    ],
+    "correctIndex": 1,
+    "solution": "Failure rate = failures ÷ operating time = 5 ÷ 20 = 0.25 per hour. The reciprocal is 4 hours per failure."
+  },
+  {
+    "id": "qa-mcq-010",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A product supports 72 out of 80 required operations. What is its requirements coverage?",
+    "options": [
+      "95%",
+      "90%",
+      "75%",
+      "80%"
+    ],
+    "correctIndex": 1,
+    "solution": "Requirements coverage = implemented operations ÷ required operations × 100 = 72 ÷ 80 × 100 = 90%."
+  },
+  {
+    "id": "qa-mcq-011",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Nurses complete training but still find the daily entry screen confusing. Which user parameter needs attention?",
+    "options": [
+      "Availability",
+      "Usability",
+      "Documentation quality",
+      "Installability"
+    ],
+    "correctIndex": 1,
+    "solution": "The difficulty occurs during routine use after training, so the issue is how easily users can operate the interface."
+  },
+  {
+    "id": "qa-mcq-012",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Setup repeatedly fails on otherwise supported machines. Which parameter should the team track?",
+    "options": [
+      "Availability",
+      "Usability",
+      "Documentation quality",
+      "Installability"
+    ],
+    "correctIndex": 3,
+    "solution": "Repeated setup failures measure the difficulty of getting the product installed."
+  },
+  {
+    "id": "qa-mcq-013",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A survey asks whether the reference manual explains error messages clearly. What is it measuring?",
+    "options": [
+      "Installability",
+      "Usability",
+      "Availability",
+      "Documentation quality"
+    ],
+    "correctIndex": 3,
+    "solution": "The survey evaluates how well the manual helps users understand messages."
+  },
+  {
+    "id": "qa-mcq-014",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Staff cannot access a working service during required night shifts. Which user parameter is most relevant?",
+    "options": [
+      "Availability",
+      "Documentation quality",
+      "Usability",
+      "Installability"
+    ],
+    "correctIndex": 0,
+    "solution": "Availability concerns whether users can reach the service when they need it, including night shifts."
+  },
+  {
+    "id": "qa-mcq-015",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "An analyst accidentally reads “at least 18” as “above 18.” How should the human action be classified?",
+    "options": [
+      "Human error",
+      "Preventive review",
+      "Latent fault",
+      "Observed failure"
+    ],
+    "correctIndex": 0,
+    "solution": "Misreading the threshold is the human action that can introduce a fault."
+  },
+  {
+    "id": "qa-mcq-016",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A wrong comparison remains in an unexecuted branch. What is present before any incorrect behavior is observed?",
+    "options": [
+      "Latent fault",
+      "Preventive review",
+      "Observed failure",
+      "Human error"
+    ],
+    "correctIndex": 0,
+    "solution": "The incorrect comparison exists in the code even though no execution has exposed it yet."
+  },
+  {
+    "id": "qa-mcq-017",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "At checkout, a customer is charged twice. Which term describes the behavior the customer experienced?",
+    "options": [
+      "Observed failure",
+      "Latent fault",
+      "Human error",
+      "Preventive review"
+    ],
+    "correctIndex": 0,
+    "solution": "The duplicate charge is an externally visible departure from expected behavior."
+  },
+  {
+    "id": "qa-mcq-018",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Why can a release contain a fault for months without any visible failure?",
+    "options": [
+      "Testing removes every fault",
+      "Every fault is automatically repaired",
+      "A fault always stops compilation",
+      "The faulty branch may never run"
+    ],
+    "correctIndex": 3,
+    "solution": "A fault becomes visible only under conditions that activate it and propagate its effect to an observable result."
+  },
+  {
+    "id": "qa-mcq-019",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "The approved requirements omit a mandatory refund rule that no one captured. What is the earliest cause?",
+    "options": [
+      "Client–developer communication failure",
+      "Logical design error",
+      "Intentional deviation",
+      "Faulty requirements definition"
+    ],
+    "correctIndex": 3,
+    "solution": "The mandatory rule was missing from the agreed specification before design or coding started."
+  },
+  {
+    "id": "qa-mcq-020",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A client gives a correct answer by phone, but the analyst misunderstands it. What caused the issue?",
+    "options": [
+      "Client–developer communication failure",
+      "Logical design error",
+      "Intentional deviation",
+      "Faulty requirements definition"
+    ],
+    "correctIndex": 0,
+    "solution": "The client supplied the right information. The misunderstanding occurred while communicating it."
+  },
+  {
+    "id": "qa-mcq-021",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Engineers knowingly remove an agreed export feature to meet a deadline. Which cause best applies?",
+    "options": [
+      "Client–developer communication failure",
+      "Logical design error",
+      "Faulty requirements definition",
+      "Intentional deviation"
+    ],
+    "correctIndex": 3,
+    "solution": "The team knew the requirement and deliberately omitted it to meet a deadline."
+  },
+  {
+    "id": "qa-mcq-022",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A correct limit of 100 becomes 99 in the proposed algorithm before coding begins. Where did the error arise?",
+    "options": [
+      "Client–developer communication failure",
+      "Faulty requirements definition",
+      "Intentional deviation",
+      "Logical design error"
+    ],
+    "correctIndex": 3,
+    "solution": "The algorithm already has the wrong limit before anyone translates it into code."
+  },
+  {
+    "id": "qa-mcq-023",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A team adds an unrequested rounding rule because it seems more convenient. Which cause best fits?",
+    "options": [
+      "Intentional deviation",
+      "Faulty requirements definition",
+      "Logical design error",
+      "Client–developer communication failure"
+    ],
+    "correctIndex": 0,
+    "solution": "Adding an unapproved rule deliberately changes the agreed behavior, even if the team considers it an improvement."
+  },
+  {
+    "id": "qa-mcq-024",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "Two signed requirements demand incompatible results for the same input. Which category covers the problem?",
+    "options": [
+      "Logical design error",
+      "Faulty requirements definition",
+      "Intentional deviation",
+      "Client–developer communication failure"
+    ],
+    "correctIndex": 1,
+    "solution": "Contradictory requirements give two incompatible definitions of correct behavior for the same input."
+  },
+  {
+    "id": "qa-mcq-025",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "The design specifies addition, but the programmer types subtraction. What is the immediate cause?",
+    "options": [
+      "Testing shortcoming",
+      "Documentation error",
+      "Procedural error",
+      "Coding error"
+    ],
+    "correctIndex": 3,
+    "solution": "The design is correct. The operator was changed when the programmer wrote the implementation."
+  },
+  {
+    "id": "qa-mcq-026",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A tester identifies a failure but omits it from the final report. Which source of error is illustrated?",
+    "options": [
+      "Procedural error",
+      "Testing shortcoming",
+      "Coding error",
+      "Documentation error"
+    ],
+    "correctIndex": 1,
+    "solution": "Finding a failure is only part of testing. Omitting it from the report prevents proper follow-up."
+  },
+  {
+    "id": "qa-mcq-027",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "The official sequence of operational steps requires deleting a file before importing it. The manual describes that sequence accurately. Where is the problem?",
+    "options": [
+      "Procedural error",
+      "Testing shortcoming",
+      "Documentation error",
+      "Coding error"
+    ],
+    "correctIndex": 0,
+    "solution": "The prescribed order destroys a needed file. The manual accurately records a flawed procedure."
+  },
+  {
+    "id": "qa-mcq-028",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "The program uses kilograms correctly, but a code comment says pounds. How is this classified?",
+    "options": [
+      "Coding error",
+      "Documentation error",
+      "Procedural error",
+      "Testing shortcoming"
+    ],
+    "correctIndex": 1,
+    "solution": "A misleading comment describes the units incorrectly even though the executable calculation uses the right units."
+  },
+  {
+    "id": "qa-mcq-029",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A test plan excludes every invalid input, allowing a known class of errors through. Which category fits?",
+    "options": [
+      "Documentation error",
+      "Procedural error",
+      "Testing shortcoming",
+      "Coding error"
+    ],
+    "correctIndex": 2,
+    "solution": "The test plan leaves an entire input category unexamined, allowing faults in that category to escape."
+  },
+  {
+    "id": "qa-mcq-030",
+    "type": "mcq",
+    "section": "Lecture 1 · Software quality and errors",
+    "text": "A developer ignores mandatory naming conventions. A teammate mistakes one variable for another during maintenance. What is the underlying cause?",
+    "options": [
+      "Incomplete business requirements",
+      "Intentional feature removal",
+      "Non-compliance with coding instructions",
+      "Client communication failure"
+    ],
+    "correctIndex": 2,
+    "solution": "The ignored naming rule was intended to prevent exactly this kind of confusion during maintenance."
+  },
+  {
+    "id": "qa-mcq-031",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A report omits two fields explicitly required by the customer. Which McCall factor is affected?",
+    "options": [
+      "Efficiency",
+      "Correctness",
+      "Integrity",
+      "Reliability"
+    ],
+    "correctIndex": 1,
+    "solution": "Correctness includes completeness of required output. The missing fields violate an explicit requirement."
+  },
+  {
+    "id": "qa-mcq-032",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A contract limits service failures to one per month. Which factor is being specified?",
+    "options": [
+      "Usability",
+      "Correctness",
+      "Reliability",
+      "Efficiency"
+    ],
+    "correctIndex": 2,
+    "solution": "A limit on failures per month specifies how dependably the service must operate over time."
+  },
+  {
+    "id": "qa-mcq-033",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Two algorithms produce identical results, but one consumes twice the memory. Which factor differs?",
+    "options": [
+      "Integrity",
+      "Correctness",
+      "Efficiency",
+      "Reliability"
+    ],
+    "correctIndex": 2,
+    "solution": "Memory is a computing resource. Efficiency compares resource use for equivalent work."
+  },
+  {
+    "id": "qa-mcq-034",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A receptionist can access confidential payroll records without permission. Which factor was violated?",
+    "options": [
+      "Reliability",
+      "Usability",
+      "Integrity",
+      "Efficiency"
+    ],
+    "correctIndex": 2,
+    "solution": "Integrity concerns controlling unauthorized access to software and its data."
+  },
+  {
+    "id": "qa-mcq-035",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A new employee needs three weeks to learn a routine two-step task. Which operation factor is weakest?",
+    "options": [
+      "Correctness",
+      "Efficiency",
+      "Reliability",
+      "Usability"
+    ],
+    "correctIndex": 3,
+    "solution": "Training time indicates how easily someone can learn to use a system."
+  },
+  {
+    "id": "qa-mcq-036",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Invoices use outdated prices despite a requirement to use current prices. Which factor is directly affected?",
+    "options": [
+      "Correctness",
+      "Reliability",
+      "Usability",
+      "Integrity"
+    ],
+    "correctIndex": 0,
+    "solution": "The report must reflect current prices. An outdated value violates the required output even if the format is correct."
+  },
+  {
+    "id": "qa-mcq-037",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which revision factor covers locating a fault, correcting it and checking the correction?",
+    "options": [
+      "Flexibility",
+      "Maintainability",
+      "Testability",
+      "Portability"
+    ],
+    "correctIndex": 1,
+    "solution": "McCall groups finding a fault, repairing it and checking the repair under maintainability."
+  },
+  {
+    "id": "qa-mcq-038",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A business wants to add a new pricing policy with minimal adaptation. Which McCall revision factor is most precise?",
+    "options": [
+      "Flexibility",
+      "Portability",
+      "Testability",
+      "Interoperability"
+    ],
+    "correctIndex": 0,
+    "solution": "McCall uses flexibility for adapting software to new needs, such as adding a pricing policy."
+  },
+  {
+    "id": "qa-mcq-039",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Developers add logs to expose intermediate results for comparison. Which factor improves?",
+    "options": [
+      "Flexibility",
+      "Reusability",
+      "Testability",
+      "Portability"
+    ],
+    "correctIndex": 2,
+    "solution": "Logs make intermediate states observable, which helps testers check results and isolate faults."
+  },
+  {
+    "id": "qa-mcq-040",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A desktop program must run on a different operating system. Which transition factor matters most?",
+    "options": [
+      "Reusability",
+      "Interoperability",
+      "Testability",
+      "Portability"
+    ],
+    "correctIndex": 3,
+    "solution": "Moving an application between operating environments is a portability concern."
+  },
+  {
+    "id": "qa-mcq-041",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A validated tax component is incorporated into another product. Which quality factor made this economical?",
+    "options": [
+      "Portability",
+      "Reusability",
+      "Maintainability",
+      "Flexibility"
+    ],
+    "correctIndex": 1,
+    "solution": "The component serves another product without being developed again."
+  },
+  {
+    "id": "qa-mcq-042",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A hospital and a laboratory exchange records through compatible interfaces. Which factor is demonstrated?",
+    "options": [
+      "Flexibility",
+      "Interoperability",
+      "Portability",
+      "Testability"
+    ],
+    "correctIndex": 1,
+    "solution": "The systems remain separate and must exchange and interpret each other’s records."
+  },
+  {
+    "id": "qa-mcq-043",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "An engineer can inject test inputs and inspect internal states easily. What does this support?",
+    "options": [
+      "Flexibility",
+      "Testability",
+      "Maintainability",
+      "Interoperability"
+    ],
+    "correctIndex": 1,
+    "solution": "Controlling inputs and observing internal states make tests easier to set up and evaluate."
+  },
+  {
+    "id": "qa-mcq-044",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "After modularization, engineers can isolate and repair failures faster. Which factor benefits directly?",
+    "options": [
+      "Maintainability",
+      "Flexibility",
+      "Testability",
+      "Reusability"
+    ],
+    "correctIndex": 0,
+    "solution": "Modularization reduces the effort needed to locate and correct a fault."
+  },
+  {
+    "id": "qa-mcq-045",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which group contains integrity, efficiency and reliability?",
+    "options": [
+      "Product operation",
+      "Process maturity",
+      "Product revision",
+      "Product transition"
+    ],
+    "correctIndex": 0,
+    "solution": "These factors describe how well the software behaves during everyday use."
+  },
+  {
+    "id": "qa-mcq-046",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which group concerns correction, adaptation and the ease of checking software?",
+    "options": [
+      "Product operation",
+      "Product revision",
+      "Process maturity",
+      "Product transition"
+    ],
+    "correctIndex": 1,
+    "solution": "Revision covers correcting, adapting and testing an existing product."
+  },
+  {
+    "id": "qa-mcq-047",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which group covers reuse in new products and interaction with other systems?",
+    "options": [
+      "Product operation",
+      "Product transition",
+      "Product revision",
+      "Process maturity"
+    ],
+    "correctIndex": 1,
+    "solution": "Transition covers moving software to new environments, reusing it and connecting it to other products."
+  },
+  {
+    "id": "qa-mcq-048",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which of the following is NOT a product operation factor?",
+    "options": [
+      "Integrity",
+      "Correctness",
+      "Usability",
+      "Portability"
+    ],
+    "correctIndex": 3,
+    "solution": "Portability belongs to product transition because it deals with moving between environments."
+  },
+  {
+    "id": "qa-mcq-049",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A manager introduces progress tracking, status meetings and regular builds to understand what exists today. Which QA principle dominates?",
+    "options": [
+      "Certify a supplier",
+      "Measure the difference",
+      "Define what should be built",
+      "Understand the current work"
+    ],
+    "correctIndex": 3,
+    "solution": "Meetings, builds and status tracking provide evidence of what the team is actually producing."
+  },
+  {
+    "id": "qa-mcq-050",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "The team updates use cases and expected acceptance results after user feedback. Which principle is being applied?",
+    "options": [
+      "Understand the current work",
+      "Measure the difference",
+      "Certify a supplier",
+      "Define what should be built"
+    ],
+    "correctIndex": 3,
+    "solution": "Use cases and expected acceptance results define the target the product must meet."
+  },
+  {
+    "id": "qa-mcq-051",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Analysts compare the current results with explicit targets and quantify the gap. Which principle is illustrated?",
+    "options": [
+      "Understand the current work",
+      "Certify a supplier",
+      "Measure the difference",
+      "Define what should be built"
+    ],
+    "correctIndex": 2,
+    "solution": "Quantifying the gap requires comparing observed performance with an explicit target."
+  },
+  {
+    "id": "qa-mcq-052",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Engineers cannot agree on expected behavior. Which principle should guide their first corrective action?",
+    "options": [
+      "Measure the difference",
+      "Understand the current work",
+      "Define what should be built",
+      "Certify a supplier"
+    ],
+    "correctIndex": 2,
+    "solution": "A comparison is meaningful only once the team agrees on the expected behavior."
+  },
+  {
+    "id": "qa-mcq-053",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A team proves a property of an algorithm using a mathematical model. Which QA method is used?",
+    "options": [
+      "Testing",
+      "Metrics",
+      "Inspection",
+      "Formal methods"
+    ],
+    "correctIndex": 3,
+    "solution": "Mathematical models and proofs establish properties from stated assumptions."
+  },
+  {
+    "id": "qa-mcq-054",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Engineers execute the program with selected inputs and compare actual results with expectations. Which method is applied?",
+    "options": [
+      "Metrics",
+      "Testing",
+      "Formal methods",
+      "Inspection"
+    ],
+    "correctIndex": 1,
+    "solution": "Running selected inputs and checking observed results provides execution-based evidence."
+  },
+  {
+    "id": "qa-mcq-055",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Reviewers read a design document together to find missing cases. Which method is this?",
+    "options": [
+      "Inspection",
+      "Testing",
+      "Formal methods",
+      "Metrics"
+    ],
+    "correctIndex": 0,
+    "solution": "Human reviewers can identify omissions by reading a design before software exists."
+  },
+  {
+    "id": "qa-mcq-056",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A tool counts occurrences of complex constructs across modules. Which method gives this numerical assessment?",
+    "options": [
+      "Formal methods",
+      "Inspection",
+      "Metrics",
+      "Testing"
+    ],
+    "correctIndex": 2,
+    "solution": "Counting constructs turns a source-code characteristic into a numerical measure."
+  },
+  {
+    "id": "qa-mcq-057",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A proof establishes that a specified invariant holds for every permitted input. Which technique produced the evidence?",
+    "options": [
+      "Formal methods",
+      "Inspection",
+      "Testing",
+      "Metrics"
+    ],
+    "correctIndex": 0,
+    "solution": "A proof covers every input satisfying its assumptions, beyond the examples a test suite could run."
+  },
+  {
+    "id": "qa-mcq-058",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which method relies primarily on human examination of artifacts without running the program?",
+    "options": [
+      "Inspection",
+      "Metrics",
+      "Testing",
+      "Formal methods"
+    ],
+    "correctIndex": 0,
+    "solution": "Inspection relies on people examining the artifact directly, such as reading a specification for contradictions."
+  },
+  {
+    "id": "qa-mcq-059",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "Which activity best reflects the process-oriented role of SQA?",
+    "options": [
+      "Replace requirements with code counts",
+      "Wait for complaints after release",
+      "Test the finished interface only",
+      "Monitor and improve development processes"
+    ],
+    "correctIndex": 3,
+    "solution": "Process monitoring can expose recurring causes of defects while teams still have time to prevent them."
+  },
+  {
+    "id": "qa-mcq-060",
+    "type": "mcq",
+    "section": "Lecture 2 · McCall’s model and SQA",
+    "text": "A team repeatedly delivers features that match obsolete targets. Which action most directly addresses the cause?",
+    "options": [
+      "Count only completed meetings",
+      "Stop collecting user feedback",
+      "Freeze the first specification permanently",
+      "Keep requirements and expected outcomes current"
+    ],
+    "correctIndex": 3,
+    "solution": "If acceptance targets are obsolete, passing tests can reward outdated behavior. Updating the targets restores alignment."
+  },
+  {
+    "id": "qa-mcq-061",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Stakeholders agree on required services and constraints. Which fundamental process activity is taking place?",
+    "options": [
+      "Validation",
+      "Specification",
+      "Development",
+      "Evolution"
+    ],
+    "correctIndex": 1,
+    "solution": "Specification establishes the services the product must provide and the constraints it must respect."
+  },
+  {
+    "id": "qa-mcq-062",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "An engineer translates a design into working code. Which fundamental activity is this?",
+    "options": [
+      "Specification",
+      "Development",
+      "Validation",
+      "Evolution"
+    ],
+    "correctIndex": 1,
+    "solution": "Turning a design into executable code is part of constructing the product."
+  },
+  {
+    "id": "qa-mcq-063",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Customers check whether the delivered product meets their needs. Which activity is emphasized?",
+    "options": [
+      "Validation",
+      "Development",
+      "Evolution",
+      "Specification"
+    ],
+    "correctIndex": 0,
+    "solution": "Customers are judging whether the completed product satisfies their real needs."
+  },
+  {
+    "id": "qa-mcq-064",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A deployed system is adapted to new legislation. Which activity handles the change?",
+    "options": [
+      "Development",
+      "Validation",
+      "Evolution",
+      "Specification"
+    ],
+    "correctIndex": 2,
+    "solution": "Adapting software after delivery to changed legal requirements is an example of evolution."
+  },
+  {
+    "id": "qa-mcq-065",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A contract requires sequential phases with signed deliverables and stable requirements. Which model fits best?",
+    "options": [
+      "Prototyping",
+      "Iterative development",
+      "Waterfall",
+      "Spiral"
+    ],
+    "correctIndex": 2,
+    "solution": "Sequential phases and formal sign-offs fit a project whose requirements are stable."
+  },
+  {
+    "id": "qa-mcq-066",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A customer cannot explain a desired screen until shown an approximate version. Which model directly addresses this difficulty?",
+    "options": [
+      "Prototyping",
+      "Iterative development",
+      "Waterfall",
+      "Spiral"
+    ],
+    "correctIndex": 0,
+    "solution": "A visible model gives customers something concrete to evaluate while requirements are still uncertain."
+  },
+  {
+    "id": "qa-mcq-067",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which model makes it especially costly to revisit an early requirement after completing later phases?",
+    "options": [
+      "Spiral",
+      "Waterfall",
+      "Prototyping",
+      "Iterative development"
+    ],
+    "correctIndex": 1,
+    "solution": "Later phases depend on earlier approved work. A late change may require revisiting design, code and tests."
+  },
+  {
+    "id": "qa-mcq-068",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "In waterfall, which phase defines the architecture before individual units are coded?",
+    "options": [
+      "System design",
+      "Requirements analysis",
+      "Implementation and unit testing",
+      "Maintenance"
+    ],
+    "correctIndex": 0,
+    "solution": "System design divides the solution into components and specifies how they fit together."
+  },
+  {
+    "id": "qa-mcq-069",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "In which phase is a newly coded unit checked in isolation?",
+    "options": [
+      "Maintenance",
+      "Implementation and unit testing",
+      "System design",
+      "Integration and testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Waterfall combines writing individual units with checking each one against its detailed design."
+  },
+  {
+    "id": "qa-mcq-070",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Working modules disagree on the format of a date. Which phase first exercises them together?",
+    "options": [
+      "Implementation and unit testing",
+      "Maintenance",
+      "Requirements analysis",
+      "Integration and testing"
+    ],
+    "correctIndex": 3,
+    "solution": "The date mismatch appears when independently developed modules begin exchanging information."
+  },
+  {
+    "id": "qa-mcq-071",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A defect is repaired after installation at the customer site. Which waterfall phase covers this?",
+    "options": [
+      "Maintenance",
+      "Requirements analysis",
+      "System design",
+      "Integration and testing"
+    ],
+    "correctIndex": 0,
+    "solution": "Repairing faults after installation is corrective maintenance."
+  },
+  {
+    "id": "qa-mcq-072",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which phase should establish the required behavior before architectural decisions are made?",
+    "options": [
+      "System design",
+      "Integration and testing",
+      "Implementation and unit testing",
+      "Requirements analysis"
+    ],
+    "correctIndex": 3,
+    "solution": "Requirements establish the behavior the architecture must support."
+  },
+  {
+    "id": "qa-mcq-073",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which feature is a scheduling advantage of waterfall?",
+    "options": [
+      "Cheap late requirement changes",
+      "Repeated risk assessment in every loop",
+      "Clear phase milestones",
+      "Continuous early delivery of working subsets"
+    ],
+    "correctIndex": 2,
+    "solution": "Each phase has a recognizable completion point, making deadlines and deliverables easier to schedule."
+  },
+  {
+    "id": "qa-mcq-074",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Immediately after gathering initial requirements, the team sketches an approximate interface. Which step is this?",
+    "options": [
+      "Full-scale development",
+      "Quick design",
+      "Design refinement",
+      "Customer evaluation"
+    ],
+    "correctIndex": 1,
+    "solution": "A quick design sketches the visible features needed for early feedback."
+  },
+  {
+    "id": "qa-mcq-075",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which step creates a rough working version showing the main external features?",
+    "options": [
+      "Design refinement",
+      "Quick design",
+      "Customer evaluation",
+      "Prototype construction"
+    ],
+    "correctIndex": 3,
+    "solution": "Construction turns an approximate design into a working demonstration."
+  },
+  {
+    "id": "qa-mcq-076",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A user tries a mock booking screen and identifies missing fields. Which step is taking place?",
+    "options": [
+      "Design refinement",
+      "Full-scale development",
+      "Prototype construction",
+      "Customer evaluation"
+    ],
+    "correctIndex": 3,
+    "solution": "Trying the prototype lets users identify gaps between the design and their actual needs."
+  },
+  {
+    "id": "qa-mcq-077",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "The team revises its design using comments from a prototype demonstration. What is this step?",
+    "options": [
+      "Quick design",
+      "Design refinement",
+      "Full-scale development",
+      "Customer evaluation"
+    ],
+    "correctIndex": 1,
+    "solution": "The team is incorporating feedback into the next version of the design."
+  },
+  {
+    "id": "qa-mcq-078",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Once the design is sufficiently refined, which step completes the remaining traditional development work?",
+    "options": [
+      "Quick design",
+      "Customer evaluation",
+      "Design refinement",
+      "Full-scale development"
+    ],
+    "correctIndex": 3,
+    "solution": "Once the design is accepted, the team can complete implementation, testing and delivery."
+  },
+  {
+    "id": "qa-mcq-079",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Why can a rapidly built throwaway prototype increase overall effort?",
+    "options": [
+      "No customer access to early versions",
+      "Mandatory mathematical proofs",
+      "Discarded prototype work",
+      "Inability to show external features"
+    ],
+    "correctIndex": 2,
+    "solution": "A throwaway version consumes effort even when its code cannot be reused in production."
+  },
+  {
+    "id": "qa-mcq-080",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A spiral team lists goals, constraints and alternative solutions for the next cycle. Which activity is this?",
+    "options": [
+      "Assess and reduce risks",
+      "Determine objectives",
+      "Develop and validate",
+      "Review and plan"
+    ],
+    "correctIndex": 1,
+    "solution": "The first spiral activity defines goals, constraints and possible ways to reach them."
+  },
+  {
+    "id": "qa-mcq-081",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Engineers build a small experiment specifically to reduce uncertainty about an interface. Which activity drives this?",
+    "options": [
+      "Develop and validate",
+      "Determine objectives",
+      "Review and plan",
+      "Assess and reduce risks"
+    ],
+    "correctIndex": 3,
+    "solution": "The experiment tests an uncertainty before the team commits to a costly solution."
+  },
+  {
+    "id": "qa-mcq-082",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A team implements its solution using the method selected after risk analysis. Which spiral activity is underway?",
+    "options": [
+      "Develop and validate",
+      "Review and plan",
+      "Assess and reduce risks",
+      "Determine objectives"
+    ],
+    "correctIndex": 0,
+    "solution": "The team is now building and checking the solution chosen during risk analysis."
+  },
+  {
+    "id": "qa-mcq-083",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "The team evaluates current results before making that decision. Which activity is this?",
+    "options": [
+      "Assess and reduce risks",
+      "Develop and validate",
+      "Review and plan",
+      "Determine objectives"
+    ],
+    "correctIndex": 2,
+    "solution": "Reviewing current results supports the decision to stop or plan another spiral cycle."
+  },
+  {
+    "id": "qa-mcq-084",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "According to the spiral examples, which technique fits dominant user-interface uncertainty?",
+    "options": [
+      "Immediate deployment",
+      "Waterfall",
+      "Formal methods",
+      "Evolutionary prototyping"
+    ],
+    "correctIndex": 3,
+    "solution": "Repeated user feedback helps refine an interface whose requirements are still unclear."
+  },
+  {
+    "id": "qa-mcq-085",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which approach does the lecture suggest when safety risks dominate the development choice?",
+    "options": [
+      "Immediate deployment",
+      "Waterfall",
+      "Formal methods",
+      "Evolutionary prototyping"
+    ],
+    "correctIndex": 2,
+    "solution": "Formal methods allow precise reasoning about safety properties under explicit assumptions."
+  },
+  {
+    "id": "qa-mcq-086",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which development model does the lecture suggest within a spiral cycle dominated by integration problems?",
+    "options": [
+      "Waterfall",
+      "Immediate deployment",
+      "Evolutionary prototyping",
+      "Formal methods"
+    ],
+    "correctIndex": 0,
+    "solution": "In the lecture’s integration-risk example, phased development uses an explicit design before integrating the units."
+  },
+  {
+    "id": "qa-mcq-087",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "Which model is particularly vulnerable to a team’s inability to recognize and analyze risks?",
+    "options": [
+      "Throwaway prototyping",
+      "Waterfall",
+      "Spiral",
+      "Iterative development"
+    ],
+    "correctIndex": 2,
+    "solution": "Spiral decisions depend on accurate risk assessment. Missing a major risk can misdirect the entire cycle."
+  },
+  {
+    "id": "qa-mcq-088",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A working subset meets urgent needs, trains customers and guides improvements to the next subset. Which model is described?",
+    "options": [
+      "Iterative development",
+      "Spiral",
+      "Throwaway prototyping",
+      "Waterfall"
+    ],
+    "correctIndex": 0,
+    "solution": "Each working subset delivers value and provides evidence for the next iteration."
+  },
+  {
+    "id": "qa-mcq-089",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "A team repeatedly designs, builds and tests small feature groups, refining requirements after each delivery. Which model fits?",
+    "options": [
+      "Iterative development",
+      "Waterfall",
+      "Throwaway prototyping",
+      "Spiral"
+    ],
+    "correctIndex": 0,
+    "solution": "The team repeats design, development and testing while refining scope after each cycle."
+  },
+  {
+    "id": "qa-mcq-090",
+    "type": "mcq",
+    "section": "Lecture 3 · Software process models",
+    "text": "How should a team choose its first usable subset in the iterative model?",
+    "options": [
+      "Include only the most distant future features",
+      "Meet immediate user needs and support learning",
+      "Avoid customer training until the last release",
+      "Freeze every design choice before user feedback"
+    ],
+    "correctIndex": 1,
+    "solution": "An immediately useful subset gives customers practice and developers feedback that guides later work."
+  },
+  {
+    "id": "qa-mcq-091",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Every release contains the same tax mistake. What should the defect prevention process do first?",
+    "options": [
+      "Propose a preventive action",
+      "Implement a process change",
+      "Trace the root cause",
+      "Certify the finished product"
+    ],
+    "correctIndex": 2,
+    "solution": "Recurring mistakes suggest a shared cause. Identifying it first helps the team choose an effective preventive measure."
+  },
+  {
+    "id": "qa-mcq-092",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "After identifying an ambiguous template as the cause, engineers recommend adding a mandatory checklist. Which step is this?",
+    "options": [
+      "Implement a process change",
+      "Trace the root cause",
+      "Propose a preventive action",
+      "Certify the finished product"
+    ],
+    "correctIndex": 2,
+    "solution": "The checklist is still a recommendation aimed at preventing the same omission in future work."
+  },
+  {
+    "id": "qa-mcq-093",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A new review rule has been approved. Which step puts it into daily use?",
+    "options": [
+      "Certify the finished product",
+      "Trace the root cause",
+      "Implement a process change",
+      "Propose a preventive action"
+    ],
+    "correctIndex": 2,
+    "solution": "Using an approved rule in everyday reviews turns a proposal into an actual process change."
+  },
+  {
+    "id": "qa-mcq-094",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "At the end of a stage, developers discuss how recurring faults escaped detection. Which DPP activity is this?",
+    "options": [
+      "Process improvement team",
+      "External certification body",
+      "Defect causal analysis meeting",
+      "Action team"
+    ],
+    "correctIndex": 2,
+    "solution": "Developers meet after a stage to trace how faults arose and why existing checks missed them."
+  },
+  {
+    "id": "qa-mcq-095",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Who evaluates proposed preventive measures and initiates action across the organization?",
+    "options": [
+      "Action team",
+      "Process improvement team",
+      "Defect causal analysis meeting",
+      "External certification body"
+    ],
+    "correctIndex": 0,
+    "solution": "The action team evaluates proposed remedies and coordinates changes that affect multiple teams."
+  },
+  {
+    "id": "qa-mcq-096",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Which group of development team members carries out process changes locally?",
+    "options": [
+      "Process improvement team",
+      "External certification body",
+      "Action team",
+      "Defect causal analysis meeting"
+    ],
+    "correctIndex": 0,
+    "solution": "The process improvement team consists of development members who put the chosen changes into practice locally."
+  },
+  {
+    "id": "qa-mcq-097",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A company wants to estimate how developed its process is across successive levels. What should it use?",
+    "options": [
+      "Certification standard",
+      "Defect causal analysis",
+      "Maturity model",
+      "Test execution"
+    ],
+    "correctIndex": 2,
+    "solution": "A maturity model describes successive levels of process development, helping organizations assess their current position."
+  },
+  {
+    "id": "qa-mcq-098",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A supplier must demonstrate compliance with a defined standard to obtain a certificate. What kind of assessment is needed?",
+    "options": [
+      "Defect causal analysis",
+      "Certification standard",
+      "Maturity model",
+      "Test execution"
+    ],
+    "correctIndex": 1,
+    "solution": "Certification evaluates conformity with specified requirements so a supplier can demonstrate compliance."
+  },
+  {
+    "id": "qa-mcq-099",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A process is only partially completed and misses its goals. What is its CMMI capability level called?",
+    "options": [
+      "Incomplete",
+      "Managed",
+      "Defined",
+      "Performed"
+    ],
+    "correctIndex": 0,
+    "solution": "Capability level 0 applies when a process is absent or falls short of its goals."
+  },
+  {
+    "id": "qa-mcq-100",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A process meets its goals, but no monitoring or evaluation is established. Which capability level is supported?",
+    "options": [
+      "Defined",
+      "Incomplete",
+      "Managed",
+      "Performed"
+    ],
+    "correctIndex": 3,
+    "solution": "Level 1 requires achieving the process goals. Monitoring and management come at the next level."
+  },
+  {
+    "id": "qa-mcq-101",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A process achieves its goals and is monitored and evaluated. Which capability level first requires that management?",
+    "options": [
+      "Performed",
+      "Defined",
+      "Managed",
+      "Incomplete"
+    ],
+    "correctIndex": 2,
+    "solution": "Capability level 2 adds monitoring and evaluation to a process that already achieves its goals."
+  },
+  {
+    "id": "qa-mcq-102",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Project success depends on a few experienced individuals working overtime. Which maturity level fits?",
+    "options": [
+      "Optimizing",
+      "Quantitatively managed",
+      "Defined",
+      "Initial"
+    ],
+    "correctIndex": 3,
+    "solution": "Dependence on individual heroics makes success unpredictable, a characteristic of maturity level 1."
+  },
+  {
+    "id": "qa-mcq-103",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Projects follow their own plans and are evaluated against their documented processes. Organization-wide standards are still missing. Which maturity level fits?",
+    "options": [
+      "Managed",
+      "Defined",
+      "Quantitatively managed",
+      "Initial"
+    ],
+    "correctIndex": 0,
+    "solution": "Level 2 manages projects individually. Shared organization-wide processes are introduced at level 3."
+  },
+  {
+    "id": "qa-mcq-104",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Every project tailors its work from a well-understood organizational process. Which maturity level first establishes this?",
+    "options": [
+      "Managed",
+      "Defined",
+      "Initial",
+      "Optimizing"
+    ],
+    "correctIndex": 1,
+    "solution": "Level 3 establishes common organizational processes that projects can tailor."
+  },
+  {
+    "id": "qa-mcq-105",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Teams measure quality against quantitative performance objectives. Continuous process optimization has yet to start. Which level fits?",
+    "options": [
+      "Quantitatively managed",
+      "Optimizing",
+      "Managed",
+      "Initial"
+    ],
+    "correctIndex": 0,
+    "solution": "Level 4 uses quantitative goals and measurements to manage process performance."
+  },
+  {
+    "id": "qa-mcq-106",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Statistical evidence repeatedly drives changes to the development process. Which maturity level is demonstrated?",
+    "options": [
+      "Defined",
+      "Optimizing",
+      "Managed",
+      "Initial"
+    ],
+    "correctIndex": 1,
+    "solution": "Level 5 uses performance evidence to drive continuing improvements to processes."
+  },
+  {
+    "id": "qa-mcq-107",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A level 3 organization wants to reach the next maturity level. Which target should it pursue?",
+    "options": [
+      "Defined",
+      "Quantitatively managed",
+      "Initial",
+      "Managed"
+    ],
+    "correctIndex": 1,
+    "solution": "Moving from level 3 to 4 adds quantitative performance management to existing standardized processes."
+  },
+  {
+    "id": "qa-mcq-108",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A manager confuses an incomplete process with an organization’s maturity rating. Which clarification is accurate?",
+    "options": [
+      "Both scales start at maturity level 5",
+      "Maturity refers only to one test run",
+      "Capability measures only product price",
+      "Capability concerns a process, maturity concerns the organization"
+    ],
+    "correctIndex": 3,
+    "solution": "Capability assesses how well one process operates. Maturity describes the broader organization’s process development."
+  },
+  {
+    "id": "qa-mcq-109",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Which assessment extends into corporate strategy and tactical issues using a 400-question instrument?",
+    "options": [
+      "Baldrige award",
+      "ISO 9001 certification",
+      "SPR assessment",
+      "CMM assessment"
+    ],
+    "correctIndex": 2,
+    "solution": "The lecture’s SPR assessment includes strategic and tactical issues and uses 400 questions on a five-point scale."
+  },
+  {
+    "id": "qa-mcq-110",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Which assessment does the lecture contrast with SPR by citing 85 yes-or-no questions?",
+    "options": [
+      "Baldrige award",
+      "ISO 9001 certification",
+      "SPR assessment",
+      "CMM assessment"
+    ],
+    "correctIndex": 3,
+    "solution": "The lecture compares the 85 yes-or-no questions of CMM with SPR’s longer graded questionnaire."
+  },
+  {
+    "id": "qa-mcq-111",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Which US recognition was established in 1987 to promote performance excellence?",
+    "options": [
+      "Baldrige award",
+      "SPR assessment",
+      "ISO 9001 certification",
+      "CMM assessment"
+    ],
+    "correctIndex": 0,
+    "solution": "The US established the Baldrige award in 1987 to recognize and promote performance excellence."
+  },
+  {
+    "id": "qa-mcq-112",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A Baldrige examiner asks which methods the company designed to handle complaints. Which dimension is assessed?",
+    "options": [
+      "Approach",
+      "Deployment",
+      "Certification status",
+      "Results"
+    ],
+    "correctIndex": 0,
+    "solution": "Approach evaluates the method chosen to achieve an objective."
+  },
+  {
+    "id": "qa-mcq-113",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A sound method exists on paper but only one branch uses it. Which dimension exposes the gap?",
+    "options": [
+      "Deployment",
+      "Certification status",
+      "Results",
+      "Approach"
+    ],
+    "correctIndex": 0,
+    "solution": "Deployment measures how widely and consistently the method is actually applied."
+  },
+  {
+    "id": "qa-mcq-114",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "An evaluator measures the actual reduction in complaints. Which dimension is being examined?",
+    "options": [
+      "Certification status",
+      "Results",
+      "Deployment",
+      "Approach"
+    ],
+    "correctIndex": 1,
+    "solution": "The reduction in complaints is an outcome that can be measured after applying the method."
+  },
+  {
+    "id": "qa-mcq-115",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Executives explain how they guide the organization and meet public responsibilities. Which category is central?",
+    "options": [
+      "Customer focus",
+      "Measurement and analysis",
+      "Leadership",
+      "Strategic planning"
+    ],
+    "correctIndex": 2,
+    "solution": "Executive direction and responsibilities to the public fall under leadership."
+  },
+  {
+    "id": "qa-mcq-116",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A company sets long-term directions and identifies key action plans. Which Baldrige category applies?",
+    "options": [
+      "Leadership",
+      "Strategic planning",
+      "Customer focus",
+      "Measurement and analysis"
+    ],
+    "correctIndex": 1,
+    "solution": "Long-term directions and the action plans for achieving them are central to strategic planning."
+  },
+  {
+    "id": "qa-mcq-117",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A business studies buyer expectations to improve retention. Which category is involved?",
+    "options": [
+      "Leadership",
+      "Measurement and analysis",
+      "Strategic planning",
+      "Customer focus"
+    ],
+    "correctIndex": 3,
+    "solution": "Understanding buyer expectations and retaining customers are direct customer-focus objectives."
+  },
+  {
+    "id": "qa-mcq-118",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Two teams follow different versions of an official procedure. Which documentation practice best prevents recurrence?",
+    "options": [
+      "Record only the latest author’s initials",
+      "Remove page numbers from revised copies",
+      "Allow each team to edit its local master",
+      "Maintain a controlled master with version records"
+    ],
+    "correctIndex": 3,
+    "solution": "A versioned master and distribution records let teams identify the approved copy and retire outdated versions."
+  },
+  {
+    "id": "qa-mcq-119",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "Which standard supplies quality management fundamentals and vocabulary?",
+    "options": [
+      "CMMI",
+      "ISO 9001",
+      "ISO 9004",
+      "ISO 9000"
+    ],
+    "correctIndex": 3,
+    "solution": "ISO 9000 establishes a common vocabulary and introduces quality management concepts."
+  },
+  {
+    "id": "qa-mcq-120",
+    "type": "mcq",
+    "section": "Lecture 4 · Process improvement and standards",
+    "text": "A supplier needs the requirements for a quality management system. Which standard should it consult?",
+    "options": [
+      "CMMI",
+      "ISO 9000",
+      "ISO 9004",
+      "ISO 9001"
+    ],
+    "correctIndex": 3,
+    "solution": "ISO 9001 specifies the requirements used to evaluate a quality management system."
+  },
+  {
+    "id": "qa-mcq-121",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A reviewer checks a module against its signed detailed design. Which objective is being pursued?",
+    "options": [
+      "Test automation",
+      "Verification",
+      "Validation",
+      "Debugging"
+    ],
+    "correctIndex": 1,
+    "solution": "Verification checks whether an artifact conforms to its specified design."
+  },
+  {
+    "id": "qa-mcq-122",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "An application follows the contract exactly, but nurses say it solves the wrong problem. Which activity could have exposed this earlier?",
+    "options": [
+      "Verification",
+      "Test automation",
+      "Debugging",
+      "Validation"
+    ],
+    "correctIndex": 3,
+    "solution": "A product can satisfy the contract and still miss the user’s real need. Validation checks that need."
+  },
+  {
+    "id": "qa-mcq-123",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "An engineer steps through a failed calculation to locate the incorrect expression. What is this activity?",
+    "options": [
+      "Verification",
+      "Debugging",
+      "Validation",
+      "Test automation"
+    ],
+    "correctIndex": 1,
+    "solution": "Stepping through a failure to locate the faulty expression is diagnostic work."
+  },
+  {
+    "id": "qa-mcq-124",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A customer meeting checks whether the agreed requirements reflect actual business needs. Which activity dominates?",
+    "options": [
+      "Validation",
+      "Test automation",
+      "Verification",
+      "Debugging"
+    ],
+    "correctIndex": 0,
+    "solution": "Discussing requirements with customers checks whether the proposed system solves their actual problem."
+  },
+  {
+    "id": "qa-mcq-125",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which activity answers “Are we doing the job right?”",
+    "options": [
+      "Validation",
+      "Debugging",
+      "Test automation",
+      "Verification"
+    ],
+    "correctIndex": 3,
+    "solution": "“Doing the job right” asks whether implementation follows the agreed specification."
+  },
+  {
+    "id": "qa-mcq-126",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which action is an example of dynamic testing?",
+    "options": [
+      "Negotiate a new business objective",
+      "Locate the faulty implementation statement",
+      "Execute controlled inputs to expose failures",
+      "Repair a diagnosed defect"
+    ],
+    "correctIndex": 2,
+    "solution": "Dynamic testing runs the software with selected inputs so failures can become observable."
+  },
+  {
+    "id": "qa-mcq-127",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A failing test has already exposed an error. What is the immediate diagnostic task during debugging?",
+    "options": [
+      "Negotiate a new business objective",
+      "Repair a diagnosed defect",
+      "Locate the faulty implementation statement",
+      "Execute controlled inputs to expose failures"
+    ],
+    "correctIndex": 2,
+    "solution": "The failure is already known. Debugging traces its symptoms back to the instruction that caused it."
+  },
+  {
+    "id": "qa-mcq-128",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "An application passes 2,000 tests. Which conclusion remains justified?",
+    "options": [
+      "Debugging replaces planned tests",
+      "All faults necessarily cause visible failures",
+      "Testing may miss defects despite many passing cases",
+      "A passing run proves every path correct"
+    ],
+    "correctIndex": 2,
+    "solution": "Passing cases establish behavior only under the tested conditions. Other inputs or execution paths may still fail."
+  },
+  {
+    "id": "qa-mcq-129",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "The team chooses one input that makes each decision true and another that makes it false. Which activity is the tester performing?",
+    "options": [
+      "Evaluate results",
+      "Select test cases",
+      "Execute and record results",
+      "Apply a stopping criterion"
+    ],
+    "correctIndex": 1,
+    "solution": "Choosing values that force both outcomes determines which cases belong in the suite."
+  },
+  {
+    "id": "qa-mcq-130",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A harness invokes the application and stores returned values without comparing them. Which step is performed?",
+    "options": [
+      "Apply a stopping criterion",
+      "Execute and record results",
+      "Select test cases",
+      "Evaluate results"
+    ],
+    "correctIndex": 1,
+    "solution": "Invoking the software and storing its outputs creates the evidence that will be evaluated later."
+  },
+  {
+    "id": "qa-mcq-131",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A script compares saved outputs with expected values. Which step is this?",
+    "options": [
+      "Apply a stopping criterion",
+      "Execute and record results",
+      "Select test cases",
+      "Evaluate results"
+    ],
+    "correctIndex": 3,
+    "solution": "Comparing observed and expected outputs determines whether each case passed."
+  },
+  {
+    "id": "qa-mcq-132",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A lead checks whether the agreed coverage target has been reached before ending the test cycle. What is being applied?",
+    "options": [
+      "Execute and record results",
+      "Evaluate results",
+      "Select test cases",
+      "Apply a stopping criterion"
+    ],
+    "correctIndex": 3,
+    "solution": "A coverage target provides a measurable rule for deciding whether enough testing has been done."
+  },
+  {
+    "id": "qa-mcq-133",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A team lacks a complete behavioral specification. Which independently stated structural property can still guide testing?",
+    "options": [
+      "Check whether every code path is reachable",
+      "Accept the most frequent output as correct",
+      "Remove all criteria from the plan",
+      "Assume all observed outputs are correct"
+    ],
+    "correctIndex": 0,
+    "solution": "Reachability is a property of code structure that can be investigated without a complete description of user behavior."
+  },
+  {
+    "id": "qa-mcq-134",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Why can a systematic method be useful when exhaustive testing is infeasible?",
+    "options": [
+      "A test criterion removes the need for results",
+      "Controlled execution guarantees correctness",
+      "A defined criterion limits the testing objective",
+      "Every input combination becomes equivalent"
+    ],
+    "correctIndex": 2,
+    "solution": "A criterion gives the team a finite target, such as exercising each decision outcome, when every possible input cannot be tested."
+  },
+  {
+    "id": "qa-mcq-135",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Where should a team record that a transfer above the daily limit must be rejected?",
+    "options": [
+      "Execution log",
+      "Design specification",
+      "Detailed design specification",
+      "Functional specification"
+    ],
+    "correctIndex": 3,
+    "solution": "The threshold rule defines externally observable behavior that the system must provide."
+  },
+  {
+    "id": "qa-mcq-136",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which document defines the relationships between the payment, identity and notification components?",
+    "options": [
+      "Execution log",
+      "Functional specification",
+      "Detailed design specification",
+      "Design specification"
+    ],
+    "correctIndex": 3,
+    "solution": "Architecture and relationships between components belong in the design specification."
+  },
+  {
+    "id": "qa-mcq-137",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which document specifies the internal algorithm of one component?",
+    "options": [
+      "Design specification",
+      "Execution log",
+      "Functional specification",
+      "Detailed design specification"
+    ],
+    "correctIndex": 3,
+    "solution": "A detailed design explains the internal steps a particular component uses to do its work."
+  },
+  {
+    "id": "qa-mcq-138",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A document describes what customers can do without prescribing an implementation. Which document is it?",
+    "options": [
+      "Design specification",
+      "Detailed design specification",
+      "Functional specification",
+      "Execution log"
+    ],
+    "correctIndex": 2,
+    "solution": "Describing what a customer can do establishes required functionality while leaving implementation choices open."
+  },
+  {
+    "id": "qa-mcq-139",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A team must identify connections between subsystems before planning interface checks. Which specification is most useful?",
+    "options": [
+      "Design specification",
+      "Execution log",
+      "Functional specification",
+      "Detailed design specification"
+    ],
+    "correctIndex": 0,
+    "solution": "The design specification identifies the interfaces and connections that integration tests must exercise."
+  },
+  {
+    "id": "qa-mcq-140",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A tax calculation function is checked in isolation against its detailed design. Which level applies?",
+    "options": [
+      "Integration testing",
+      "Debugging",
+      "Unit testing",
+      "System testing"
+    ],
+    "correctIndex": 2,
+    "solution": "The calculation is checked as a single isolated component against its own design."
+  },
+  {
+    "id": "qa-mcq-141",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Individually correct modules exchange incompatible currency codes. Which level directly targets this fault?",
+    "options": [
+      "Debugging",
+      "Integration testing",
+      "System testing",
+      "Unit testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Each module can be correct alone while their data formats are incompatible. Testing them together exposes this mismatch."
+  },
+  {
+    "id": "qa-mcq-142",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "The entire booking application is checked against functional requirements. Which level is this?",
+    "options": [
+      "System testing",
+      "Integration testing",
+      "Debugging",
+      "Unit testing"
+    ],
+    "correctIndex": 0,
+    "solution": "The complete integrated product is being evaluated against system-wide functional requirements."
+  },
+  {
+    "id": "qa-mcq-143",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A team verifies that several units forming one architectural element work together. Which level fits?",
+    "options": [
+      "Integration testing",
+      "Debugging",
+      "System testing",
+      "Unit testing"
+    ],
+    "correctIndex": 0,
+    "solution": "The test targets cooperation among several units within an architectural element."
+  },
+  {
+    "id": "qa-mcq-144",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which level should first detect an incorrect calculation inside a single isolated component?",
+    "options": [
+      "Unit testing",
+      "Integration testing",
+      "System testing",
+      "Debugging"
+    ],
+    "correctIndex": 0,
+    "solution": "An isolated calculation can be checked directly without connecting the rest of the system."
+  },
+  {
+    "id": "qa-mcq-145",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "An expected total excludes a valid fee. The program follows the specification. What should the team do?",
+    "options": [
+      "Revise the test and rerun it",
+      "Proceed without another run",
+      "Ignore the discrepancy",
+      "Fix the software and rerun the test"
+    ],
+    "correctIndex": 0,
+    "solution": "The program includes the fee correctly. Fix the mistaken expected value and verify the revised case by rerunning it."
+  },
+  {
+    "id": "qa-mcq-146",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A verified test expects 15, but a faulty formula returns 12. What should happen next?",
+    "options": [
+      "Ignore the discrepancy",
+      "Revise the test and rerun it",
+      "Proceed without another run",
+      "Fix the software and rerun the test"
+    ],
+    "correctIndex": 3,
+    "solution": "The expected result is confirmed, so the formula needs correction. Rerunning the same case verifies the fix."
+  },
+  {
+    "id": "qa-mcq-147",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which action is common to correcting an invalid test and correcting defective software?",
+    "options": [
+      "Repeat relevant tests after correction",
+      "Remove the failing input permanently",
+      "Archive the failure as a passing result",
+      "Wait for the next customer complaint"
+    ],
+    "correctIndex": 0,
+    "solution": "Whether the defect was in the test or the software, a fresh run checks that the discrepancy has been resolved."
+  },
+  {
+    "id": "qa-mcq-148",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A feature is added to a mature product. Which approach checks both old behavior and new requirements?",
+    "options": [
+      "Stop testing once the software ships",
+      "Rerun existing tests and extend the suite",
+      "Replace every existing case with a new one",
+      "Retain only tests for the changed screen"
+    ],
+    "correctIndex": 1,
+    "solution": "Existing cases check for unintended changes. New cases check the added feature against its requirements."
+  },
+  {
+    "id": "qa-mcq-149",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "Which measure makes continual testing practical across frequent releases?",
+    "options": [
+      "Remove expected results",
+      "Automate frequent repeatable checks",
+      "Delay all checks until year-end",
+      "Run only the first version’s tests unchanged"
+    ],
+    "correctIndex": 1,
+    "solution": "Automation reduces the effort of repeating the same checks across frequent releases."
+  },
+  {
+    "id": "qa-mcq-150",
+    "type": "mcq",
+    "section": "Lecture 5 · Testing and specifications",
+    "text": "A revised specification deliberately changes a fee from 3 to 5. How should the maintained suite respond?",
+    "options": [
+      "Treat every difference from the old version as a fault",
+      "Accept the new build without comparison",
+      "Update the expected behavior and retain unaffected checks",
+      "Remove all boundary tests"
+    ],
+    "correctIndex": 2,
+    "solution": "An intentional fee change requires a new expected value. Unaffected tests still help detect regressions."
+  },
+  {
+    "id": "qa-mcq-151",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A developer checks a new parser function independently before connecting it. Which activity is this?",
+    "options": [
+      "Regression testing",
+      "Unit testing",
+      "Retesting a specific failure",
+      "Integration testing"
+    ],
+    "correctIndex": 1,
+    "solution": "The parser function is the only unit under test, so no interface with another module is involved."
+  },
+  {
+    "id": "qa-mcq-152",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A parser and storage module work alone but disagree on character encoding. Which testing exposes this interaction?",
+    "options": [
+      "Integration testing",
+      "Regression testing",
+      "Unit testing",
+      "Retesting a specific failure"
+    ],
+    "correctIndex": 0,
+    "solution": "The encoding problem appears at the boundary where the parser hands data to storage."
+  },
+  {
+    "id": "qa-mcq-153",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "After a payment update, the team repeats successful search and login scenarios. What is the main purpose?",
+    "options": [
+      "Unit testing",
+      "Retesting a specific failure",
+      "Integration testing",
+      "Regression testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Search and login previously worked. Repeating those cases checks for side effects of the payment change."
+  },
+  {
+    "id": "qa-mcq-154",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A tester reruns the exact input that caused yesterday’s crash to verify its repair. Which is the most specific activity?",
+    "options": [
+      "Regression testing",
+      "Unit testing",
+      "Integration testing",
+      "Retesting a specific failure"
+    ],
+    "correctIndex": 3,
+    "solution": "Replaying the original crash input answers the specific question of whether that defect was repaired."
+  },
+  {
+    "id": "qa-mcq-155",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Which material is most useful for detecting unexpected changes to established behavior?",
+    "options": [
+      "A list of developers’ names",
+      "Unrelated random values without expected results",
+      "Archived production inputs with verified outputs",
+      "Only screenshots of the new build"
+    ],
+    "correctIndex": 2,
+    "solution": "Verified historical inputs and outputs provide a baseline for detecting unexpected behavior changes."
+  },
+  {
+    "id": "qa-mcq-156",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "An organization defines the overall testing approach for all projects. Which artifact records it?",
+    "options": [
+      "Test case design",
+      "Test plan",
+      "Test procedure",
+      "Test strategy"
+    ],
+    "correctIndex": 3,
+    "solution": "A strategy sets the broad approach and testing levels that guide individual projects."
+  },
+  {
+    "id": "qa-mcq-157",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A project identifies the items, test levels, execution order and environment. Which artifact contains these details?",
+    "options": [
+      "Test plan",
+      "Test procedure",
+      "Test case design",
+      "Test strategy"
+    ],
+    "correctIndex": 0,
+    "solution": "The plan specifies what this project will test, in which environment and in what order."
+  },
+  {
+    "id": "qa-mcq-158",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A tester selects specific inputs and expected outputs for a withdrawal limit. Which activity is this?",
+    "options": [
+      "Test procedure",
+      "Test plan",
+      "Test case design",
+      "Test strategy"
+    ],
+    "correctIndex": 2,
+    "solution": "Selecting withdrawal amounts and their expected outcomes defines individual cases."
+  },
+  {
+    "id": "qa-mcq-159",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "An operator needs the exact sequence of setup and execution instructions. Which artifact should they consult?",
+    "options": [
+      "Test plan",
+      "Test procedure",
+      "Test case design",
+      "Test strategy"
+    ],
+    "correctIndex": 1,
+    "solution": "A procedure tells the operator how to prepare the environment and execute the checks in sequence."
+  },
+  {
+    "id": "qa-mcq-160",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Which artifact translates an organization-wide approach into arrangements for a particular release?",
+    "options": [
+      "Test procedure",
+      "Test case design",
+      "Test strategy",
+      "Test plan"
+    ],
+    "correctIndex": 3,
+    "solution": "The plan applies the general strategy to a particular project’s scope, schedule and resources."
+  },
+  {
+    "id": "qa-mcq-161",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "All modules are combined in one step after development finishes. Which strategy is used?",
+    "options": [
+      "Big bang",
+      "Top-down integration",
+      "Isolated unit testing",
+      "Bottom-up integration"
+    ],
+    "correctIndex": 0,
+    "solution": "Big bang waits until the modules are ready and then connects them together in one step."
+  },
+  {
+    "id": "qa-mcq-162",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "The main controller is tested first, while missing lower services return simulated responses. Which strategy fits?",
+    "options": [
+      "Bottom-up integration",
+      "Isolated unit testing",
+      "Top-down integration",
+      "Big bang"
+    ],
+    "correctIndex": 2,
+    "solution": "Starting at the controller and simulating lower services with stubs works down the hierarchy."
+  },
+  {
+    "id": "qa-mcq-163",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Low-level calculations are tested first using simulated callers. Which strategy is being applied?",
+    "options": [
+      "Big bang",
+      "Isolated unit testing",
+      "Top-down integration",
+      "Bottom-up integration"
+    ],
+    "correctIndex": 3,
+    "solution": "Low-level units run first with drivers simulating their callers. Higher levels are added later."
+  },
+  {
+    "id": "qa-mcq-164",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Which approach makes isolating a fault especially difficult when many modules are connected at once?",
+    "options": [
+      "Bottom-up integration",
+      "Isolated unit testing",
+      "Big bang",
+      "Top-down integration"
+    ],
+    "correctIndex": 2,
+    "solution": "When many connections are introduced at once, a failure has many possible sources."
+  },
+  {
+    "id": "qa-mcq-165",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Under which incremental strategy does the team typically see the behavior of the whole program relatively late?",
+    "options": [
+      "Top-down integration",
+      "Big bang",
+      "Isolated unit testing",
+      "Bottom-up integration"
+    ],
+    "correctIndex": 3,
+    "solution": "Higher-level controls are integrated late, so complete behavior becomes visible only near the end."
+  },
+  {
+    "id": "qa-mcq-166",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A missing inventory service is replaced by a called program returning fixed stock levels. What is the replacement?",
+    "options": [
+      "Stub",
+      "Driver",
+      "Test report",
+      "Production database"
+    ],
+    "correctIndex": 0,
+    "solution": "A stub stands in for a missing component called by the code under test."
+  },
+  {
+    "id": "qa-mcq-167",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A temporary program invokes a completed low-level function before its caller exists. What is it called?",
+    "options": [
+      "Driver",
+      "Stub",
+      "Production database",
+      "Test report"
+    ],
+    "correctIndex": 0,
+    "solution": "A driver acts as a temporary caller that supplies inputs to a lower-level component."
+  },
+  {
+    "id": "qa-mcq-168",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Why is incremental integration usually easier to debug than big bang?",
+    "options": [
+      "The approach eliminates every integration fault",
+      "All interfaces are delayed until release",
+      "Fewer new connections per step simplify fault isolation",
+      "Lower modules never need testing"
+    ],
+    "correctIndex": 2,
+    "solution": "With only a few new interfaces at each step, a new failure has fewer likely causes."
+  },
+  {
+    "id": "qa-mcq-169",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Two releases must be compared automatically. Which reporting practice best supports this?",
+    "options": [
+      "Store results in a different format each time",
+      "Overwrite earlier outputs after each run",
+      "Keep only the number of passed tests",
+      "Save standardized outputs for comparison"
+    ],
+    "correctIndex": 3,
+    "solution": "A consistent result format allows tools to compare corresponding outputs across releases."
+  },
+  {
+    "id": "qa-mcq-170",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "What should a concise test report help a release manager do first?",
+    "options": [
+      "Omit every failed case",
+      "Highlight failures and unexpected changes",
+      "Hide differences until deployment",
+      "List all raw data without a summary"
+    ],
+    "correctIndex": 1,
+    "solution": "A concise report directs attention to failures and changes that need investigation before release."
+  },
+  {
+    "id": "qa-mcq-171",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "What distinguishes a systematic test method from arbitrary execution?",
+    "options": [
+      "An unlimited execution schedule",
+      "An identical input for every test",
+      "A rule for generating tests and measuring completeness",
+      "A larger development team"
+    ],
+    "correctIndex": 2,
+    "solution": "A systematic method specifies how to choose tests and how to judge whether the chosen target is covered."
+  },
+  {
+    "id": "qa-mcq-172",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A tester knows only the input format and required output. Which approach can they use to evaluate behavior?",
+    "options": [
+      "White-box testing",
+      "Static document review",
+      "Black-box testing",
+      "User training"
+    ],
+    "correctIndex": 2,
+    "solution": "Known inputs and expected outputs let the tester check behavior without seeing the implementation."
+  },
+  {
+    "id": "qa-mcq-173",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Engineers select cases by inspecting loops and branches. Which approach drives case selection?",
+    "options": [
+      "White-box testing",
+      "Black-box testing",
+      "Static document review",
+      "User training"
+    ],
+    "correctIndex": 0,
+    "solution": "Branches and loops are internal structures that guide white-box test selection."
+  },
+  {
+    "id": "qa-mcq-174",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Which technique is also known as glass-box or clear-box testing?",
+    "options": [
+      "User training",
+      "White-box testing",
+      "Black-box testing",
+      "Static document review"
+    ],
+    "correctIndex": 1,
+    "solution": "“Glass box” refers to visibility into the code and its control flow."
+  },
+  {
+    "id": "qa-mcq-175",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A tester checks whether the invoice includes the agreed discount. Which objective is being tested?",
+    "options": [
+      "Load testing",
+      "Security testing",
+      "Functional testing",
+      "Stress testing"
+    ],
+    "correctIndex": 2,
+    "solution": "The discount rule specifies what the invoice should calculate, so the test checks required functionality."
+  },
+  {
+    "id": "qa-mcq-176",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A service is measured under its expected peak of 5,000 concurrent logins. Which test is most appropriate?",
+    "options": [
+      "Functional testing",
+      "Load testing",
+      "Security testing",
+      "Stress testing"
+    ],
+    "correctIndex": 1,
+    "solution": "The traffic level represents an expected peak. Load testing measures behavior under that anticipated demand."
+  },
+  {
+    "id": "qa-mcq-177",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "Engineers push traffic beyond the designed capacity to observe the breaking point. Which test is this?",
+    "options": [
+      "Functional testing",
+      "Security testing",
+      "Load testing",
+      "Stress testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Pushing the service beyond its capacity reveals limits and behavior under extreme conditions."
+  },
+  {
+    "id": "qa-mcq-178",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A team checks whether users can bypass access restrictions. Which specialized test fits best?",
+    "options": [
+      "Stress testing",
+      "Security testing",
+      "Load testing",
+      "Functional testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Bypassing access controls would let someone perform an unauthorized action, which is a security concern."
+  },
+  {
+    "id": "qa-mcq-179",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A reviewer finds inconsistent limits by reading a design and a requirement without executing software. Which approach is this?",
+    "options": [
+      "Static testing",
+      "Dynamic testing",
+      "Defect prioritization",
+      "Project scheduling"
+    ],
+    "correctIndex": 0,
+    "solution": "Reviewers can compare documents and identify inconsistencies without executing a program."
+  },
+  {
+    "id": "qa-mcq-180",
+    "type": "mcq",
+    "section": "Lecture 6 · Test strategy and test types",
+    "text": "A tester records CPU consumption while a program handles transactions. Which approach is essential?",
+    "options": [
+      "Dynamic testing",
+      "Static testing",
+      "Defect prioritization",
+      "Project scheduling"
+    ],
+    "correctIndex": 0,
+    "solution": "CPU usage during transactions is a runtime measurement that requires the program to execute."
+  },
+  {
+    "id": "qa-mcq-181",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A tool marks each executable instruction that ran at least once. Which metric is reported?",
+    "options": [
+      "Condition coverage",
+      "Statement coverage",
+      "Path coverage",
+      "Branch coverage"
+    ],
+    "correctIndex": 1,
+    "solution": "Statement coverage counts each executable statement reached at least once, regardless of how often it runs."
+  },
+  {
+    "id": "qa-mcq-182",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A tester checks whether each decision has taken its true and false outcomes. Which criterion is used?",
+    "options": [
+      "Statement coverage",
+      "Path coverage",
+      "Branch coverage",
+      "Condition coverage"
+    ],
+    "correctIndex": 2,
+    "solution": "Branch coverage checks the possible outcomes of each decision, including true and false."
+  },
+  {
+    "id": "qa-mcq-183",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A team enumerates every feasible route from function entry to return. Which criterion is targeted?",
+    "options": [
+      "Statement coverage",
+      "Branch coverage",
+      "Path coverage",
+      "Condition coverage"
+    ],
+    "correctIndex": 2,
+    "solution": "Path coverage counts complete routes from entry to exit. Different routes can share branches."
+  },
+  {
+    "id": "qa-mcq-184",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "In A AND B, the team wants each individual Boolean operand to evaluate both ways. What is the target?",
+    "options": [
+      "Condition coverage",
+      "Path coverage",
+      "Branch coverage",
+      "Statement coverage"
+    ],
+    "correctIndex": 0,
+    "solution": "Condition coverage checks the truth values of individual operands such as A and B within a compound decision."
+  },
+  {
+    "id": "qa-mcq-185",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Of 120 executable statements, 90 are reached at least once. What is statement coverage?",
+    "options": [
+      "80%",
+      "75%",
+      "90%",
+      "60%"
+    ],
+    "correctIndex": 1,
+    "solution": "Coverage = 90 executed statements ÷ 120 total statements × 100 = 75%."
+  },
+  {
+    "id": "qa-mcq-186",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Eight of ten feasible routes were exercised. What is path coverage?",
+    "options": [
+      "90%",
+      "60%",
+      "80%",
+      "75%"
+    ],
+    "correctIndex": 2,
+    "solution": "Path coverage = 8 exercised routes ÷ 10 feasible routes × 100 = 80%."
+  },
+  {
+    "id": "qa-mcq-187",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A tool reports 12 covered branch outcomes out of 20. What is the coverage?",
+    "options": [
+      "80%",
+      "75%",
+      "90%",
+      "60%"
+    ],
+    "correctIndex": 3,
+    "solution": "Branch coverage = 12 distinct outcomes taken ÷ 20 possible outcomes × 100 = 60%."
+  },
+  {
+    "id": "qa-mcq-188",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Two tests together reach 45 distinct statements in a 50-statement module. What coverage do they achieve?",
+    "options": [
+      "60%",
+      "75%",
+      "80%",
+      "90%"
+    ],
+    "correctIndex": 3,
+    "solution": "The suite reaches 45 distinct statements out of 50. Dividing 45 by 50 gives 0.90, or 90%."
+  },
+  {
+    "id": "qa-mcq-189",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A suite covers 64 of 80 statements. What proportion is still untouched?",
+    "options": [
+      "10%",
+      "20%",
+      "40%",
+      "30%"
+    ],
+    "correctIndex": 1,
+    "solution": "Untouched statements = 80 − 64 = 16. The uncovered share is 16 ÷ 80 × 100 = 20%."
+  },
+  {
+    "id": "qa-mcq-190",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Test A reaches 40 statements and B reaches 50. They share 20 in a program of 100. What is combined statement coverage?",
+    "options": [
+      "70%",
+      "50%",
+      "60%",
+      "90%"
+    ],
+    "correctIndex": 0,
+    "solution": "Subtract the overlap to avoid counting it twice. The suite reaches 40 + 50 − 20 = 70 of 100 statements."
+  },
+  {
+    "id": "qa-mcq-191",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A single if/else returns either Accept or Reject. What is the minimum number of runs to take both branches?",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 2,
+    "solution": "One run can take only one side of this if/else. A second run must take the other side."
+  },
+  {
+    "id": "qa-mcq-192",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Two independent binary decisions always execute in sequence. How many complete paths are feasible?",
+    "options": [
+      "4",
+      "1",
+      "8",
+      "2"
+    ],
+    "correctIndex": 0,
+    "solution": "Each of two independent decisions has two outcomes. The four combinations are TT, TF, FT and FF."
+  },
+  {
+    "id": "qa-mcq-193",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "For two independent sequential decisions, tests TT and FF are feasible. How many runs are sufficient for full branch coverage?",
+    "options": [
+      "8",
+      "1",
+      "4",
+      "2"
+    ],
+    "correctIndex": 3,
+    "solution": "TT exercises both true outcomes and FF exercises both false outcomes. Branch coverage needs no additional combinations here."
+  },
+  {
+    "id": "qa-mcq-194",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A function returns immediately if the user is unknown, otherwise returns either Paid or Unpaid. How many external return paths exist?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "8"
+    ],
+    "correctIndex": 2,
+    "solution": "An unknown user exits immediately. A known user can take either the Paid or Unpaid route, giving 1 + 2 = 3."
+  },
+  {
+    "id": "qa-mcq-195",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A program always evaluates three independent binary decisions. How many distinct paths exist?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "correctIndex": 3,
+    "solution": "Each decision doubles the number of feasible routes. Three independent decisions give 2 × 2 × 2 = 8."
+  },
+  {
+    "id": "qa-mcq-196",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A straight-line function has no decisions or loops. How many successful runs are needed to cover all its executable statements?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "8"
+    ],
+    "correctIndex": 0,
+    "solution": "With no branches or loops, a single complete run passes through every statement."
+  },
+  {
+    "id": "qa-mcq-197",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Two independent sequential decisions have four paths. Tests exercise TT and FF. What is path coverage?",
+    "options": [
+      "75%",
+      "50%",
+      "25%",
+      "100%"
+    ],
+    "correctIndex": 1,
+    "solution": "TT and FF cover two complete routes out of four. TF and FT remain untested, so coverage is 2 ÷ 4 = 50%."
+  },
+  {
+    "id": "qa-mcq-198",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "For the same two sequential decisions, TT and FF are executed. What is branch coverage?",
+    "options": [
+      "100%",
+      "50%",
+      "25%",
+      "75%"
+    ],
+    "correctIndex": 0,
+    "solution": "Each decision has taken both true and false outcomes across the two runs. All four outcomes are covered."
+  },
+  {
+    "id": "qa-mcq-199",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Inputs exercise TT and TF for two decisions that always run. What percentage of the four branch outcomes is covered?",
+    "options": [
+      "100%",
+      "25%",
+      "50%",
+      "75%"
+    ],
+    "correctIndex": 3,
+    "solution": "The first decision only takes true. The second takes both true and false, giving (1 + 2) ÷ 4 = 75%."
+  },
+  {
+    "id": "qa-mcq-200",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Only the path TF is taken through two independent decisions with four feasible routes. What is path coverage?",
+    "options": [
+      "50%",
+      "75%",
+      "100%",
+      "25%"
+    ],
+    "correctIndex": 3,
+    "solution": "TF is one complete path among TT, TF, FT and FF. One out of four is 25%."
+  },
+  {
+    "id": "qa-mcq-201",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "The expression active AND paid controls access. Which pair grants access?",
+    "options": [
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
+    ],
+    "correctIndex": 0,
+    "solution": "AND grants access only when both active and paid are true."
+  },
+  {
+    "id": "qa-mcq-202",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Under short-circuit evaluation of A AND B, which pair forces B to be evaluated as false?",
+    "options": [
+      "True, True",
+      "False, False",
+      "False, True",
+      "True, False"
+    ],
+    "correctIndex": 3,
+    "solution": "AND skips B when A is false. Set A to true to reach B, then set B to false."
+  },
+  {
+    "id": "qa-mcq-203",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Under short-circuit evaluation of A OR B, which pair forces B to be evaluated as true?",
+    "options": [
+      "False, False",
+      "True, False",
+      "True, True",
+      "False, True"
+    ],
+    "correctIndex": 3,
+    "solution": "OR skips B when A is true. Set A to false to reach B, then set B to true."
+  },
+  {
+    "id": "qa-mcq-204",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Which pair makes A OR B false?",
+    "options": [
+      "False, False",
+      "True, True",
+      "True, False",
+      "False, True"
+    ],
+    "correctIndex": 0,
+    "solution": "One true operand would make OR true, so both operands must be false for a false result."
+  },
+  {
+    "id": "qa-mcq-205",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A loop skips printing when a equals 15, increments a and continues. Which value is missing from the output?",
+    "options": [
+      "16",
+      "17",
+      "15",
+      "14"
+    ],
+    "correctIndex": 2,
+    "solution": "At 15 the special branch executes continue before the print statement, so 15 is skipped."
+  },
+  {
+    "id": "qa-mcq-206",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "In the lecture loop, a is 15 when the special branch increments it once and restarts. What value begins the next iteration?",
+    "options": [
+      "16",
+      "17",
+      "14",
+      "15"
+    ],
+    "correctIndex": 0,
+    "solution": "The branch increments 15 once before restarting the loop. The next iteration starts at 16."
+  },
+  {
+    "id": "qa-mcq-207",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A coverage report shows that no test reaches the refund error path. Which action directly improves coverage?",
+    "options": [
+      "Delete all recorded results",
+      "Add a case reaching the untouched route",
+      "Repeat only the most common input",
+      "Report the number of testers"
+    ],
+    "correctIndex": 1,
+    "solution": "Only an input that exercises the missed refund route will increase coverage of that route."
+  },
+  {
+    "id": "qa-mcq-208",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "A report shows 100% statement coverage. Which conclusion is guaranteed?",
+    "options": [
+      "Every path was traversed",
+      "All measured statements ran",
+      "No defect can remain",
+      "Every possible output was correct"
+    ],
+    "correctIndex": 1,
+    "solution": "Statement coverage records whether code ran. Incorrect results and untested combinations of branches can still remain."
+  },
+  {
+    "id": "qa-mcq-209",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "Executives need a summary while developers need exact missed branches. What should the reporting team do?",
+    "options": [
+      "Remove report ownership",
+      "Give every user unrestricted write access",
+      "Identify recipients and the detail each needs",
+      "Send raw logs without context"
+    ],
+    "correctIndex": 2,
+    "solution": "Different recipients need different levels of detail to act on the same coverage findings."
+  },
+  {
+    "id": "qa-mcq-210",
+    "type": "mcq",
+    "section": "Lecture 7 · Coverage and reporting",
+    "text": "After distributing coverage findings, how should the team use the analysis in the next cycle?",
+    "options": [
+      "Freeze the suite permanently",
+      "Use the uncovered areas to refine future tests",
+      "Replace testing with report writing",
+      "Discard reports once delivered"
+    ],
+    "correctIndex": 1,
+    "solution": "Uncovered areas identify where new tests can exercise behavior missed by the current suite."
+  },
+  {
+    "id": "qa-mcq-211",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A designer needs human judgment about whether a new registration flow feels confusing. Which approach best fits?",
+    "options": [
+      "Static code inspection",
+      "Formal verification",
+      "Automated execution",
+      "Manual testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Judging whether a workflow feels confusing requires observing how people understand and use it."
+  },
+  {
+    "id": "qa-mcq-212",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A stable checkout workflow must run unattended every night with 500 customer records. Which approach is most efficient?",
+    "options": [
+      "Static code inspection",
+      "Formal verification",
+      "Manual testing",
+      "Automated execution"
+    ],
+    "correctIndex": 3,
+    "solution": "A stable sequence repeated for hundreds of records is suitable for unattended scripted execution."
+  },
+  {
+    "id": "qa-mcq-213",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A small team has no budget for a new tool and needs a one-time hands-on evaluation. Which approach is practical?",
+    "options": [
+      "Formal verification",
+      "Static code inspection",
+      "Manual testing",
+      "Automated execution"
+    ],
+    "correctIndex": 2,
+    "solution": "A one-time evaluation leaves little opportunity to recover the cost of tool setup and scripting."
+  },
+  {
+    "id": "qa-mcq-214",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A script enters data, compares the actual total with the expected amount and generates a report. Which approach is being used?",
+    "options": [
+      "Automated execution",
+      "Manual testing",
+      "Static code inspection",
+      "Formal verification"
+    ],
+    "correctIndex": 0,
+    "solution": "The script automates all three tasks of supplying inputs, comparing results and reporting the outcome."
+  },
+  {
+    "id": "qa-mcq-215",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Why should a team retain human evaluation alongside automated checks?",
+    "options": [
+      "It cannot run unattended",
+      "It requires every input to be typed manually",
+      "It still needs human judgment about usability",
+      "It cannot compare outputs"
+    ],
+    "correctIndex": 2,
+    "solution": "Scripts can verify defined outcomes, but people must judge whether the experience feels natural and useful."
+  },
+  {
+    "id": "qa-mcq-216",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "An automated check exercises one isolated salary calculation. What is the most specific target?",
+    "options": [
+      "Unit test",
+      "User interface test",
+      "API test",
+      "Acceptance test"
+    ],
+    "correctIndex": 0,
+    "solution": "The test exercises one salary function independently of its surrounding components."
+  },
+  {
+    "id": "qa-mcq-217",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A script sends an HTTP request and checks the JSON response directly. Which interface is under test?",
+    "options": [
+      "API test",
+      "Unit test",
+      "User interface test",
+      "Integration test"
+    ],
+    "correctIndex": 0,
+    "solution": "The check targets the HTTP request and response directly, without a browser interface."
+  },
+  {
+    "id": "qa-mcq-218",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A suite checks that inventory changes correctly after the payment service confirms an order. Which test targets this interaction?",
+    "options": [
+      "Integration test",
+      "Unit test",
+      "Acceptance test",
+      "API test"
+    ],
+    "correctIndex": 0,
+    "solution": "The result depends on communication between the payment and inventory services."
+  },
+  {
+    "id": "qa-mcq-219",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A browser script checks button labels and visible field states. Which test type focuses on those controls?",
+    "options": [
+      "Integration test",
+      "User interface test",
+      "API test",
+      "Unit test"
+    ],
+    "correctIndex": 1,
+    "solution": "Labels and visible field states are properties of controls that users see and interact with."
+  },
+  {
+    "id": "qa-mcq-220",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Business representatives use scripted examples to confirm readiness for sign-off. Which test purpose is this?",
+    "options": [
+      "Unit test",
+      "Acceptance test",
+      "Integration test",
+      "User interface test"
+    ],
+    "correctIndex": 1,
+    "solution": "Business representatives are using the results to decide whether the release meets their acceptance criteria."
+  },
+  {
+    "id": "qa-mcq-221",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A team decides which business-critical workflows are technically feasible to automate. Which phase is this?",
+    "options": [
+      "Select a tool",
+      "Plan, design and develop",
+      "Execute scripts",
+      "Define scope"
+    ],
+    "correctIndex": 3,
+    "solution": "Choosing which workflows are valuable and feasible establishes the boundaries of automation."
+  },
+  {
+    "id": "qa-mcq-222",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Two products are compared for licensing costs and language support. Which phase is underway?",
+    "options": [
+      "Execute scripts",
+      "Define scope",
+      "Select a tool",
+      "Plan, design and develop"
+    ],
+    "correctIndex": 2,
+    "solution": "Licensing and language support distinguish the available tools and determine whether they fit the project."
+  },
+  {
+    "id": "qa-mcq-223",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Engineers prepare the testbed and implement a reusable framework. Which phase is this?",
+    "options": [
+      "Select a tool",
+      "Define scope",
+      "Plan, design and develop",
+      "Execute scripts"
+    ],
+    "correctIndex": 2,
+    "solution": "Building the framework and preparing the test environment are development tasks that precede execution."
+  },
+  {
+    "id": "qa-mcq-224",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Input data is supplied and scripts produce detailed reports. Which phase generates the results?",
+    "options": [
+      "Execute scripts",
+      "Plan, design and develop",
+      "Define scope",
+      "Select a tool"
+    ],
+    "correctIndex": 0,
+    "solution": "The automation tool generates results when it runs the scripts with the supplied inputs."
+  },
+  {
+    "id": "qa-mcq-225",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "During which phase should the scripting schedule and deliverables be defined?",
+    "options": [
+      "Define scope",
+      "Execute scripts",
+      "Select a tool",
+      "Plan, design and develop"
+    ],
+    "correctIndex": 3,
+    "solution": "The team must schedule scripting and define deliverables while planning how it will build the suite."
+  },
+  {
+    "id": "qa-mcq-226",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "The team evaluates data volume, common functionality and reuse before committing to specific features. What is being decided?",
+    "options": [
+      "Plan, design and develop",
+      "Define scope",
+      "Select a tool",
+      "Execute scripts"
+    ],
+    "correctIndex": 1,
+    "solution": "Data volume and reuse affect which features are worth including in the automation effort."
+  },
+  {
+    "id": "qa-mcq-227",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which candidate should receive the highest automation consideration?",
+    "options": [
+      "A one-time subjective color review",
+      "Repeated business-critical checks with large datasets",
+      "An unsupported application with no automation interface",
+      "An unstable feature with no expected behavior"
+    ],
+    "correctIndex": 1,
+    "solution": "Repetition across datasets saves manual effort, while business importance increases the value of frequent checks."
+  },
+  {
+    "id": "qa-mcq-228",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A low-cost tool cannot drive the team’s desktop platform. Which step should the team have taken before purchase?",
+    "options": [
+      "Select by market popularity alone",
+      "Confirm application and language compatibility",
+      "Select the cheapest tool without a trial",
+      "Choose the tool with the longest feature list"
+    ],
+    "correctIndex": 1,
+    "solution": "A tool must support the application platform and scripting language before cost advantages matter."
+  },
+  {
+    "id": "qa-mcq-229",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which listed tool is specifically associated with observing system behavior under load?",
+    "options": [
+      "LoadRunner",
+      "UFT",
+      "Selenium IDE",
+      "Ranorex"
+    ],
+    "correctIndex": 0,
+    "solution": "LoadRunner measures how an application behaves as simulated demand increases."
+  },
+  {
+    "id": "qa-mcq-230",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which listed open-source browser tool is identified for web testing across platforms?",
+    "options": [
+      "UFT",
+      "Ranorex",
+      "Selenium IDE",
+      "LoadRunner"
+    ],
+    "correctIndex": 2,
+    "solution": "Selenium IDE supports recording and replaying browser actions to test web applications."
+  },
+  {
+    "id": "qa-mcq-231",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which three-letter tool name refers to Unified Functional Testing?",
+    "options": [
+      "UFT",
+      "Ranorex",
+      "Selenium IDE",
+      "LoadRunner"
+    ],
+    "correctIndex": 0,
+    "solution": "UFT expands to Unified Functional Testing and supports GUI test automation."
+  },
+  {
+    "id": "qa-mcq-232",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which tool does the lecture explicitly describe as covering desktop, web and mobile GUI testing?",
+    "options": [
+      "LoadRunner",
+      "Selenium IDE",
+      "Ranorex",
+      "UFT"
+    ],
+    "correctIndex": 2,
+    "solution": "The lecture identifies Ranorex as a GUI testing tool covering desktop, web and mobile applications."
+  },
+  {
+    "id": "qa-mcq-233",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "The script is ready, but its required customer records are absent. What must happen before execution?",
+    "options": [
+      "Delete all expected outputs",
+      "Supply the test data",
+      "Change the project scope",
+      "Disable reporting"
+    ],
+    "correctIndex": 1,
+    "solution": "A script that depends on specific customer records needs those records available before it can execute reliably."
+  },
+  {
+    "id": "qa-mcq-234",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which benefit is realistic when a team reuses its automated suite after every build?",
+    "options": [
+      "More frequent regression runs",
+      "Guaranteed absence of faults",
+      "Automatic discovery of every requirement",
+      "Elimination of all maintenance"
+    ],
+    "correctIndex": 0,
+    "solution": "Reusable automated tests reduce the effort per run, making frequent regression checks practical."
+  },
+  {
+    "id": "qa-mcq-235",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A tester records actions and plays them back without coding reusable components. Which approach is this?",
+    "options": [
+      "Modular framework",
+      "Linear scripting",
+      "Library framework",
+      "Manual execution"
+    ],
+    "correctIndex": 1,
+    "solution": "Linear scripting records a sequence of actions that can be replayed with minimal initial coding."
+  },
+  {
+    "id": "qa-mcq-236",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Independent scripts are organized by application module so a billing change affects only billing. Which framework fits?",
+    "options": [
+      "Library framework",
+      "Manual execution",
+      "Linear scripting",
+      "Modular framework"
+    ],
+    "correctIndex": 3,
+    "solution": "Dividing scripts by module lets a billing change stay within the affected component."
+  },
+  {
+    "id": "qa-mcq-237",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Several scripts call shared login and logout functions from one collection. Which framework emphasizes this design?",
+    "options": [
+      "Modular framework",
+      "Manual execution",
+      "Linear scripting",
+      "Library framework"
+    ],
+    "correctIndex": 3,
+    "solution": "A shared library lets several scripts reuse the same login and logout functions."
+  },
+  {
+    "id": "qa-mcq-238",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "A team needs quick autogenerated scripts and accepts high maintenance and poor reuse. Which approach matches that trade-off?",
+    "options": [
+      "Manual execution",
+      "Library framework",
+      "Modular framework",
+      "Linear scripting"
+    ],
+    "correctIndex": 3,
+    "solution": "Recording generates scripts quickly, but repeated actions in separate recordings can require many edits later."
+  },
+  {
+    "id": "qa-mcq-239",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "Which framework is also described as functional decomposition?",
+    "options": [
+      "Manual execution",
+      "Modular framework",
+      "Library framework",
+      "Linear scripting"
+    ],
+    "correctIndex": 2,
+    "solution": "Functional decomposition identifies recurring tasks and packages them as reusable library functions."
+  },
+  {
+    "id": "qa-mcq-240",
+    "type": "mcq",
+    "section": "Lecture 8 · Test automation",
+    "text": "What initial cost should a team expect when moving from recording to a structured modular or library framework?",
+    "options": [
+      "Inability to reuse functions",
+      "Mandatory duplication of all common tasks",
+      "More analysis and coding during setup",
+      "Loss of independent components"
+    ],
+    "correctIndex": 2,
+    "solution": "Separating components and writing reusable functions takes design and coding effort before the first run."
+  },
+  {
+    "id": "qa-mcq-241",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A company changes its development process to prevent defects in future projects. Which discipline is dominant?",
+    "options": [
+      "Deployment",
+      "Quality assurance",
+      "Quality control",
+      "Debugging"
+    ],
+    "correctIndex": 1,
+    "solution": "Changing how the team develops software helps prevent future defects at their source."
+  },
+  {
+    "id": "qa-mcq-242",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A tester evaluates a delivered product against agreed criteria to find defects. Which discipline focuses on that evaluation?",
+    "options": [
+      "Quality assurance",
+      "Debugging",
+      "Deployment",
+      "Quality control"
+    ],
+    "correctIndex": 3,
+    "solution": "Quality control evaluates a deliverable to see whether it meets agreed quality criteria."
+  },
+  {
+    "id": "qa-mcq-243",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A developer misunderstands a tax rule. How is the human mistake classified?",
+    "options": [
+      "Defect",
+      "Failure",
+      "Human error",
+      "Review"
+    ],
+    "correctIndex": 2,
+    "solution": "Misunderstanding a rule is the human mistake that can introduce an incorrect formula."
+  },
+  {
+    "id": "qa-mcq-244",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "The incorrect formula is now stored in a source file but has never run. What is it?",
+    "options": [
+      "Defect",
+      "Human error",
+      "Review",
+      "Failure"
+    ],
+    "correctIndex": 0,
+    "solution": "The incorrect formula is a flaw in a work product even before the software runs."
+  },
+  {
+    "id": "qa-mcq-245",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "The customer receives a visibly incorrect invoice after executing the faulty formula. What has occurred?",
+    "options": [
+      "Defect",
+      "Human error",
+      "Review",
+      "Failure"
+    ],
+    "correctIndex": 3,
+    "solution": "The wrong invoice is the visible consequence of executing the faulty code."
+  },
+  {
+    "id": "qa-mcq-246",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A manager claims that no remaining defects exist because every planned test passed. Which principle challenges this?",
+    "options": [
+      "Early testing saves time and money",
+      "Exhaustive testing is impossible in general",
+      "Testing shows the presence of defects",
+      "Defects cluster together"
+    ],
+    "correctIndex": 2,
+    "solution": "A failed test can demonstrate a defect. Passing all selected tests cannot rule out faults under untested conditions."
+  },
+  {
+    "id": "qa-mcq-247",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A form has billions of possible combinations. Which principle justifies choosing representative cases?",
+    "options": [
+      "Early testing saves time and money",
+      "Exhaustive testing is impossible in general",
+      "Testing shows the presence of defects",
+      "Defects cluster together"
+    ],
+    "correctIndex": 1,
+    "solution": "Billions of combinations make checking every input impractical, so testers select representative cases."
+  },
+  {
+    "id": "qa-mcq-248",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "Analysts resolve contradictions in a draft requirement before developers start coding. Which principle explains the savings?",
+    "options": [
+      "Early testing saves time and money",
+      "Defects cluster together",
+      "Testing shows the presence of defects",
+      "Exhaustive testing is impossible in general"
+    ],
+    "correctIndex": 0,
+    "solution": "Resolving a contradiction in a draft avoids rebuilding code and tests based on the wrong rule."
+  },
+  {
+    "id": "qa-mcq-249",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "Most reported defects originate in two of the twenty modules. Which principle is illustrated?",
+    "options": [
+      "Defects cluster together",
+      "Testing shows the presence of defects",
+      "Early testing saves time and money",
+      "Exhaustive testing is impossible in general"
+    ],
+    "correctIndex": 0,
+    "solution": "A small fraction of modules accounts for most defects, indicating an uneven distribution."
+  },
+  {
+    "id": "qa-mcq-250",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "An unchanged suite stops revealing new problems after many releases. Which principle motivates adding new cases?",
+    "options": [
+      "Pesticide paradox",
+      "Defect clustering",
+      "Absence-of-errors fallacy",
+      "Context-dependent testing"
+    ],
+    "correctIndex": 0,
+    "solution": "Repeated cases keep exercising familiar conditions. New cases can reveal faults the existing suite misses."
+  },
+  {
+    "id": "qa-mcq-251",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A banking system and a casual game need different test strategies. Which principle explains the difference?",
+    "options": [
+      "Absence-of-errors fallacy",
+      "Defect clustering",
+      "Pesticide paradox",
+      "Context-dependent testing"
+    ],
+    "correctIndex": 3,
+    "solution": "The consequences of failure and the users’ needs differ between banking and gaming, so the test approach should differ too."
+  },
+  {
+    "id": "qa-mcq-252",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "An application passes all specified checks but solves no useful customer problem. Which principle applies?",
+    "options": [
+      "Context-dependent testing",
+      "Defect clustering",
+      "Pesticide paradox",
+      "Absence-of-errors fallacy"
+    ],
+    "correctIndex": 3,
+    "solution": "Even defect-free implementation of the specified behavior can deliver a product that users find useless."
+  },
+  {
+    "id": "qa-mcq-253",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A deadline limits how much testing is possible. What should guide the decision about how much is enough?",
+    "options": [
+      "The alphabetic order of features",
+      "The number of colors used",
+      "The developer’s preferred screen",
+      "Risk and project constraints"
+    ],
+    "correctIndex": 3,
+    "solution": "The available time limits what can run. Risk helps select cases where missed failures would matter most."
+  },
+  {
+    "id": "qa-mcq-254",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "A test has failed and a developer begins debugging. What is the developer trying to do?",
+    "options": [
+      "Plan the test schedule",
+      "Review the test basis",
+      "Analyze and locate the cause of a failure",
+      "Run tests to expose failures"
+    ],
+    "correctIndex": 2,
+    "solution": "Once a test exposes a failure, debugging traces the behavior back to its underlying fault."
+  },
+  {
+    "id": "qa-mcq-255",
+    "type": "mcq",
+    "section": "Section 1 · Testing fundamentals",
+    "text": "The same defect recurs across projects. What use of previous testing results best prevents recurrence?",
+    "options": [
+      "Archive old reports without reading them",
+      "Repeat only successful tests",
+      "Identify root causes and improve the process",
+      "Count complaints without examining them"
+    ],
+    "correctIndex": 2,
+    "solution": "Past defects reveal weaknesses in how the team works. Correcting those weaknesses reduces recurrence."
+  },
+  {
+    "id": "qa-mcq-256",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A lead sets objectives, resources and a schedule for the upcoming release. Which activity is this?",
+    "options": [
+      "Test analysis",
+      "Test monitoring and control",
+      "Test implementation",
+      "Test planning"
+    ],
+    "correctIndex": 3,
+    "solution": "Objectives, resources and schedules establish how the team intends to organize testing."
+  },
+  {
+    "id": "qa-mcq-257",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Actual execution falls behind the plan, so the lead reallocates testers. Which activity covers this response?",
+    "options": [
+      "Test analysis",
+      "Test monitoring and control",
+      "Test design",
+      "Test implementation"
+    ],
+    "correctIndex": 1,
+    "solution": "Comparing actual progress with the plan is monitoring. Reallocating testers is a control action."
+  },
+  {
+    "id": "qa-mcq-258",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A tester examines requirements to identify testable conditions. Which activity answers “what to test”?",
+    "options": [
+      "Test implementation",
+      "Test analysis",
+      "Test monitoring and control",
+      "Test design"
+    ],
+    "correctIndex": 1,
+    "solution": "Analysis examines the test basis to identify the behavior and conditions that need checking."
+  },
+  {
+    "id": "qa-mcq-259",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A tester converts an identified condition into concrete cases with expected results. Which activity is this?",
+    "options": [
+      "Test monitoring and control",
+      "Test implementation",
+      "Test planning",
+      "Test design"
+    ],
+    "correctIndex": 3,
+    "solution": "Design turns a condition into a specific case with inputs and expected outcomes."
+  },
+  {
+    "id": "qa-mcq-260",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A team groups scripts into suites and prepares an execution schedule. Which activity is underway?",
+    "options": [
+      "Test design",
+      "Test monitoring and control",
+      "Test implementation",
+      "Test planning"
+    ],
+    "correctIndex": 2,
+    "solution": "Implementation organizes the designed cases into runnable suites and schedules their execution."
+  },
+  {
+    "id": "qa-mcq-261",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "While examining user stories, a tester finds a missing rule and identifies a new test condition. Which activity is this?",
+    "options": [
+      "Test implementation",
+      "Test design",
+      "Test analysis",
+      "Test monitoring and control"
+    ],
+    "correctIndex": 2,
+    "solution": "Reviewing a user story for omissions helps determine what behavior needs to be tested."
+  },
+  {
+    "id": "qa-mcq-262",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Which activity specifies the data requirements for selected test cases before the data is produced?",
+    "options": [
+      "Test implementation",
+      "Test analysis",
+      "Test design",
+      "Test monitoring and control"
+    ],
+    "correctIndex": 2,
+    "solution": "Design identifies what data each case needs. Implementation later creates or loads those values."
+  },
+  {
+    "id": "qa-mcq-263",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Which activity builds the required test data and verifies that the environment is ready?",
+    "options": [
+      "Test implementation",
+      "Test analysis",
+      "Test planning",
+      "Test monitoring and control"
+    ],
+    "correctIndex": 0,
+    "solution": "Preparing records and verifying the environment make the designed tests ready to run."
+  },
+  {
+    "id": "qa-mcq-264",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A tester runs a suite, compares results and logs an unexpected response. Which activity is involved?",
+    "options": [
+      "Test analysis",
+      "Test execution",
+      "Test planning",
+      "Test completion"
+    ],
+    "correctIndex": 1,
+    "solution": "Running cases, comparing outputs and recording anomalies all occur during execution."
+  },
+  {
+    "id": "qa-mcq-265",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "The team archives reusable testware and discusses lessons learned after the release. Which activity is this?",
+    "options": [
+      "Test planning",
+      "Test analysis",
+      "Test completion",
+      "Test execution"
+    ],
+    "correctIndex": 2,
+    "solution": "Archiving reusable assets and reflecting on lessons learned help close a test cycle."
+  },
+  {
+    "id": "qa-mcq-266",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A maintenance team receives the completed regression suite during handover. Which activity includes this transfer?",
+    "options": [
+      "Test completion",
+      "Test planning",
+      "Test execution",
+      "Test analysis"
+    ],
+    "correctIndex": 0,
+    "solution": "Handover at the end of a project makes reusable testware available to the maintenance team."
+  },
+  {
+    "id": "qa-mcq-267",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Which work product lists testable aspects identified during analysis?",
+    "options": [
+      "Test conditions",
+      "Test plan",
+      "Test cases",
+      "Test completion report"
+    ],
+    "correctIndex": 0,
+    "solution": "Analysis produces test conditions describing what must be checked before detailed test cases are designed."
+  },
+  {
+    "id": "qa-mcq-268",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Which work product provides a record of what happened during a specific run?",
+    "options": [
+      "Test plan",
+      "Test cases",
+      "Test conditions",
+      "Test execution log"
+    ],
+    "correctIndex": 3,
+    "solution": "An execution log records events and results from a particular run."
+  },
+  {
+    "id": "qa-mcq-269",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "Which document summarizes testing outcomes at the end of a release?",
+    "options": [
+      "Test completion report",
+      "Test execution log",
+      "Test plan",
+      "Test cases"
+    ],
+    "correctIndex": 0,
+    "solution": "The completion report summarizes the overall outcomes and remaining concerns at the end of testing."
+  },
+  {
+    "id": "qa-mcq-270",
+    "type": "mcq",
+    "section": "Section 2 · Test process and work products",
+    "text": "A developer becomes defensive about a defect report. How should a tester communicate the issue constructively?",
+    "options": [
+      "Publicly blame the author",
+      "Report personal judgments instead of steps",
+      "Suppress the defect to avoid conflict",
+      "Discuss the observed behavior and evidence"
+    ],
+    "correctIndex": 3,
+    "solution": "Reproduction steps and observed results give both people shared evidence to investigate without assigning blame."
+  },
+  {
+    "id": "qa-mcq-271",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "An isolated validator is tested using a framework that replaces its dependencies. What is the test level?",
+    "options": [
+      "Component integration testing",
+      "Acceptance testing",
+      "System testing",
+      "Component testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Replacing dependencies isolates the validator so its own behavior can be evaluated."
+  },
+  {
+    "id": "qa-mcq-272",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "Two classes within the same application exchange messages. Which level targets their interface?",
+    "options": [
+      "System integration testing",
+      "Component testing",
+      "Acceptance testing",
+      "Component integration testing"
+    ],
+    "correctIndex": 3,
+    "solution": "The focus is message exchange between two internal components of one application."
+  },
+  {
+    "id": "qa-mcq-273",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "The complete application is evaluated against its end-to-end system requirements in isolation from external services. Which level applies?",
+    "options": [
+      "System testing",
+      "Acceptance testing",
+      "System integration testing",
+      "Component integration testing"
+    ],
+    "correctIndex": 0,
+    "solution": "The entire application is the test object. External services are isolated so their real interfaces are outside the test."
+  },
+  {
+    "id": "qa-mcq-274",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "An airline reservation system exchanges payment records with an independent banking system. Which level checks this connection?",
+    "options": [
+      "System testing",
+      "Acceptance testing",
+      "Component testing",
+      "System integration testing"
+    ],
+    "correctIndex": 3,
+    "solution": "The airline and banking applications are separate systems. Their connection is the target of the check."
+  },
+  {
+    "id": "qa-mcq-275",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "Business users decide whether a release is suitable for their daily work. Which level supports this decision?",
+    "options": [
+      "Acceptance testing",
+      "System testing",
+      "Component integration testing",
+      "System integration testing"
+    ],
+    "correctIndex": 0,
+    "solution": "Business users assess whether the product is suitable for real work before accepting it."
+  },
+  {
+    "id": "qa-mcq-276",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "A developer tests a single class before other classes are available. Which level fits?",
+    "options": [
+      "Component integration testing",
+      "Component testing",
+      "System integration testing",
+      "System testing"
+    ],
+    "correctIndex": 1,
+    "solution": "A single class can be tested independently before the surrounding components exist."
+  },
+  {
+    "id": "qa-mcq-277",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "Administrators test backup, recovery and installation before release. Which acceptance activity is this?",
+    "options": [
+      "Operational acceptance",
+      "Beta testing",
+      "User acceptance",
+      "Regulatory acceptance"
+    ],
+    "correctIndex": 0,
+    "solution": "Backup, recovery and installation determine whether operations staff can support the release."
+  },
+  {
+    "id": "qa-mcq-278",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "A client verifies each delivery obligation written into the purchase agreement. Which acceptance basis is used?",
+    "options": [
+      "Contractual acceptance",
+      "Regulatory acceptance",
+      "Beta testing",
+      "User acceptance"
+    ],
+    "correctIndex": 0,
+    "solution": "The purchase agreement supplies the obligations against which delivery is evaluated."
+  },
+  {
+    "id": "qa-mcq-279",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "A team checks compliance with mandatory legal rules before approval. Which acceptance basis applies?",
+    "options": [
+      "Operational acceptance",
+      "Beta testing",
+      "Regulatory acceptance",
+      "User acceptance"
+    ],
+    "correctIndex": 2,
+    "solution": "Mandatory legal rules provide the basis for deciding whether the product is compliant."
+  },
+  {
+    "id": "qa-mcq-280",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "Selected external customers try a prerelease build in their own environments. Which activity is this?",
+    "options": [
+      "User acceptance",
+      "Beta testing",
+      "Regulatory acceptance",
+      "Operational acceptance"
+    ],
+    "correctIndex": 1,
+    "solution": "External customers use a prerelease version in their own environments and provide feedback."
+  },
+  {
+    "id": "qa-mcq-281",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "A requirement says that a canceled order must restore stock. Which type checks this behavior?",
+    "options": [
+      "Non-functional testing",
+      "Functional testing",
+      "Regression testing",
+      "Confirmation testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Restoring stock after cancellation is a specific action that the software must perform."
+  },
+  {
+    "id": "qa-mcq-282",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "A team measures response time while thousands of sessions are active. Which broad type is this?",
+    "options": [
+      "Non-functional testing",
+      "Regression testing",
+      "Confirmation testing",
+      "Functional testing"
+    ],
+    "correctIndex": 0,
+    "solution": "Response time measures how well the system performs under demand."
+  },
+  {
+    "id": "qa-mcq-283",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "The original failing test is repeated after a repair to verify the defect is gone. What is this called?",
+    "options": [
+      "Functional testing",
+      "Confirmation testing",
+      "Non-functional testing",
+      "Regression testing"
+    ],
+    "correctIndex": 1,
+    "solution": "Repeating the original failing case checks whether the reported defect has been corrected."
+  },
+  {
+    "id": "qa-mcq-284",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "After changing upload logic, testers recheck unaffected downloads and search. Which type is being applied?",
+    "options": [
+      "Functional testing",
+      "Non-functional testing",
+      "Confirmation testing",
+      "Regression testing"
+    ],
+    "correctIndex": 3,
+    "solution": "Testing downloads and search after an upload change looks for unintended effects elsewhere."
+  },
+  {
+    "id": "qa-mcq-285",
+    "type": "mcq",
+    "section": "Section 3 · Test levels and types",
+    "text": "Which basis most clearly identifies white-box test design?",
+    "options": [
+      "Screen appearance alone",
+      "Customer-facing requirements alone",
+      "Source-code structure",
+      "Historical complaints alone"
+    ],
+    "correctIndex": 2,
+    "solution": "White-box design derives cases from internal elements such as statements, conditions and branches."
+  },
+  {
+    "id": "qa-mcq-286",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Engineers compare interface specifications and discover different field lengths before a build exists. What technique found the issue?",
+    "options": [
+      "System deployment",
+      "Dynamic testing",
+      "Static review",
+      "User training"
+    ],
+    "correctIndex": 2,
+    "solution": "A mismatch between documents can be found by reading them before any executable build exists."
+  },
+  {
+    "id": "qa-mcq-287",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Engineers discover a memory spike by running an application. Which technique produced this evidence?",
+    "options": [
+      "Dynamic testing",
+      "Static review",
+      "User training",
+      "System deployment"
+    ],
+    "correctIndex": 0,
+    "solution": "A memory spike is observable during execution, so detecting it requires running the application."
+  },
+  {
+    "id": "qa-mcq-288",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Who normally corrects a reviewed work product after a finding is accepted?",
+    "options": [
+      "Author",
+      "Scribe",
+      "Moderator",
+      "Review leader"
+    ],
+    "correctIndex": 0,
+    "solution": "The author owns the reviewed artifact and normally makes the agreed corrections."
+  },
+  {
+    "id": "qa-mcq-289",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Which role examines the document individually and identifies anomalies?",
+    "options": [
+      "Reviewer",
+      "Manager",
+      "Review leader",
+      "Moderator"
+    ],
+    "correctIndex": 0,
+    "solution": "Reviewers examine the material to identify potential problems for discussion."
+  },
+  {
+    "id": "qa-mcq-290",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Who records decisions and assigns each recorded action to its agreed owner in the minutes?",
+    "options": [
+      "Review leader",
+      "Moderator",
+      "Author",
+      "Scribe"
+    ],
+    "correctIndex": 3,
+    "solution": "The scribe records findings, decisions and action owners so the team can follow up."
+  },
+  {
+    "id": "qa-mcq-291",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Two participants dominate a meeting. Who should facilitate a balanced discussion?",
+    "options": [
+      "Scribe",
+      "Moderator",
+      "Reviewer",
+      "Review leader"
+    ],
+    "correctIndex": 1,
+    "solution": "The moderator manages the discussion and helps each participant contribute."
+  },
+  {
+    "id": "qa-mcq-292",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Who takes overall responsibility for organizing participation and scheduling the review?",
+    "options": [
+      "Author",
+      "Review leader",
+      "Scribe",
+      "Manager"
+    ],
+    "correctIndex": 1,
+    "solution": "The review leader organizes the review, including its participants and schedule."
+  },
+  {
+    "id": "qa-mcq-293",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Who provides resources and decides which reviews are needed?",
+    "options": [
+      "Manager",
+      "Moderator",
+      "Scribe",
+      "Review leader"
+    ],
+    "correctIndex": 0,
+    "solution": "The manager determines review needs and makes time and resources available."
+  },
+  {
+    "id": "qa-mcq-294",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "A colleague checks a user story without any mandatory process or formal output. What type is this?",
+    "options": [
+      "Informal review",
+      "Technical review",
+      "Walkthrough",
+      "Inspection"
+    ],
+    "correctIndex": 0,
+    "solution": "A quick colleague check can proceed without mandatory roles, procedures or deliverables."
+  },
+  {
+    "id": "qa-mcq-295",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "An author guides the team through a registration workflow to build shared understanding. Which review is it?",
+    "options": [
+      "Inspection",
+      "Technical review",
+      "Walkthrough",
+      "Informal review"
+    ],
+    "correctIndex": 2,
+    "solution": "The author leads participants through the work product and explains how it is intended to function."
+  },
+  {
+    "id": "qa-mcq-296",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "Qualified peers meet under a moderator to agree on an interface design. Which review fits best?",
+    "options": [
+      "Informal review",
+      "Inspection",
+      "Walkthrough",
+      "Technical review"
+    ],
+    "correctIndex": 3,
+    "solution": "A moderator guides qualified peers toward a technical decision about the proposed design."
+  },
+  {
+    "id": "qa-mcq-297",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "A review follows the full defined process and collects improvement metrics to maximize anomaly detection. Which type is it?",
+    "options": [
+      "Informal review",
+      "Walkthrough",
+      "Technical review",
+      "Inspection"
+    ],
+    "correctIndex": 3,
+    "solution": "An inspection uses defined roles, preparation, a complete process and metrics for improvement."
+  },
+  {
+    "id": "qa-mcq-298",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "In a formal inspection, which of these roles must the author NOT perform?",
+    "options": [
+      "Review leader",
+      "Contributor of clarifications",
+      "Product author",
+      "Person correcting the document"
+    ],
+    "correctIndex": 0,
+    "solution": "In a formal inspection, the author cannot lead the review or act as its scribe. The author can still clarify and correct the work."
+  },
+  {
+    "id": "qa-mcq-299",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "A reviewer cannot find an expiry time in a story, but a separate rule may define it. How should the finding be handled?",
+    "options": [
+      "Automatically classify it as critical",
+      "Check the referenced specification before deciding",
+      "Immediately close it with no reason",
+      "Rewrite every reference"
+    ],
+    "correctIndex": 1,
+    "solution": "A missing detail in one story may already be defined in a referenced document. Check it before confirming a defect."
+  },
+  {
+    "id": "qa-mcq-300",
+    "type": "mcq",
+    "section": "Section 4 · Static testing and reviews",
+    "text": "A reviewer finds the requirement “Search must be fast.” Which change makes the requirement testable?",
+    "options": [
+      "Replace “fast” with a measurable response target",
+      "Leave “fast” undefined until release",
+      "Delete the performance requirement",
+      "Use a different vague adjective"
+    ],
+    "correctIndex": 0,
+    "solution": "A measurable response target gives testers an objective pass or fail rule. For example, a response must arrive within two seconds."
+  },
+  {
+    "id": "qa-mcq-301",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A tester divides order quantities into below 1, 1–50 and above 50, then picks a representative from each group. Which technique is this?",
+    "options": [
+      "Decision table testing",
+      "State transition testing",
+      "Branch testing",
+      "Equivalence partitioning"
+    ],
+    "correctIndex": 3,
+    "solution": "The technique groups inputs expected to behave alike, then selects representatives from each group."
+  },
+  {
+    "id": "qa-mcq-302",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A suite exercises three of four identified input partitions, repeating one twice. What is partition coverage?",
+    "options": [
+      "75%",
+      "100%",
+      "25%",
+      "50%"
+    ],
+    "correctIndex": 0,
+    "solution": "Only distinct partitions count. Three of four were exercised, giving 3 ÷ 4 × 100 = 75%."
+  },
+  {
+    "id": "qa-mcq-303",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "Integer credits from 5 through 20 are valid. Which set achieves full two-value BVA?",
+    "options": [
+      "4, 5, 20, 21",
+      "5, 6, 19, 20",
+      "5, 10, 15, 20",
+      "4, 6, 19, 21"
+    ],
+    "correctIndex": 0,
+    "solution": "The lower boundary separates 4 from 5, and the upper boundary separates 20 from 21. Test both sides of each."
+  },
+  {
+    "id": "qa-mcq-304",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "For integers 5–20 inclusive, how many distinct items does the section’s three-value BVA require?",
+    "options": [
+      "10",
+      "6",
+      "4",
+      "8"
+    ],
+    "correctIndex": 3,
+    "solution": "Include the immediate neighbors of 4, 5, 20 and 21. Removing duplicates leaves 3, 4, 5, 6, 19, 20, 21 and 22."
+  },
+  {
+    "id": "qa-mcq-305",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A decision table has four feasible rules. Tests cover R1, R2 and R1 again. What is rule coverage?",
+    "options": [
+      "75%",
+      "50%",
+      "100%",
+      "25%"
+    ],
+    "correctIndex": 1,
+    "solution": "R1 and R2 are two distinct rules. Repeating R1 adds no coverage, so 2 ÷ 4 = 50%."
+  },
+  {
+    "id": "qa-mcq-306",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "Which state-model criterion requires trying forbidden events in each modeled state as well as valid transitions?",
+    "options": [
+      "All states only",
+      "Statement coverage",
+      "All transitions including invalid attempts",
+      "Valid transitions only"
+    ],
+    "correctIndex": 2,
+    "solution": "All-transition coverage includes attempts at forbidden state/event pairs to check that the system rejects them."
+  },
+  {
+    "id": "qa-mcq-307",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "What does 100% branch coverage guarantee for reachable executable statements?",
+    "options": [
+      "Complete path coverage",
+      "Absence of logical defects",
+      "All input combinations",
+      "Statement coverage"
+    ],
+    "correctIndex": 3,
+    "solution": "Exercising all branches also reaches the executable statements on them. Some combinations of branches can still be missed."
+  },
+  {
+    "id": "qa-mcq-308",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A tester tries duplicate submissions because the previous release often created duplicate records. Which technique uses this experience?",
+    "options": [
+      "State transition testing",
+      "Error guessing",
+      "Equivalence partitioning",
+      "Decision table testing"
+    ],
+    "correctIndex": 1,
+    "solution": "The tester uses a remembered failure pattern to predict where another defect may occur."
+  },
+  {
+    "id": "qa-mcq-309",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "Where should a case record that the user must already be signed in before execution?",
+    "options": [
+      "Test data",
+      "Expected result",
+      "Test steps",
+      "Prerequisite"
+    ],
+    "correctIndex": 3,
+    "solution": "Being signed in is a condition that must already hold before the first test step."
+  },
+  {
+    "id": "qa-mcq-310",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "Where should specific example email addresses and passwords be listed?",
+    "options": [
+      "Prerequisite",
+      "Test steps",
+      "Test data",
+      "Expected result"
+    ],
+    "correctIndex": 2,
+    "solution": "Email addresses and passwords are concrete values the tester supplies when running the case."
+  },
+  {
+    "id": "qa-mcq-311",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "Which field describes the message the system should display after rejecting an invalid code?",
+    "options": [
+      "Prerequisite",
+      "Expected result",
+      "Test steps",
+      "Test data"
+    ],
+    "correctIndex": 1,
+    "solution": "The intended rejection message supplies the reference against which the actual message will be compared."
+  },
+  {
+    "id": "qa-mcq-312",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A lead needs to identify requirements without linked tests. Which artifact helps?",
+    "options": [
+      "Environment inventory",
+      "Requirements traceability matrix",
+      "Bug status chart",
+      "Execution schedule"
+    ],
+    "correctIndex": 1,
+    "solution": "The matrix maps requirements to test cases. A requirement with no linked case exposes a coverage gap."
+  },
+  {
+    "id": "qa-mcq-313",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A developer reports a fix, but the tester reproduces the same defect on the new build. What status fits?",
+    "options": [
+      "Verified",
+      "Reopened",
+      "Pending retest",
+      "Duplicate"
+    ],
+    "correctIndex": 1,
+    "solution": "The same defect persists after the claimed repair, so the existing report needs another round of investigation."
+  },
+  {
+    "id": "qa-mcq-314",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A corrected build has reached QA, but the tester has not yet started checking the fix. What status applies?",
+    "options": [
+      "Duplicate",
+      "Verified",
+      "Reopened",
+      "Pending retest"
+    ],
+    "correctIndex": 3,
+    "solution": "The corrected build is available, but the tester has not yet started verification. The fix is waiting for retest."
+  },
+  {
+    "id": "qa-mcq-315",
+    "type": "mcq",
+    "section": "Section 5 · Test design, cases and bugs",
+    "text": "A small cosmetic typo has negligible functional impact but must be corrected before a public demo today. How should it be classified?",
+    "options": [
+      "Low severity and high priority",
+      "High severity and low priority",
+      "Low severity and low priority",
+      "High severity and high priority"
+    ],
+    "correctIndex": 0,
+    "solution": "Severity reflects the limited effect on function. Priority reflects how urgently the typo must be corrected for the demo."
+  },
+  {
+    "id": "qa-mcq-316",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "The team requires a working environment and passing smoke suite before starting system tests. What is this condition?",
+    "options": [
+      "Entry criterion",
+      "Test data",
+      "Risk likelihood",
+      "Exit criterion"
+    ],
+    "correctIndex": 0,
+    "solution": "The environment and smoke checks must be ready before system testing can begin."
+  },
+  {
+    "id": "qa-mcq-317",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "The team may finish once agreed coverage is reached and all critical defects are resolved. Which criterion is this?",
+    "options": [
+      "Exit criterion",
+      "Test data",
+      "Entry criterion",
+      "Risk likelihood"
+    ],
+    "correctIndex": 0,
+    "solution": "Coverage and unresolved-defect thresholds define when the team can finish testing."
+  },
+  {
+    "id": "qa-mcq-318",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "Historical development to test effort is 3:1. Development needs 90 person-days. What is the test estimate?",
+    "options": [
+      "15 person-days",
+      "45 person-days",
+      "60 person-days",
+      "30 person-days"
+    ],
+    "correctIndex": 3,
+    "solution": "A 3:1 development-to-testing ratio means one testing day for every three development days. 90 ÷ 3 = 30 person-days."
+  },
+  {
+    "id": "qa-mcq-319",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "Optimistic, most likely and pessimistic estimates are 4, 7 and 16 hours. What is the weighted estimate?",
+    "options": [
+      "7 hours",
+      "6 hours",
+      "9 hours",
+      "8 hours"
+    ],
+    "correctIndex": 3,
+    "solution": "The most likely estimate receives four times the weight of either extreme. (4 + 4 × 7 + 16) ÷ 6 = 8 hours."
+  },
+  {
+    "id": "qa-mcq-320",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "The optimistic estimate is 6 hours and the pessimistic estimate is 24 hours. What is the estimated standard deviation?",
+    "options": [
+      "1 hour",
+      "3 hours",
+      "2 hours",
+      "4 hours"
+    ],
+    "correctIndex": 1,
+    "solution": "The three-point estimate uses the spread divided by six. (24 − 6) ÷ 6 = 3 hours."
+  },
+  {
+    "id": "qa-mcq-321",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "High-risk payment requires login. A low-risk theme test is independent. Which order gets payment tested as early as possible?",
+    "options": [
+      "Payment, login, theme",
+      "Login, payment, theme",
+      "Login, theme, payment",
+      "Theme, payment, login"
+    ],
+    "correctIndex": 1,
+    "solution": "Login enables the highest-risk payment test. Running payment immediately afterward avoids delaying it for the theme test."
+  },
+  {
+    "id": "qa-mcq-322",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "T1 covered R1–R3. T2 covers R1 and R2. T3 covers R4. Which should run next to maximize additional coverage?",
+    "options": [
+      "T2 only",
+      "Both give equal additional coverage",
+      "T3 only",
+      "Repeat T1"
+    ],
+    "correctIndex": 2,
+    "solution": "T2 repeats requirements already covered by T1. T3 adds R4, so it contributes one new requirement."
+  },
+  {
+    "id": "qa-mcq-323",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "A risk has a 20% likelihood and an impact of 20,000 monetary units. What is the quantitative risk level?",
+    "options": [
+      "8,000",
+      "2,000",
+      "20,000",
+      "4,000"
+    ],
+    "correctIndex": 3,
+    "solution": "Risk level = likelihood × impact. Convert 20% to 0.20, then multiply 0.20 × 20,000 = 4,000."
+  },
+  {
+    "id": "qa-mcq-324",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "A supplier may deliver the test environment three weeks late. What type of risk is this?",
+    "options": [
+      "Coverage metric",
+      "Project risk",
+      "Product risk",
+      "Test completion criterion"
+    ],
+    "correctIndex": 1,
+    "solution": "A delayed environment threatens the project schedule and the team’s ability to test on time."
+  },
+  {
+    "id": "qa-mcq-325",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "An incorrect calculation could cause customers to lose money. Which risk category applies?",
+    "options": [
+      "Test completion criterion",
+      "Project risk",
+      "Product risk",
+      "Coverage metric"
+    ],
+    "correctIndex": 2,
+    "solution": "A faulty calculation threatens the quality of the delivered software and can directly harm customers."
+  },
+  {
+    "id": "qa-mcq-326",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "Which category includes defects per thousand lines of code?",
+    "options": [
+      "Defect metric",
+      "Coverage metric",
+      "Test progress metric",
+      "Product quality metric"
+    ],
+    "correctIndex": 0,
+    "solution": "Defects per thousand lines measure defect density, adjusting the number of faults for code size."
+  },
+  {
+    "id": "qa-mcq-327",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "How should average response time be classified?",
+    "options": [
+      "Product quality metric",
+      "Coverage metric",
+      "Defect metric",
+      "Test progress metric"
+    ],
+    "correctIndex": 0,
+    "solution": "Response time describes the performance experienced by users of the product."
+  },
+  {
+    "id": "qa-mcq-328",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "Which category includes the number of test cases still awaiting execution?",
+    "options": [
+      "Coverage metric",
+      "Defect metric",
+      "Test progress metric",
+      "Product quality metric"
+    ],
+    "correctIndex": 2,
+    "solution": "The number of unexecuted cases measures how much planned testing remains."
+  },
+  {
+    "id": "qa-mcq-329",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "A reported failure cannot be reproduced. Which missing information is most helpful?",
+    "options": [
+      "Only the developer’s name",
+      "The team’s vacation schedule",
+      "Reproduction steps and actual versus expected results",
+      "The cost of the test tool"
+    ],
+    "correctIndex": 2,
+    "solution": "Reproduction steps recreate the conditions, and the expected and actual outcomes make the discrepancy explicit."
+  },
+  {
+    "id": "qa-mcq-330",
+    "type": "mcq",
+    "section": "Section 6 · Estimation, risk and metrics",
+    "text": "Which is a risk of introducing test automation?",
+    "options": [
+      "More repeatable execution",
+      "Reduced repetitive manual work",
+      "Faster feedback",
+      "Underestimating ongoing script maintenance"
+    ],
+    "correctIndex": 3,
+    "solution": "Changes to the application can require repeated script repairs. Underestimating this work makes automation costlier than planned."
+  },
+  {
+    "id": "qa-mcq-331",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which scenario is most suitable for regular automation?",
+    "options": [
+      "Subjective visual preference testing",
+      "Stable repeated regression tests",
+      "One-time exploration of a new feature",
+      "Unstructured investigation with no fixed steps"
+    ],
+    "correctIndex": 1,
+    "solution": "Stable, repeatable checks can run after every change with little additional manual work."
+  },
+  {
+    "id": "qa-mcq-332",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which component acts as the bridge between test code and the browser?",
+    "options": [
+      "DataProvider",
+      "TestNG annotation",
+      "SoftAssert",
+      "WebDriver"
+    ],
+    "correctIndex": 3,
+    "solution": "WebDriver translates test commands into browser actions and returns the results to the test code."
+  },
+  {
+    "id": "qa-mcq-333",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which locator directly uses a unique HTML id attribute?",
+    "options": [
+      "Tag name",
+      "Class name",
+      "ID",
+      "XPath"
+    ],
+    "correctIndex": 2,
+    "solution": "The ID locator targets the value of the element’s id attribute directly."
+  },
+  {
+    "id": "qa-mcq-334",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which locator uses a path expression such as //form/input[1]?",
+    "options": [
+      "ID",
+      "Class name",
+      "XPath",
+      "Tag name"
+    ],
+    "correctIndex": 2,
+    "solution": "The double slash, element path and positional predicate in //form/input[1] are XPath syntax."
+  },
+  {
+    "id": "qa-mcq-335",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "A Java Selenium test must remove the previous search query before entering a new one. Which method should it call first?",
+    "options": [
+      "click()",
+      "sendKeys()",
+      "getText()",
+      "clear()"
+    ],
+    "correctIndex": 3,
+    "solution": "Clearing the existing text prevents the new query from being appended to the old one."
+  },
+  {
+    "id": "qa-mcq-336",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which method enters a username in an empty text field?",
+    "options": [
+      "click()",
+      "sendKeys()",
+      "getText()",
+      "clear()"
+    ],
+    "correctIndex": 1,
+    "solution": "sendKeys() simulates typing characters into the selected input."
+  },
+  {
+    "id": "qa-mcq-337",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which method retrieves the visible text of a confirmation label?",
+    "options": [
+      "click()",
+      "getText()",
+      "sendKeys()",
+      "clear()"
+    ],
+    "correctIndex": 1,
+    "solution": "getText() returns the human-readable text displayed by a label."
+  },
+  {
+    "id": "qa-mcq-338",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which method verifies whether a checkbox is currently checked?",
+    "options": [
+      "isSelected()",
+      "isDisplayed()",
+      "isEnabled()",
+      "getText()"
+    ],
+    "correctIndex": 0,
+    "solution": "A checkbox’s selection state indicates whether it is checked. A visible checkbox can still be unchecked."
+  },
+  {
+    "id": "qa-mcq-339",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which method specifically checks whether a submit button is enabled?",
+    "options": [
+      "isDisplayed()",
+      "getText()",
+      "isEnabled()",
+      "isSelected()"
+    ],
+    "correctIndex": 2,
+    "solution": "An enabled button can accept interaction. A visible button may still be disabled."
+  },
+  {
+    "id": "qa-mcq-340",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "A confirmation dialog is active. Which Java call selects Cancel?",
+    "options": [
+      "alert.getText()",
+      "alert.sendKeys(\"OK\")",
+      "alert.accept()",
+      "alert.dismiss()"
+    ],
+    "correctIndex": 3,
+    "solution": "For a confirmation dialog, dismiss() selects Cancel while accept() selects OK."
+  },
+  {
+    "id": "qa-mcq-341",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which annotation resets the browser state before each test method?",
+    "options": [
+      "@AfterMethod",
+      "@DataProvider",
+      "@BeforeClass",
+      "@BeforeMethod"
+    ],
+    "correctIndex": 3,
+    "solution": "@BeforeMethod runs before each test invocation, allowing every test to start with a clean state."
+  },
+  {
+    "id": "qa-mcq-342",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which annotation runs setup once before all test methods in a class?",
+    "options": [
+      "@BeforeClass",
+      "@AfterMethod",
+      "@DataProvider",
+      "@BeforeMethod"
+    ],
+    "correctIndex": 0,
+    "solution": "@BeforeClass performs shared setup once before the class’s test methods begin."
+  },
+  {
+    "id": "qa-mcq-343",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "Which mechanism stops the remaining steps in the current test when a required check fails?",
+    "options": [
+      "A CSS selector",
+      "A hard assertion",
+      "A soft assertion",
+      "A data provider"
+    ],
+    "correctIndex": 1,
+    "solution": "A failed hard assertion interrupts the current test method, so its later steps do not run."
+  },
+  {
+    "id": "qa-mcq-344",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "A test collects several soft assertion failures. Which call reports the accumulated failures at the end?",
+    "options": [
+      "driver.close()",
+      "element.clear()",
+      "alert.accept()",
+      "softAssert.assertAll()"
+    ],
+    "correctIndex": 3,
+    "solution": "Soft assertions collect failures while execution continues. assertAll() reports those failures together at the end."
+  },
+  {
+    "id": "qa-mcq-345",
+    "type": "mcq",
+    "section": "Section 7 · Selenium and TestNG",
+    "text": "A TestNG data provider returns three rows, each containing two arguments. How many times does its single linked test run?",
+    "options": [
+      "2",
+      "6",
+      "1",
+      "3"
+    ],
+    "correctIndex": 3,
+    "solution": "Each row supplies one set of arguments. Three rows give three invocations, even though each contains two arguments."
+  }
+]

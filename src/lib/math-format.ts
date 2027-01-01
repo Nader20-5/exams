@@ -1,4 +1,13 @@
 export const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'] as const;
+export const LATIN_LETTERS = ['A', 'B', 'C', 'D'] as const;
+
+export function getOptionLetters(direction?: 'rtl' | 'ltr'): readonly string[] {
+  return direction === 'ltr' ? LATIN_LETTERS : ARABIC_LETTERS;
+}
+
+export function formatNum(value: string | number, direction?: 'rtl' | 'ltr'): string {
+  return direction === 'ltr' ? String(value) : toArabicDigits(value);
+}
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 
